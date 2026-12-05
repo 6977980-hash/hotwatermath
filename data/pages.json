@@ -1729,8 +1729,8 @@
       "metaTitle": "Water Hardness by ZIP Code – USGS Data | Hot Water Math",
       "description": "Water hardness by ZIP code from 312,636 USGS samples, plus your winter water temperature and what both mean for your water heater. Free CSV.",
       "h1": "Water hardness by ZIP code",
-      "subtitle": "USGS-measured hardness and incoming water temperature for your area, and what they mean for your water heater.",
-      "quickAnswer": "Half of the 41,451 U.S. sites USGS has sampled since 2000 have water above 152 mg/L, which is hard. Enter your ZIP for your county's hardness and winter water temperature.",
+      "subtitle": "USGS hardness and winter water temperature for your area.",
+      "quickAnswer": "Half the 41,451 sites USGS has sampled since 2000 have water above 152 mg/L, which is hard. Enter your ZIP for your county.",
       "scripts": [
         "water-map"
       ],
