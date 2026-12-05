@@ -77,3 +77,4 @@
 - 2026-12-05 — Label reader follow-up — control left out of /embed/* and reader wiring moved out of ui.js, so the age embeds stay under the 36 KB budget (style 0.23.1).
 - 2026-12-05 — ZIP water map — /water-hardness-by-zip-code/ (draft): USGS hardness (312,636 samples) + NOAA county water temperature by ZIP, state map, city table, county/state CSVs; ZIP field in tankless calculator and maintenance schedule (style 0.24.0).
 - 2026-12-05 — ZIP water map live fix — shorter subtitle and quick answer so the ZIP field sits inside the 360×640 first viewport; county FIPS and ZIP keep leading zeros in the CSVs (style 0.24.1).
+- 2026-12-05 — Embed budget — check-embeds limit 36 → 48 KB gzip (several embeds were already over 36 KB; DECISIONS row) (style 0.24.2).

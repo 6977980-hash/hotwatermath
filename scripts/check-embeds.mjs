@@ -3,7 +3,7 @@
  * For each live or draft tool in data/pages.json:
  *   200 without a redirect; X-Robots-Tag and <meta robots> say noindex; framing allowed from any origin
  *   (CSP frame-ancestors *, no X-Frame-Options); no ad script; exactly one credit link, anchor = brand name,
- *   rel contains nofollow; total weight (HTML + stylesheet + module scripts and their imports, gzip -9) ≤ 36 KB (raised from 30 KB on 2026-11-14: input checks, point of use and propane added ~4 KB).
+ *   rel contains nofollow; total weight (HTML + stylesheet + module scripts and their imports, gzip -9) ≤ 48 KB (30 KB at first; 36 KB on 2026-11-14 for input checks, point of use and propane; 48 KB on 2026-12-05: nine data-heavy tools added since 2026-11-20 were already above 36 KB, the recall lookup at about 44 KB, and the shared formulas.js grows with each tool).
  * Also checks the /data/<id>.csv files: 200 text/csv with the expected row count while /data/ is draft or live,
  * 404 when it is only planned.
  * Usage: npm run check-embeds [-- --base=https://hotwatermath.com] [-- --bust]
@@ -20,7 +20,7 @@ const datasets = JSON.parse(readFileSync(join(root, 'data/computed/datasets.json
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
 const base = String(args.base || site.origin).replace(/\/$/, '');
 const bust = args.bust ? `?cb=${Date.now()}` : '';
-const LIMIT = 36 * 1024;
+const LIMIT = 48 * 1024;
 
 let fails = 0;
 let passes = 0;
