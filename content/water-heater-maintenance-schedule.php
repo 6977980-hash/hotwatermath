@@ -54,6 +54,11 @@ ob_start();
 		<?php echo $hwm_sel( 'water', 'ms-water', $hwm_waters, (string) ( $hwm_def['water'] ?? 'normal' ) ); // phpcs:ignore ?>
 	</div>
 	<div class="field">
+		<label for="ms-zip">ZIP code <span class="hint">Optional: sets "Your water" from USGS hardness data for your county.</span></label>
+		<input id="ms-zip" name="zip" type="text" inputmode="numeric" data-text autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" value="">
+		<p class="hint" data-zip-note aria-live="polite"></p>
+	</div>
+	<div class="field">
 		<label for="ms-last">Last service year <span class="hint">Optional: when it was last flushed or descaled.</span></label>
 		<input id="ms-last" name="lastYear" type="text" inputmode="numeric" maxlength="4" value="<?php echo esc_attr( (string) ( $hwm_def['lastYear'] ?? '' ) ); ?>">
 	</div>
@@ -64,6 +69,7 @@ ob_start();
 </div>
 <?php
 echo hwm_tool_data_script( 'hwm-ms-data', $hwm_c ); // phpcs:ignore -- JSON encoded with JSON_HEX_TAG.
+echo hwm_zip_files_script(); // phpcs:ignore -- JSON of our own URLs.
 $calculator_inputs = (string) ob_get_clean();
 
 $next_steps = array(

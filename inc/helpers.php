@@ -57,6 +57,27 @@ function hwm_asset( string $path ): string {
 	return HWM_URI . '/assets/' . $path . '?v=' . $ver;
 }
 
+/** Versioned URL of a public file under data/ (the ZIP water map lookup files), like hwm_asset() for assets/. */
+function hwm_data_url( string $path ): string {
+	$file = HWM_DIR . '/data/' . $path;
+	$ver  = is_readable( $file ) ? substr( md5( (string) filemtime( $file ) . filesize( $file ) ), 0, 8 ) : HWM_VERSION;
+	return HWM_URI . '/data/' . $path . '?v=' . $ver;
+}
+
+/** URLs of the ten ZIP lookup files (data/computed/water-map/<first ZIP digit>.json) for assets/js/zip-water.js. */
+function hwm_zip_files(): array {
+	$files = array();
+	foreach ( range( 0, 9 ) as $d ) {
+		$files[ (string) $d ] = hwm_data_url( 'computed/water-map/' . $d . '.json' );
+	}
+	return $files;
+}
+
+/** The ZIP lookup file URLs as inert JSON, for tools that take a ZIP (tankless size, maintenance schedule). */
+function hwm_zip_files_script(): string {
+	return '<script type="application/json" id="hwm-zip-files">' . wp_json_encode( hwm_zip_files(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
+}
+
 /** Registry slug for a WordPress page object. */
 function hwm_slug_for_post( $post ): ?string {
 	if ( ! $post instanceof WP_Post || 'page' !== $post->post_type ) {
@@ -265,7 +286,7 @@ add_action(
  */
 function hwm_importmap(): string {
 	$map = array();
-	foreach ( array( 'formulas', 'ui', 'cost-model', 'label-reader' ) as $hwm_m ) {
+	foreach ( array( 'formulas', 'ui', 'cost-model', 'label-reader', 'zip-water' ) as $hwm_m ) {
 		$map[ HWM_URI . '/assets/js/' . $hwm_m . '.js' ] = hwm_asset( 'js/' . $hwm_m . '.js' );
 	}
 	return '<script type="importmap">' . wp_json_encode( array( 'imports' => $map ), JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";

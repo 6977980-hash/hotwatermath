@@ -298,6 +298,16 @@
         "optional": true,
         "integer": true
       }
+    },
+    "water-hardness-by-zip-code": {
+      "myHardness": {
+        "label": "Your water hardness",
+        "min": 0,
+        "max": 2000,
+        "optional": true,
+        "unit": "mg/L",
+        "note": "Above 2,000 mg/L is brine, not tap water; check the unit (mg/L or grains per gallon)."
+      }
     }
   }
 }

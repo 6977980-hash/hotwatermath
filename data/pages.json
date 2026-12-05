@@ -152,12 +152,12 @@
       "phase": "8",
       "title": "Water Heater Data Downloads",
       "metaTitle": "Water Heater Data Downloads (CSV) | Hot Water Math",
-      "description": "Download 12 sourced water heater datasets as CSV: cost by state, energy prices, incoming water temperature, lifespans and sizing tables. Free, CC BY 4.0.",
+      "description": "Download 14 sourced water heater datasets as CSV: cost by state, energy prices, water hardness and temperature by county, sizing tables. Free, CC BY 4.0.",
       "h1": "Water heater data downloads",
       "subtitle": "Every table our calculators use, as a free CSV with its primary source and date.",
       "quickAnswer": "Every table our calculators use is free to download as CSV under CC BY 4.0. Credit Hot Water Math with a link, and check each dataset's primary source and date below.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-05"
     },
     {
       "slug": "embed-calculators",
@@ -1668,7 +1668,7 @@
       "status": "live",
       "phase": "tools-2026-11-21",
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "title": "Water Heater Maintenance Schedule",
       "summary": "Your water heater's maintenance dates (flush, anode, relief valve, descaling) from the makers' manuals, with free email reminders.",
       "metaTitle": "Water Heater Maintenance Schedule | Hot Water Math",
@@ -1716,6 +1716,33 @@
         "average age water heater failure"
       ],
       "noindex": true
+    },
+    {
+      "slug": "water-hardness-by-zip-code",
+      "type": "tool",
+      "status": "draft",
+      "phase": "tools-2026-12-05",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "title": "Water Hardness by ZIP Code",
+      "summary": "Your county's USGS-measured water hardness and incoming water temperature by ZIP, and what they mean for flushing, anode checks and tankless sizing.",
+      "metaTitle": "Water Hardness by ZIP Code – USGS Data | Hot Water Math",
+      "description": "Water hardness by ZIP code from 312,636 USGS samples, plus your winter water temperature and what both mean for your water heater. Free CSV.",
+      "h1": "Water hardness by ZIP code",
+      "subtitle": "USGS-measured hardness and incoming water temperature for your area, and what they mean for your water heater.",
+      "quickAnswer": "Half of the 41,451 U.S. sites USGS has sampled since 2000 have water above 152 mg/L, which is hard. Enter your ZIP for your county's hardness and winter water temperature.",
+      "scripts": [
+        "water-map"
+      ],
+      "methodAnchor": "water-hardness-by-zip-code",
+      "keywords": [
+        "water hardness by zip code",
+        "water hardness map",
+        "how hard is my water",
+        "groundwater temperature by zip code",
+        "incoming water temperature by zip code",
+        "hard water and water heater"
+      ]
     }
   ]
 }

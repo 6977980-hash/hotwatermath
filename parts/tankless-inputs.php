@@ -37,6 +37,12 @@ uasort( $hwm_states, static fn( $a, $b ) => strcmp( (string) $a['name'], (string
 		<?php endforeach; ?>
 	</select>
 </div>
+<div class="field">
+	<label for="tk-zip">Or your ZIP code <span class="hint">Optional: uses your county's winter water temperature instead of the state's.</span></label>
+	<input id="tk-zip" name="zip" type="text" inputmode="numeric" data-text autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" value="">
+	<p class="hint" data-zip-note aria-live="polite"></p>
+</div>
+<?php echo hwm_zip_files_script(); // phpcs:ignore -- JSON of our own URLs. ?>
 <fieldset>
 	<legend>What are you sizing?</legend>
 	<label class="check"><input type="radio" name="mode" value="whole" checked="checked"> The whole house</label>
@@ -84,7 +90,7 @@ uasort( $hwm_states, static fn( $a, $b ) => strcmp( (string) $a['name'], (string
 <details class="disclosure">
 	<summary>Temperatures and efficiency (assumed; change if you know yours)</summary>
 	<div class="field">
-		<label for="tk-inlet">Incoming water temperature (°F) <span class="hint">Coldest month for the state you pick. Measured yours? Type it here.</span></label>
+		<label for="tk-inlet">Incoming water temperature (°F) <span class="hint">Coldest month for the state or ZIP you pick. Measured yours? Type it here.</span></label>
 		<input id="tk-inlet" name="inlet" type="text" inputmode="decimal" value="<?php echo esc_attr( hwm_value( $hwm_c, 'defaultInputs.inletF' ) ); ?>" autocomplete="off">
 	</div>
 	<div class="field">

@@ -91,6 +91,7 @@ $hwm_dr   = 'decision-rules';
 				<li><a href="#water-heater-quote-checker">Water heater quote checker</a></li>
 				<li><a href="#water-heater-recall-lookup">Water heater recall lookup</a></li>
 				<li><a href="#water-heater-maintenance-schedule">Water heater maintenance schedule and reminders</a></li>
+				<li><a href="#water-hardness-by-zip-code">Water hardness and incoming water temperature by ZIP code</a></li>
 				<li><a href="#hot-water-runs-out-fast">Winter vs summer shower table (hot water runs out fast)</a></li>
 				<li><a href="#safety-pages">Safety pages: tank setting, relief valve, heating element, gas line and electrical tables</a></li>
 				<li><a href="#state-cost-pages">State cost pages (installation cost by state)</a></li>
@@ -374,6 +375,20 @@ $hwm_dr   = 'decision-rules';
 	<p>Reminder emails use the same intervals, counted from the install date (the signup does not ask for a last service): in the site's daily job, an email goes out when a date in a task's series passes and has not been emailed yet, at most one email every 20 days per person. Dates already past at signup are shown on the page and in the welcome email, not emailed again. A test checks that the email dates and the page's formula give the same series.</p>
 	<p><strong>Limitations.</strong> The intervals are the makers' general advice; your manual wins. No openable maker source gives a heat pump air filter interval, so it is left out.</p>
 	<?php $hwm_xfilled( 'water-heater-maintenance-schedule', 'maintenance intervals (maker manuals)' ); ?>
+</section>
+<section id="water-hardness-by-zip-code">
+	<h3>Water hardness and incoming water temperature by ZIP code</h3>
+	<?php $hwm_wm = 'water-map'; $hwm_whd = 'water-hardness'; ?>
+	<ol>
+		<li><strong>Hardness samples.</strong> Every USGS result for parameter 00900 (hardness, mg/L as calcium carbonate) taken since <?php echo esc_html( hwm_value( $hwm_wm, 'startYear' ) ); ?>, downloaded state by state from the <a href="<?php echo esc_url( (string) hwm_raw( $hwm_wm, 'meta.references.wqp.url' ) ); ?>" rel="noopener">Water Quality Portal</a> with each sampling site's type and county. We keep wells and springs (groundwater) and streams, lakes and reservoirs (surface water); canals, estuaries, wetlands, test holes and facilities are left out, because tidal or industrial water is not what reaches a home. Rejected results are dropped.</li>
+		<li><strong>County value</strong> = median of the site medians in the county, so a site sampled many times still counts once. A county needs at least <?php echo esc_html( hwm_value( $hwm_wm, 'minSites' ) ); ?> sites; otherwise the tool shows the state median (also a median of site medians) and says so. In all, <?php echo esc_html( hwm_value( 'computed/water-hardness-by-zip-code', 'figures.nat.ownCounties' ) ); ?> of <?php echo esc_html( hwm_value( 'computed/water-hardness-by-zip-code', 'figures.nat.counties' ) ); ?> counties have their own value, covering <?php echo esc_html( hwm_value( 'computed/water-hardness-by-zip-code', 'figures.nat.zipsOwnPct' ) ); ?>% of ZIP areas.</li>
+		<li><strong>Class and units.</strong> USGS classes (<?php echo esc_html( (string) hwm_raw( $hwm_whd, 'classesQuote' ) ); ?>). Grains per gallon = mg/L ÷ <?php echo esc_html( hwm_value( $hwm_whd, 'mgLPerGpg' ) ); ?> (NIST SP 811).</li>
+		<li><strong>What it means for the heater.</strong> USGS hard or very hard water uses A. O. Smith's hard-water flush interval (every <?php echo esc_html( hwm_value( 'maintenance', 'tasks.0.hardEveryMonths' ) ); ?> months); A. O. Smith gives no number for "hard water", so the USGS class is our reading. Above <?php echo esc_html( hwm_value( $hwm_whd, 'tanklessLimit.maxMgL' ) ); ?> mg/L the tool flags tankless units: Rinnai's manual lists "Total Hardness: Up to 200 mg/L" and Rheem's warranty chart the same.</li>
+		<li><strong>Incoming water temperature</strong> = the Christensen–Burch correlation described above under the tankless calculator, fed with each county's NOAA nClimDiv <?php echo esc_html( implode( '–', (array) hwm_raw( $hwm_wm, 'normals' ) ) ); ?> monthly air normals instead of the state's. A county without a NOAA county series, or where the correlation gives water at or below freezing (interior Alaska, outside the lower-48 data it was fitted to), uses its state value.</li>
+		<li><strong>ZIP to county.</strong> Census 2020 ZIP Code Tabulation Areas; a ZIP area that crosses a county line goes to the county holding most of its land. A ZIP with no tabulation area (PO boxes, new ZIPs) uses the nearest one with the same first three digits, and the result says so.</li>
+	</ol>
+	<p><strong>Limitations.</strong> These are source-water measurements where USGS has studied water, not each utility's treated tap water, and they are not weighted by population. State agency samples in the portal are not used. Air-based water temperatures are estimates.</p>
+	<?php $hwm_xfilled( 'water-hardness-by-zip-code', 'hardness classes, units and temperatures (USGS, NIST, NOAA)' ); ?>
 </section>
 <section id="hot-water-runs-out-fast">
 	<h3>Winter vs summer shower table (hot water runs out fast)</h3>

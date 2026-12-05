@@ -287,7 +287,33 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "zipWater": {
+      "classes": [
+        {
+          "id": "soft",
+          "label": "Soft",
+          "maxMgL": 60
+        },
+        {
+          "id": "moderate",
+          "label": "Moderately hard",
+          "maxMgL": 120
+        },
+        {
+          "id": "hard",
+          "label": "Hard",
+          "maxMgL": 180
+        },
+        {
+          "id": "veryHard",
+          "label": "Very hard"
+        }
+      ],
+      "hardScheduleFrom": "hard",
+      "mgLPerGpg": 17.11806,
+      "pageUrl": ""
+    }
   },
   "figures": {
     "example": {

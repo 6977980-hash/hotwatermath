@@ -5,6 +5,7 @@
  */
 import { tanklessSizing, pointOfUseSizing, PHYSICS } from './formulas.js';
 import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber, checkLimits, invalidResult } from './ui.js';
+import { lookupZip, isZip, placeLabel } from './zip-water.js';
 
 const n0 = (v) => formatNumber(v, 0);
 const n1 = (v) => formatNumber(v, 1);
@@ -133,10 +134,30 @@ if (typeof document !== 'undefined') {
 			if (effField) effField.hidden = v.fuel === 'electric' || pou;
 			for (const el of root.querySelectorAll('[data-mode]')) el.hidden = el.dataset.mode !== (pou ? 'pou' : 'whole');
 		};
+		const zipEl = form.elements.namedItem('zip');
+		const zipNote = root.querySelector('[data-zip-note]');
+		const zipFiles = document.getElementById('hwm-zip-files');
 		stateEl?.addEventListener('change', () => {
 			const st = cfg.states[stateEl.value];
 			inletEl.value = st ? String(st.coldestMonth) : String(cfg.defaultInletF);
+			if (zipEl) zipEl.value = '';
+			if (zipNote) zipNote.textContent = '';
 		});
+		/** ZIP → county coldest-month incoming water (zip-water.js); sets the state and the inlet field. */
+		const applyZip = async () => {
+			const z = String(zipEl?.value || '').trim();
+			if (!zipEl || !zipFiles || !isZip(z)) { if (zipNote) zipNote.textContent = ''; return false; }
+			const hit = await lookupZip(z, JSON.parse(zipFiles.textContent));
+			if (String(zipEl.value).trim() !== z) return false; // typed on
+			if (hit.error) {
+				zipNote.textContent = hit.error === 'network' ? 'The ZIP data did not load; pick your state instead.' : `No ZIP area found near ${z}; pick your state instead.`;
+				return false;
+			}
+			if (stateEl && cfg.states[hit.county.st]) stateEl.value = hit.county.st;
+			inletEl.value = String(hit.county.t[1]);
+			zipNote.textContent = `${placeLabel(hit)}: about ${n0(hit.county.t[1])} °F incoming water in the coldest month (${hit.county.tb === 'county' ? 'NOAA county normals' : 'state estimate'}). Used below.`;
+			return true;
+		};
 		const run = (record) => {
 			syncFuel();
 			const values = readInputs(form);
@@ -158,6 +179,8 @@ if (typeof document !== 'undefined') {
 			for (const el of form.querySelectorAll('input[type="checkbox"]')) if (!params.has(el.name)) el.checked = false;
 		}
 		run(fromUrl);
+		zipEl?.addEventListener('input', debounce(async () => { if (await applyZip()) run(true); }, 400));
+		if (fromUrl && zipEl?.value) applyZip().then((ok) => { if (ok) run(true); });
 		wireActions(root, () => (last ? `${last.headline}. ${last.explain} ${window.location.href}` : window.location.href));
 		if (window.self !== window.top) track('embed_view', { tool: 'tankless-water-heater-size-calculator', referrer: document.referrer });
 	}
