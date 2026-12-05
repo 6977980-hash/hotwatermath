@@ -307,3 +307,22 @@ export function wireActions(root, resultText) {
 		if (outcome !== 'shared') flashLabel(e.currentTarget, outcome === 'copied' ? 'Link copied' : 'Copy failed');
 	});
 }
+
+/**
+ * Lazy label photo reader (parts/label-photo.php): label-reader.js is imported only when the visitor reaches for
+ * the photo control, so pages that never use it load nothing extra. The OCR engine loads later still, on a photo.
+ * @param {HTMLElement} root The .calc section.
+ * @param {HTMLFormElement} form
+ * @param {{serial?:Function, model?:Function}} check Validators for the parser (see label-reader.js parseLabelText).
+ */
+export function lazyLabelReader(root, form, check) {
+	const box = root.querySelector('[data-lr]');
+	if (!box) return;
+	let ready = null;
+	const load = () => (ready ||= import('./label-reader.js').then((m) => m.attachLabelReader({ root, form, check, track })));
+	for (const ev of ['pointerdown', 'focusin']) box.addEventListener(ev, load, { once: true, passive: true });
+	const file = box.querySelector('[data-lr-file]');
+	file?.addEventListener('change', () => {
+		if (!box.dataset.lrReady) load().then(() => file.dispatchEvent(new Event('change')));
+	});
+}

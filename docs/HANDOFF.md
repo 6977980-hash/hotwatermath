@@ -4,28 +4,21 @@
 
 ## Current State
 
-**Last completed work (2026-11-21):** owner request ideas 3, 5, 1, style 0.21.0; owner OKed 2026-11-21 22:10Z, so all three are `live` (style 0.21.1). The failure database is live but `"noindex": true` until its report:
-- `/water-heater-recall-lookup/`: brand + model + serial (+ year) → match / possible / outside against 24 CPSC water heater recalls since 2001, plus a recall alert email signup.
-- `/water-heater-maintenance-schedule/`: type, install month/year, water, last service → due dates per task (maker-sourced intervals) + replacement planning date, plus the Heater Health Reminder signup.
-- `/water-heater-failure-database/`: failure report form (brand, type, years, cause, outcome); report at 100 submissions.
-**Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data.
+**Last completed work (2026-12-05):** label photo reader (owner-approved idea #1), style 0.23.0. No new URL. "Read the label from a photo" on the age calculator, the 7 brand age pages and the model number lookup: in-browser OCR (self-hosted Tesseract.js 7), finds brand, model, serial (+ size, input, watts, volts, fuel, printed manufacture date), fixes look-alike characters only when that makes the code fit the brand's date code / model rule, shows everything for the visitor to confirm, then fills the tool. Links to the recall lookup (brand/model/serial prefilled) and the sister tool.
+**Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data. A parallel thread is building the ZIP water map.
 
 **What exists now (new or changed):**
-- `data/recalls.json`, `data/maintenance.json`, `data/failure-database.json`; `data/input-limits.json` (+2); `data/site.json` (+2 dateVerified); `data/pages.json` (+3 draft).
-- `assets/js/formulas.js` (+ recallCheck, serialInRecall, normalizeCode, addMonths, maintenanceSchedule); `assets/js/recall-lookup.js`, `maintenance-schedule.js`, `forms.js`.
-- `inc/lists.php` (email lists, failure form, daily cron, `/subscription/` route, admin page, SMTP via wp-config constants); `templates/subscription.php`; `parts/signup-form.php`; `parts/heater-care-links.php` (in age calculator, 7 brand pages, lifespan, flush and anode pages).
-- `content/` 3 new pages; `content/methodology.php` (2 sections); `content/privacy-policy.php` (#email-lists).
-- `scripts/build-data.mjs` (3 computed files, guards); `scripts/fetch-recalls.mjs` (`npm run fetch:recalls`, run with `NODE_USE_ENV_PROXY=1`); `tests/recalls-schedule.test.mjs`, `tests/lists-php.test.mjs`; `docs/briefs/` (3); Keyword Map 11–13; DECISIONS (5 rows); `assets/og/` (4 PNGs incl. the missing solar one).
+- `assets/js/label-reader.js` (parser + engine + UI); `assets/vendor/tesseract-7.0.0/` (engine, 2 cores, English model, licenses, README).
+- `parts/label-photo.php`; `parts/age-inputs.php` (`photo` arg); `data/label-reader.json`.
+- `assets/js/ui.js` (`lazyLabelReader`), `age.js`, `model-lookup.js` (old TextDetector code removed); `inc/helpers.php` import map (+label-reader); `assets/css/global.css` (`.label-reader`).
+- Content: age calculator H2 "Can you read a water heater label from a photo?", model lookup paragraph, `/methodology/#label-photo-reader`, privacy policy paragraph; dateModified 2026-12-05 on those 4.
+- `tests/label-reader.test.mjs`; DECISIONS row.
 
-**Verified (before deploy):** `npm test` 104/104; `validate-data` 96 files OK; `php -l` clean. Local WordPress (SQLite) end to end: signup, honeypot, bad email, confirm, health reminder by cron, recall alert brand filter, one-click unsubscribe, failure insert and validation, `/subscription/` no-cache + noindex. Playwright: calculators update, JS forms show messages, first input inside 360×640 (recall 588px, schedule 616px), no sideways scroll, no console errors.
+**Verified (before deploy):** `npm test` 117/117; `validate-data` 97 files OK; `php -l` clean. Playwright on a local render with the real engine: 9 synthetic plates (clean, glare, blur, tilt 9°, sideways, silver JPEG, small print, very blurred): brand + decodable serial on 8 of 9 (very blurred + skewed one gave brand only, and says so); 360 px: no sideways scroll, button 44 px, first input position unchanged. A real whole-heater photo (Wikimedia Commons) was too small to read, so the UI asks for a close-up.
 
 **Known issues / TODOs carried forward:**
-- When the failure database reaches 100 submissions, publish the report and remove `noindex` from its registry entry. WP-Cron runs on visits; an hPanel cron hitting `wp-cron.php` daily makes reminders punctual.
-- cpsc.gov HTML answers 403 to our checker; recall content is checked against the CPSC API record.
-- Re-run `npm run fetch:recalls` monthly; the daily job also emails the owner new CPSC candidates.
-- Earlier items still open: NY/RI HEEHR 403; rebate data review 2027-02-20; F-15 optional hPanel check; electric tankless UEF recheck vs CCMS; solar NREL 2012 cost; IRC P2903.4 (403).
-
-**Owner steps:** flush the Hostinger CDN; request indexing for the recall lookup and the maintenance schedule in Search Console. SMTP is set in `wp-config.php` and tested (confirm email arrived and was confirmed, 2026-11-21).
+- OCR accuracy on real phone photos is untested beyond synthetic plates; ask the owner for 2–3 close-up photos of real plates to tune (`data/label-reader.json` brand names, `label-reader.js` passes).
+- Earlier items still open: failure database report at 100 submissions; monthly `npm run fetch:recalls`; NY/RI HEEHR 403; rebate data review 2027-02-20; electric tankless UEF recheck vs CCMS; solar NREL 2012 cost; IRC P2903.4 (403).
 
 - 2026-11-13 — Phase 8 done — cost index by state (51 rows, chart, CSV, embed code), /data/ with 12 CSV datasets + Dataset schema, /embed-calculators/, nofollow in-frame links, check-embeds script, OUTREACH.md rewritten (draft pages).
 
@@ -74,3 +67,4 @@
 - 2026-11-21 — New tools done — recall lookup (24 CPSC recalls) + recall alerts, maintenance schedule + Heater Health Reminder, failure database form; own email lists over Hostinger SMTP; all draft (style 0.21.0).
 - 2026-11-21 — Go-live — owner OK: recall lookup and maintenance schedule live; failure database live with the new `noindex` flag; SMTP tested (style 0.21.1).
 - 2026-12-05 — GSC striking-distance push — owner OK on GSC audit #2 §8B: intent fixes from each page's GSC queries (tank electric amps/breaker table on the tankless electrical page from IRC E3702.10 + element ratings; "age by serial" tables on A. O. Smith, State, Bradford White; State Select/Premier/ProLine note; tankless repair section; FHR, GPM, 40-gallon expansion and Charlotte-type city FAQs; chart H2 wording), state cost pages now show 8 metro areas (fetch:metros PER_STATE 8) with the top cities in the H2, links from relief valve and temperature pages to the near-ranking pages, "Start here" size/tankless/age cards on home and /calculators/ (style 0.22.0). No new URLs, no title/meta changes.
+- 2026-12-05 — Label photo reader — in-browser OCR (self-hosted Tesseract.js 7) on the age calculator, brand age pages and model lookup: reads brand/model/serial, confusable-character fixes checked against the date code, visitor confirms, then fills the tool; recall link prefilled (style 0.23.0). No new URL.

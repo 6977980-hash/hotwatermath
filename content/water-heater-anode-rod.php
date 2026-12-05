@@ -103,7 +103,7 @@ hwm_part( 'safety-notice', array( 'gas' => true, 'power' => true, 'scald' => tru
 <p>On an old tank, it depends on whether the tank has already started to rust. Once the rod is gone, the steel corrodes, and a new rod cannot reverse that. A tank that already leaks needs replacing, not a rod: see <?php echo hwm_link( 'water-heater-leaking', 'water heater leaking' ); // phpcs:ignore ?> to tell a tank leak from a fitting leak. Check the age first with the <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?> below: a tank past <?php echo esc_html( (string) hwm_value( $hwm_age, 'bandsPct.redFrom' ) ); ?>% of its typical life can fail at any time.</p>
 <?php
 ob_start();
-hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator' ) );
+hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator', 'photo' => false ) );
 hwm_part( 'calculator', array( 'tool' => 'water-heater-age-calculator', 'inputs' => (string) ob_get_clean(), 'label' => 'Water heater age calculator' ) );
 ?>
 <p>The calculator's "Anode rod has been replaced" box adds <?php echo esc_html( hwm_value( 'lifespans', 'adjustments.anodeReplaced' ) ); ?> year to the expected life it uses, an editorial assumption we explain on <?php echo hwm_link( 'methodology', 'our methodology page' ); // phpcs:ignore ?>. If the result says the heater is near the end, our <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?> weighs a repair against a new unit.</p>

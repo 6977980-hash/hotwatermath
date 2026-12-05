@@ -4,7 +4,7 @@
  * describe() is also used by scripts/build-data.mjs for the server-rendered default result, so the text is written once.
  */
 import { decodeSerial, ageEstimate } from './formulas.js';
-import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber } from './ui.js';
+import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber, lazyLabelReader } from './ui.js';
 
 const one = (v) => formatNumber(v, 1);
 
@@ -141,6 +141,15 @@ if (typeof document !== 'undefined') {
 		}
 		run(fromUrl);
 		wireActions(root, () => (last ? `${last.headline}. ${last.explain} ${window.location.href}` : window.location.href));
+		// Label photo reader: a serial "fits" when the brand's date code decodes it to a plausible date.
+		lazyLabelReader(root, form, {
+			serial: (v, id) => {
+				const o = cfg.brandOptions.find((x) => x.id === id);
+				const code = o && o.decodeAs ? cfg.brands[o.decodeAs] : null;
+				const now = new Date();
+				return Boolean(code && decodeSerial(v, code.patterns, now, now.getFullYear() - cfg.maxAgeYears));
+			},
+		});
 		if (window.self !== window.top) track('embed_view', { tool: root.dataset.tool, referrer: document.referrer });
 	}
 }
