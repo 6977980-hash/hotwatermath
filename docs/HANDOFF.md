@@ -4,13 +4,13 @@
 
 ## Current State
 
-**Last completed work (2026-12-05):** label photo reader (owner-approved idea #1), style 0.23.0. No new URL. "Read the label from a photo" on the age calculator, the 7 brand age pages and the model number lookup: in-browser OCR (self-hosted Tesseract.js 7), finds brand, model, serial (+ size, input, watts, volts, fuel, printed manufacture date), fixes look-alike characters only when that makes the code fit the brand's date code / model rule, shows everything for the visitor to confirm, then fills the tool. Links to the recall lookup (brand/model/serial prefilled) and the sister tool.
+**Last completed work (2026-12-05):** label photo reader (owner-approved idea #1), style 0.23.1. No new URL. "Read the label from a photo" on the age calculator, the 7 brand age pages and the model number lookup: in-browser OCR (self-hosted Tesseract.js 7), finds brand, model, serial (+ size, input, watts, volts, fuel, printed manufacture date), fixes look-alike characters only when that makes the code fit the brand's date code / model rule, shows everything for the visitor to confirm, then fills the tool. Links to the recall lookup (brand/model/serial prefilled) and the sister tool.
 **Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data. A parallel thread is building the ZIP water map.
 
 **What exists now (new or changed):**
 - `assets/js/label-reader.js` (parser + engine + UI); `assets/vendor/tesseract-7.0.0/` (engine, 2 cores, English model, licenses, README).
 - `parts/label-photo.php`; `parts/age-inputs.php` (`photo` arg); `data/label-reader.json`.
-- `assets/js/ui.js` (`lazyLabelReader`), `age.js`, `model-lookup.js` (old TextDetector code removed); `inc/helpers.php` import map (+label-reader); `assets/css/global.css` (`.label-reader`).
+- `age.js`, `model-lookup.js` (one-line import of label-reader.js when the control exists; old TextDetector code removed); `templates/embed.php` hides the control in embeds; `inc/helpers.php` import map (+label-reader); `assets/css/global.css` (`.label-reader`).
 - Content: age calculator H2 "Can you read a water heater label from a photo?", model lookup paragraph, `/methodology/#label-photo-reader`, privacy policy paragraph; dateModified 2026-12-05 on those 4.
 - `tests/label-reader.test.mjs`; DECISIONS row.
 
@@ -18,6 +18,7 @@
 
 **Known issues / TODOs carried forward:**
 - OCR accuracy on real phone photos is untested beyond synthetic plates; ask the owner for 2–3 close-up photos of real plates to tune (`data/label-reader.json` brand names, `label-reader.js` passes).
+- `npm run check-embeds` (live, 2026-12-05) already failed the 36 KB budget on embeds this work did not touch (tankless size 37.9, cost 38.0, tankless vs tank 39.8, gas vs electric 38.9, repair 36.2, rebates 37.7, quote checker 39.7, recall 44.2): the budget needs its own fix (trim formulas.js per tool, or raise the limit with an owner OK).
 - Earlier items still open: failure database report at 100 submissions; monthly `npm run fetch:recalls`; NY/RI HEEHR 403; rebate data review 2027-02-20; electric tankless UEF recheck vs CCMS; solar NREL 2012 cost; IRC P2903.4 (403).
 
 - 2026-11-13 — Phase 8 done — cost index by state (51 rows, chart, CSV, embed code), /data/ with 12 CSV datasets + Dataset schema, /embed-calculators/, nofollow in-frame links, check-embeds script, OUTREACH.md rewritten (draft pages).
@@ -68,3 +69,4 @@
 - 2026-11-21 — Go-live — owner OK: recall lookup and maintenance schedule live; failure database live with the new `noindex` flag; SMTP tested (style 0.21.1).
 - 2026-12-05 — GSC striking-distance push — owner OK on GSC audit #2 §8B: intent fixes from each page's GSC queries (tank electric amps/breaker table on the tankless electrical page from IRC E3702.10 + element ratings; "age by serial" tables on A. O. Smith, State, Bradford White; State Select/Premier/ProLine note; tankless repair section; FHR, GPM, 40-gallon expansion and Charlotte-type city FAQs; chart H2 wording), state cost pages now show 8 metro areas (fetch:metros PER_STATE 8) with the top cities in the H2, links from relief valve and temperature pages to the near-ranking pages, "Start here" size/tankless/age cards on home and /calculators/ (style 0.22.0). No new URLs, no title/meta changes.
 - 2026-12-05 — Label photo reader — in-browser OCR (self-hosted Tesseract.js 7) on the age calculator, brand age pages and model lookup: reads brand/model/serial, confusable-character fixes checked against the date code, visitor confirms, then fills the tool; recall link prefilled (style 0.23.0). No new URL.
+- 2026-12-05 — Label reader follow-up — control left out of /embed/* and reader wiring moved out of ui.js, so the age embeds stay under the 36 KB budget (style 0.23.1).

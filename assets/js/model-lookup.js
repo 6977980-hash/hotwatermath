@@ -4,11 +4,11 @@
  * then works out the age, the life used and when the tank warranty ends. Math is in formulas.js; data comes from
  * <script type="application/json" id="hwm-ml-data"> (data/computed/water-heater-model-number-lookup.json → client).
  * describe() is also used by scripts/build-data.mjs for the server-rendered default result.
- * A photo of the label stays in the browser: label-reader.js reads it (lazy-loaded, see ui.js lazyLabelReader) and
+ * A photo of the label stays in the browser: label-reader.js reads it (imported after the page loads) and
  * the visitor checks the values before they fill the form. Nothing is uploaded.
  */
 import { decodeModel, decodeSerial, ageEstimate, warrantyEnd } from './formulas.js';
-import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber, lazyLabelReader } from './ui.js';
+import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber } from './ui.js';
 
 const one = (v) => formatNumber(v, 1);
 
@@ -145,19 +145,7 @@ if (typeof document !== 'undefined') {
 		form.addEventListener('input', deferred);
 		form.addEventListener('change', deferred);
 
-		// Label photo reader: check the serial against the brand's date code and the model against its model rule.
-		lazyLabelReader(root, form, {
-			serial: (v, id) => {
-				const o = cfg.brandOptions.find((x) => x.id === id);
-				const code = o && o.decodeAs ? cfg.serialBrands[o.decodeAs] : null;
-				const now = new Date();
-				return Boolean(code && decodeSerial(v, code.patterns, now, now.getFullYear() - cfg.maxAgeYears));
-			},
-			model: (v, id) => {
-				const b = cfg.modelMap[id] ? cfg.models[cfg.modelMap[id]] : null;
-				return Boolean(b && decodeModel(v, b.patterns));
-			},
-		});
+		if (root.querySelector('[data-lr]')) import('./label-reader.js').then((m) => m.attachLabelReader({ root, form, toolCfg: cfg }));
 
 		const fromUrl = readState(form);
 		run(fromUrl);

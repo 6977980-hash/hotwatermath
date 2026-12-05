@@ -10,6 +10,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+if ( ! empty( $GLOBALS['hwm_embed'] ) ) {
+	return;
+}
 $hwm_lr_opts  = (array) ( $args['options'] ?? array() );
 $hwm_lr_other = (array) ( $args['other'] ?? array() );
 $hwm_lr_id    = 'lr-' . (string) ( $args['prefix'] ?? 'x' );
