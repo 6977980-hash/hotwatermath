@@ -8,6 +8,7 @@
 - `/water-hardness-by-zip-code/` (**draft**, needs owner OK): ZIP → county USGS hardness (mg/L, gpg, class, sites, groundwater vs surface) + incoming water temperature (county NOAA normals) + water heater advice (flush, anode, descale, tankless 200 mg/L limit, tankless size for 2 showers). State tile map + 51-row table, 10 largest cities table, Phoenix vs Seattle example, cite box, 2 CSVs.
 - Live tool changes: tankless size calculator (all 3 pages using `parts/tankless-inputs.php`) and maintenance schedule take an optional ZIP; /data/ lists 14 datasets.
 - Same day, other thread (PRs #62, #63, style 0.23.1): label photo reader on the age tools and model lookup; see the Log.
+- 2026-12-06 (style 0.24.1): **JS is now served from `assets/jsmin/`**, comment-free copies of `assets/js/` built by `npm run build:js` (whole lines of comments removed, code untouched). **After any change in `assets/js/`, run `npm run build:js` and commit `assets/jsmin/`**; `tests/jsmin.test.mjs` fails on a stale copy. All 21 embeds are back under the 36 KB budget (8 were over before).
 **Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data.
 
 **What exists now (new or changed):**
@@ -76,3 +77,4 @@
 - 2026-12-05 — Label photo reader — in-browser OCR (self-hosted Tesseract.js 7) on the age calculator, brand age pages and model lookup: reads brand/model/serial, confusable-character fixes checked against the date code, visitor confirms, then fills the tool; recall link prefilled (style 0.23.0). No new URL.
 - 2026-12-05 — Label reader follow-up — control left out of /embed/* and reader wiring moved out of ui.js, so the age embeds stay under the 36 KB budget (style 0.23.1).
 - 2026-12-05 — ZIP water map — /water-hardness-by-zip-code/ (draft): USGS hardness (312,636 samples) + NOAA county water temperature by ZIP, state map, city table, county/state CSVs; ZIP field in tankless calculator and maintenance schedule (style 0.24.0).
+- 2026-12-06 — Embed budget fix — serve comment-free JS copies (`npm run build:js` → `assets/jsmin/`, formulas.js 19.1 → 8.7 KB gzip); every embed under 36 KB again (style 0.24.1).

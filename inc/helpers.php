@@ -272,22 +272,35 @@ add_action(
 		wp_enqueue_style( 'hwm-global', hwm_asset( 'css/global.css' ), array(), null );
 		$entry = hwm_current();
 		foreach ( (array) ( $entry['scripts'] ?? array() ) as $script ) {
-			if ( preg_match( '/^[a-z0-9-]+$/', (string) $script ) && is_readable( HWM_DIR . '/assets/js/' . $script . '.js' ) ) {
-				wp_enqueue_script_module( 'hwm-' . $script, hwm_asset( 'js/' . $script . '.js' ), array(), null );
+			if ( preg_match( '/^[a-z0-9-]+$/', (string) $script ) && is_readable( HWM_DIR . '/assets/' . hwm_js_dir() . '/' . $script . '.js' ) ) {
+				wp_enqueue_script_module( 'hwm-' . $script, hwm_asset( hwm_js_dir() . '/' . $script . '.js' ), array(), null );
 			}
 		}
 	}
 );
 
 /**
- * Import map that adds the content version to the shared modules (formulas.js, ui.js).
+ * Folder the browser modules are served from: assets/jsmin/ (comment-free copies built by npm run build:js,
+ * docs/DECISIONS.md 2026-12-06) when present, else the source folder assets/js/.
+ */
+function hwm_js_dir(): string {
+	static $dir = null;
+	if ( null === $dir ) {
+		$dir = is_readable( HWM_DIR . '/assets/jsmin/formulas.js' ) ? 'jsmin' : 'js';
+	}
+	return $dir;
+}
+
+/**
+ * Import map that adds the content version to the modules other modules import (formulas.js, ui.js, ...).
  * Tool modules import them by relative path, which carries no ?v=, so without this a CDN or
  * browser can keep an old formulas.js for up to the cache lifetime after a deploy.
  */
 function hwm_importmap(): string {
 	$map = array();
+	$dir = hwm_js_dir();
 	foreach ( array( 'formulas', 'ui', 'cost-model', 'label-reader', 'zip-water' ) as $hwm_m ) {
-		$map[ HWM_URI . '/assets/js/' . $hwm_m . '.js' ] = hwm_asset( 'js/' . $hwm_m . '.js' );
+		$map[ HWM_URI . '/assets/' . $dir . '/' . $hwm_m . '.js' ] = hwm_asset( $dir . '/' . $hwm_m . '.js' );
 	}
 	return '<script type="importmap">' . wp_json_encode( array( 'imports' => $map ), JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 }
