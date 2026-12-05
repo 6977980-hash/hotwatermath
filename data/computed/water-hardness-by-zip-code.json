@@ -1926,7 +1926,8 @@
         },
         {
           "key": "zip",
-          "label": "ZIP"
+          "label": "ZIP",
+          "text": true
         },
         {
           "key": "county",

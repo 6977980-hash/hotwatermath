@@ -76,3 +76,4 @@
 - 2026-12-05 — Label photo reader — in-browser OCR (self-hosted Tesseract.js 7) on the age calculator, brand age pages and model lookup: reads brand/model/serial, confusable-character fixes checked against the date code, visitor confirms, then fills the tool; recall link prefilled (style 0.23.0). No new URL.
 - 2026-12-05 — Label reader follow-up — control left out of /embed/* and reader wiring moved out of ui.js, so the age embeds stay under the 36 KB budget (style 0.23.1).
 - 2026-12-05 — ZIP water map — /water-hardness-by-zip-code/ (draft): USGS hardness (312,636 samples) + NOAA county water temperature by ZIP, state map, city table, county/state CSVs; ZIP field in tankless calculator and maintenance schedule (style 0.24.0).
+- 2026-12-05 — ZIP water map live fix — shorter subtitle and quick answer so the ZIP field sits inside the 360×640 first viewport; county FIPS and ZIP keep leading zeros in the CSVs (style 0.24.1).

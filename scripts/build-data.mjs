@@ -2196,7 +2196,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			),
 			cities: table(
 				'County source water in the 10 largest U.S. cities (USGS samples, not the city utility\'s tap water)',
-				[{ key: 'city', label: 'City' }, { key: 'zip', label: 'ZIP' }, { key: 'county', label: 'County' }, { key: 'mgL', label: 'Hardness', unit: 'mg/L', num: true }, { key: 'gpg', label: 'Hardness', unit: 'gpg', num: true }, { key: 'cls', label: 'Class' }, { key: 'basis', label: 'Based on' }, { key: 'inlet', label: 'Winter incoming water', unit: '°F', num: true }, { key: 'flush', label: 'Tank flush' }, { key: 'gas', label: 'Gas tankless, 2 showers', unit: 'BTU/h', num: true }],
+				[{ key: 'city', label: 'City' }, { key: 'zip', label: 'ZIP', text: true }, { key: 'county', label: 'County' }, { key: 'mgL', label: 'Hardness', unit: 'mg/L', num: true }, { key: 'gpg', label: 'Hardness', unit: 'gpg', num: true }, { key: 'cls', label: 'Class' }, { key: 'basis', label: 'Based on' }, { key: 'inlet', label: 'Winter incoming water', unit: '°F', num: true }, { key: 'flush', label: 'Tank flush' }, { key: 'gas', label: 'Gas tankless, 2 showers', unit: 'BTU/h', num: true }],
 				cityRows,
 				{ source: `${mapSrc.source}; city list: U.S. Census Bureau Vintage 2024 city population estimates; gas need at ${tk.setpointF} °F with two ${tk.fixtures.shower.gpm} GPM showers, UEF ${tk.gasEfficiency.condensing}`, sourceUrl: wm.meta.sourceUrl, sourceDate: wm.meta.sourceDate },
 			),
@@ -2209,7 +2209,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		tables: {
 			counties: table(
 				`Water hardness and incoming water temperature by U.S. county (USGS samples since ${wm.startYear}, NOAA ${wm.normals[0]}–${wm.normals[1]} normals)`,
-				[{ key: 'fips', label: 'County FIPS' }, { key: 'county', label: 'County' }, { key: 'st', label: 'State' }, { key: 'mgL', label: 'Hardness shown', unit: 'mg/L' }, { key: 'basis', label: 'Hardness basis' }, { key: 'cls', label: 'USGS class' }, { key: 'cm', label: 'County median', unit: 'mg/L' }, { key: 'cs', label: 'County USGS sites' }, { key: 'cn', label: 'County samples' }, { key: 'first', label: 'First sample year' }, { key: 'last', label: 'Last sample year' }, { key: 'gw', label: 'Groundwater median', unit: 'mg/L' }, { key: 'gws', label: 'Groundwater sites' }, { key: 'sw', label: 'Surface water median', unit: 'mg/L' }, { key: 'sws', label: 'Surface water sites' }, { key: 'avg', label: 'Incoming water year average', unit: '°F' }, { key: 'cold', label: 'Incoming water coldest month', unit: '°F' }, { key: 'warm', label: 'Incoming water warmest month', unit: '°F' }, { key: 'tb', label: 'Temperature basis' }, { key: 'zips', label: 'ZIP areas' }],
+				[{ key: 'fips', label: 'County FIPS', text: true }, { key: 'county', label: 'County' }, { key: 'st', label: 'State' }, { key: 'mgL', label: 'Hardness shown', unit: 'mg/L' }, { key: 'basis', label: 'Hardness basis' }, { key: 'cls', label: 'USGS class' }, { key: 'cm', label: 'County median', unit: 'mg/L' }, { key: 'cs', label: 'County USGS sites' }, { key: 'cn', label: 'County samples' }, { key: 'first', label: 'First sample year' }, { key: 'last', label: 'Last sample year' }, { key: 'gw', label: 'Groundwater median', unit: 'mg/L' }, { key: 'gws', label: 'Groundwater sites' }, { key: 'sw', label: 'Surface water median', unit: 'mg/L' }, { key: 'sws', label: 'Surface water sites' }, { key: 'avg', label: 'Incoming water year average', unit: '°F' }, { key: 'cold', label: 'Incoming water coldest month', unit: '°F' }, { key: 'warm', label: 'Incoming water warmest month', unit: '°F' }, { key: 'tb', label: 'Temperature basis' }, { key: 'zips', label: 'ZIP areas' }],
 				countyList.sort((a, b) => a[0].localeCompare(b[0])).map(([fips, r]) => ({ fips, county: r.n, st: r.st, mgL: r.h, basis: r.hb, cls: cls(r.h).label, cm: r.cm ?? '', cs: r.cs, cn: r.cn, first: r.y ? r.y[0] : '', last: r.y ? r.y[1] : '', gw: r.gw ? r.gw[0] : '', gws: r.gw ? r.gw[1] : 0, sw: r.sw ? r.sw[0] : '', sws: r.sw ? r.sw[1] : 0, avg: r.t[0], cold: r.t[1], warm: r.t[2], tb: r.tb, zips: wm.counties[fips].zips })),
 				mapSrc,
 			),
@@ -2305,7 +2305,11 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		for (const c of t.columns) {
 			const vals = t.rows.map((r) => r[c.key]);
 			const name = c.unit ? `${c.label} (${c.unit})` : c.label;
-			if (vals.every((v) => v !== undefined && v !== '' && isRange(v))) {
+			if (c.text) {
+				// Codes such as county FIPS or ZIP keep their leading zeros.
+				head.push(name);
+				getters.push((r) => String(r[c.key]));
+			} else if (vals.every((v) => v !== undefined && v !== '' && isRange(v))) {
 				head.push(`${name} low`, `${name} high`);
 				getters.push((r) => toNum(String(r[c.key]).split(/\s*[–-]\s*/)[0]), (r) => toNum(String(r[c.key]).split(/\s*[–-]\s*/)[1]));
 			} else if (vals.every((v) => v !== undefined && v !== '' && isNum(v))) {
