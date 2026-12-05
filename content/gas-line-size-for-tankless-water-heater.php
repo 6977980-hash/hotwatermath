@@ -51,7 +51,7 @@ hwm_part( 'tankless-inputs', array( 'fuel' => 'gas' ) );
 hwm_part( 'calculator', array( 'tool' => 'tankless-water-heater-size-calculator', 'inputs' => (string) ob_get_clean(), 'label' => 'Tankless water heater size calculator' ) );
 ?>
 
-<h2>Gas pipe size by BTU and length</h2>
+<h2>Tankless water heater gas line size chart by BTU and length</h2>
 <p>For a normal home supply, find your unit's input in the left column and your equivalent length across the top. This lookup uses the code's standard low-pressure table for Schedule 40 steel pipe and natural gas, <?php echo esc_html( (string) hwm_raw( $hwm_f, 'gasLine.tables.drop05.table' ) ); ?>, at a <?php echo esc_html( (string) hwm_raw( $hwm_f, 'gasLine.tables.drop05.dropInWc' ) ); ?> in. w.c. drop, the limit Rheem describes for a typical low-pressure system.</p>
 <?php echo hwm_table( $hwm_c, 'size05' ); // phpcs:ignore -- escaped in the part. ?>
 <p>Three rules decide how the table is read. Lengths round up: Rinnai's bulletin reads a run that falls between two rows in the next longer row. Fittings count: every elbow adds equivalent length, so a short run with several bends can belong in a longer column. And the length is measured from the meter, not from the nearest tee, under the longest-length method both Rinnai and Rheem walk through; installers may use the branch-length method instead, which Rheem calls the most common.</p>

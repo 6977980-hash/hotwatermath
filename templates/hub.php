@@ -21,8 +21,22 @@ get_header();
 
 	<?php
 	if ( 'tool' === $hwm_type ) {
-		// Calculators hub: the core tools first, then the per-brand serial decoders (children of the age calculator).
-		$hwm_groups = array( array( 'Sizing, age and cost calculators', array_values( array_filter( $hwm_items, static fn( $e ) => empty( $e['parent'] ) ) ) ) );
+		// Calculators hub: the three most-searched tools first (GSC push 2026-12-05), then the other core tools,
+		// then the per-brand serial decoders (children of the age calculator).
+		$hwm_first  = array( 'water-heater-size-calculator', 'tankless-water-heater-size-calculator', 'water-heater-age-calculator' );
+		$hwm_core   = array_values( array_filter( $hwm_items, static fn( $e ) => empty( $e['parent'] ) ) );
+		$hwm_top    = array();
+		foreach ( $hwm_first as $hwm_slug ) {
+			foreach ( $hwm_core as $hwm_e ) {
+				if ( $hwm_e['slug'] === $hwm_slug ) {
+					$hwm_top[] = $hwm_e;
+				}
+			}
+		}
+		$hwm_groups = array(
+			array( 'Start here: size and age calculators', $hwm_top, true ),
+			array( 'Cost, comparison and decision calculators', array_values( array_filter( $hwm_core, static fn( $e ) => ! in_array( $e['slug'], $hwm_first, true ) ) ) ),
+		);
 		$hwm_kids   = array_values( array_filter( $hwm_items, static fn( $e ) => ! empty( $e['parent'] ) ) );
 		if ( $hwm_kids ) {
 			$hwm_groups[] = array( 'Serial number decoders by brand', $hwm_kids );
@@ -43,7 +57,7 @@ get_header();
 	<?php foreach ( $hwm_groups as $hwm_group ) : ?>
 		<?php if ( ! $hwm_group[1] ) { continue; } ?>
 		<?php if ( $hwm_group[0] ) : ?><h2><?php echo esc_html( $hwm_group[0] ); ?></h2><?php endif; ?>
-		<ul class="cards">
+		<ul class="cards<?php echo empty( $hwm_group[2] ) ? '' : ' cards--featured'; ?>">
 			<?php foreach ( $hwm_group[1] as $hwm_p ) : ?>
 				<li class="card">
 					<?php if ( 'draft' === ( $hwm_p['status'] ?? '' ) ) : ?><span class="badge">Draft</span><?php endif; ?>

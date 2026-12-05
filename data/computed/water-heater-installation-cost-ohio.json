@@ -265,7 +265,15 @@
     "warmMonthInlet": "68.5",
     "warmMonthCost": "15",
     "winterExtraPct": 42,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Cincinnati",
+      "name": "Cincinnati, OH-KY-IN",
+      "g50": "1,767",
+      "e50": "1,544",
+      "rpp": "95.4"
+    },
+    "metroLeadCities": "Cincinnati, Columbus, Akron",
     "metroCheap": {
       "name": "Youngstown-Warren, OH",
       "g50": "1,694",
@@ -630,15 +638,33 @@
           "e50": "1,483"
         },
         {
+          "name": "Canton-Massillon, OH",
+          "rpp": "89.4",
+          "g50": "1,712",
+          "e50": "1,498"
+        },
+        {
+          "name": "Springfield, OH",
+          "rpp": "90.5",
+          "g50": "1,722",
+          "e50": "1,507"
+        },
+        {
+          "name": "Mansfield, OH",
+          "rpp": "88.9",
+          "g50": "1,708",
+          "e50": "1,495"
+        },
+        {
           "name": "Ohio statewide",
           "rpp": "92.8",
           "g50": "1,743",
           "e50": "1,524"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL17140, RPPALL18140, RPPALL10420, RPPALL45780, RPPALL49660); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL17140, RPPALL18140, RPPALL10420, RPPALL45780, RPPALL49660, RPPALL15940, RPPALL44220, RPPALL31900); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL17140",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Ohio month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",

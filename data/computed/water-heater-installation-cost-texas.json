@@ -265,7 +265,15 @@
     "warmMonthInlet": "82.5",
     "warmMonthCost": "26",
     "winterExtraPct": 57,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Dallas",
+      "name": "Dallas-Fort Worth-Arlington, TX",
+      "g50": "1,837",
+      "e50": "1,603",
+      "rpp": "103.1"
+    },
+    "metroLeadCities": "Dallas, Houston, San Antonio",
     "metroCheap": {
       "name": "McAllen-Edinburg-Mission, TX",
       "g50": "1,680",
@@ -631,15 +639,33 @@
           "e50": "1,472"
         },
         {
+          "name": "El Paso, TX",
+          "rpp": "89.9",
+          "g50": "1,717",
+          "e50": "1,503"
+        },
+        {
+          "name": "Killeen-Temple, TX",
+          "rpp": "91.1",
+          "g50": "1,728",
+          "e50": "1,511"
+        },
+        {
+          "name": "Corpus Christi, TX",
+          "rpp": "92.7",
+          "g50": "1,743",
+          "e50": "1,524"
+        },
+        {
           "name": "Texas statewide",
           "rpp": "97.1",
           "g50": "1,782",
           "e50": "1,557"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL19100, RPPALL26420, RPPALL41700, RPPALL12420, RPPALL32580); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL19100, RPPALL26420, RPPALL41700, RPPALL12420, RPPALL32580, RPPALL21340, RPPALL28660, RPPALL18580); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL19100",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Texas month by month: incoming water, tankless output and the electric tank energy bill",

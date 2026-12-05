@@ -748,5 +748,165 @@
     1984,
     2004,
     2024
-  ]
+  ],
+  "tables": {
+    "ageByYear": {
+      "caption": "Bradford White serial start, build year and age (as of November 2026, mid-year build assumed)",
+      "columns": [
+        {
+          "key": "start",
+          "label": "First letter"
+        },
+        {
+          "key": "year",
+          "label": "Built"
+        },
+        {
+          "key": "age",
+          "label": "Age (years)",
+          "num": true
+        },
+        {
+          "key": "used",
+          "label": "Share of a 13-year tank life",
+          "num": true
+        },
+        {
+          "key": "status",
+          "label": "What it means"
+        }
+      ],
+      "rows": [
+        {
+          "start": "B",
+          "year": "2025",
+          "age": "1",
+          "used": "10%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "A",
+          "year": "2024",
+          "age": "2",
+          "used": "18%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "Z",
+          "year": "2023",
+          "age": "3",
+          "used": "25%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "Y",
+          "year": "2022",
+          "age": "4",
+          "used": "33%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "X",
+          "year": "2021",
+          "age": "5",
+          "used": "41%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "W",
+          "year": "2020",
+          "age": "6",
+          "used": "49%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "T",
+          "year": "2019",
+          "age": "7",
+          "used": "56%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "S",
+          "year": "2018",
+          "age": "8",
+          "used": "64%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "P",
+          "year": "2017",
+          "age": "9",
+          "used": "72%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "N",
+          "year": "2016",
+          "age": "10",
+          "used": "79%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "M",
+          "year": "2015",
+          "age": "11",
+          "used": "87%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "L",
+          "year": "2014",
+          "age": "12",
+          "used": "95%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "K",
+          "year": "2013",
+          "age": "13",
+          "used": "102%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "J",
+          "year": "2012",
+          "age": "14",
+          "used": "110%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "H",
+          "year": "2011",
+          "age": "15",
+          "used": "118%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "G",
+          "year": "2010",
+          "age": "16",
+          "used": "125%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "F",
+          "year": "2009",
+          "age": "17",
+          "used": "133%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "E",
+          "year": "2008",
+          "age": "18",
+          "used": "141%",
+          "status": "Near or past expected life"
+        }
+      ],
+      "source": "Serial code: Bradford White pattern on this page; typical tank life 13 years (10 to 15) from U.S. Department of Energy figures; bands: our age calculator",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-09209.htm",
+      "sourceDate": "2026-11-12"
+    }
+  }
 }

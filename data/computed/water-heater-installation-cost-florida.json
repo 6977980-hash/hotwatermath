@@ -265,12 +265,20 @@
     "warmMonthInlet": "85.4",
     "warmMonthCost": "24",
     "winterExtraPct": 46,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Miami",
+      "name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+      "g50": "1,938",
+      "e50": "1,687",
+      "rpp": "114.2"
+    },
+    "metroLeadCities": "Miami, Tampa, Orlando",
     "metroCheap": {
-      "name": "Jacksonville, FL",
-      "g50": "1,805",
-      "e50": "1,576",
-      "rpp": "99.5"
+      "name": "Lakeland-Winter Haven, FL",
+      "g50": "1,782",
+      "e50": "1,557",
+      "rpp": "97.1"
     },
     "metroDear": {
       "name": "Miami-Fort Lauderdale-West Palm Beach, FL",
@@ -278,7 +286,7 @@
       "e50": "1,687",
       "rpp": "114.2"
     },
-    "metroSpread": "133",
+    "metroSpread": "156",
     "metroSkipped": "",
     "metroYear": 2024,
     "rebate": {
@@ -331,7 +339,7 @@
       "Natural gas costs more here than in most states ($2.49 per therm, the 2nd highest), so gas's running-cost advantage is smaller than the national picture suggests.",
       "88% of Florida homes heat water with electricity, against 46% nationally, so most replacements here are electric-to-electric and need no gas or vent work.",
       "Incoming water stays near 69.3 °F even in the coldest month, so a single whole-house tankless unit can run 2 showers at full hot flow at once all year.",
-      "Where you live inside Florida matters: the same 50-gallon gas job is about $1,938 in the Miami-Fort Lauderdale-West Palm Beach, FL area and $1,805 in the Jacksonville, FL area.",
+      "Where you live inside Florida matters: the same 50-gallon gas job is about $1,938 in the Miami-Fort Lauderdale-West Palm Beach, FL area and $1,782 in the Lakeland-Winter Haven, FL area.",
       "Miami-Dade sets a flat fee for a water heater change-out."
     ]
   },
@@ -638,15 +646,33 @@
           "e50": "1,597"
         },
         {
+          "name": "Cape Coral-Fort Myers, FL",
+          "rpp": "102.3",
+          "g50": "1,830",
+          "e50": "1,596"
+        },
+        {
+          "name": "Lakeland-Winter Haven, FL",
+          "rpp": "97.1",
+          "g50": "1,782",
+          "e50": "1,557"
+        },
+        {
+          "name": "Deltona-Daytona Beach-Ormond Beach, FL",
+          "rpp": "99.4",
+          "g50": "1,803",
+          "e50": "1,574"
+        },
+        {
           "name": "Florida statewide",
           "rpp": "103.4",
           "g50": "1,840",
           "e50": "1,605"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL33100, RPPALL45300, RPPALL36740, RPPALL27260, RPPALL35840); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL33100, RPPALL45300, RPPALL36740, RPPALL27260, RPPALL35840, RPPALL15980, RPPALL29460, RPPALL19660); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL33100",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Florida month by month: incoming water, tankless output and the electric tank energy bill",

@@ -28,7 +28,7 @@ $hwm_df  = (array) hwm_raw( $hwm_ls, 'doeFigures' );
 
 $related = array( 'water-heater-age-calculator', 'repair-or-replace-water-heater', 'bradford-white-water-heater-age', 'rheem-water-heater-age' );
 ?>
-<h2>Water heater lifespan by type</h2>
+<h2>How long does a water heater last? Lifespan by type</h2>
 <p>A gas or electric storage tank water heater typically lasts <?php echo $hwm_l( $hwm_t . 'typical' ); // phpcs:ignore ?> years, and most fail between <?php echo $hwm_l( $hwm_t . 'low' ); // phpcs:ignore ?> and <?php echo $hwm_l( $hwm_t . 'high' ); // phpcs:ignore ?>. A heat pump water heater (hybrid) has the same expected life, because it is a storage tank with a heat pump on top. A tankless water heater averages about <?php echo $hwm_l( 'types.gas_tankless.typical' ); // phpcs:ignore ?> years.</p>
 <?php echo hwm_table( 'computed/reference-tables', 'lifespans' ); // phpcs:ignore -- escaped in the part. ?>
 <dl>

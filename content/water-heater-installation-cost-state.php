@@ -57,8 +57,8 @@ $hwm_sections['cost'] = (string) ob_get_clean();
 /* ---- metro areas ---- */
 ob_start();
 ?>
-<h2>Water heater installation cost in <?php echo $hwm_name; // phpcs:ignore ?>'s biggest cities</h2>
-<p>Within <?php echo $hwm_name; // phpcs:ignore ?>, a 50-gallon gas replacement runs from about $<?php echo $hwm_f( 'metroCheap.g50' ); // phpcs:ignore ?> in the <?php echo $hwm_f( 'metroCheap.name' ); // phpcs:ignore ?> area to $<?php echo $hwm_f( 'metroDear.g50' ); // phpcs:ignore ?> in the <?php echo $hwm_f( 'metroDear.name' ); // phpcs:ignore ?> area, a gap of $<?php echo $hwm_f( 'metroSpread' ); // phpcs:ignore ?>. The unit is the same; labor and permits follow each metro area's price level, which the Bureau of Economic Analysis measures separately from the state.</p>
+<h2>Water heater replacement cost in <?php echo $hwm_f( 'metroLeadCities' ); // phpcs:ignore ?> and other <?php echo $hwm_name; // phpcs:ignore ?> cities</h2>
+<p>Within <?php echo $hwm_name; // phpcs:ignore ?>, a 50-gallon gas replacement runs from about $<?php echo $hwm_f( 'metroCheap.g50' ); // phpcs:ignore ?> in the <?php echo $hwm_f( 'metroCheap.name' ); // phpcs:ignore ?> area to $<?php echo $hwm_f( 'metroDear.g50' ); // phpcs:ignore ?> in the <?php echo $hwm_f( 'metroDear.name' ); // phpcs:ignore ?> area, a gap of $<?php echo $hwm_f( 'metroSpread' ); // phpcs:ignore ?>. The unit is the same; labor and permits follow each metro area's price level, which the Bureau of Economic Analysis measures separately from the state. The table covers the <?php echo $hwm_f( 'metroCount' ); // phpcs:ignore ?> largest metro areas. A suburb or nearby town uses the row of the metro area it belongs to, and anywhere else uses the statewide row.</p>
 <?php echo hwm_table( $hwm_c, 'metros' ); // phpcs:ignore ?>
 <?php if ( '' !== (string) $hwm_t( 'metroSkipped' ) ) : ?>
 <p>Not listed: <?php echo $hwm_f( 'metroSkipped' ); // phpcs:ignore ?>. These areas were redrawn after the Bureau of Economic Analysis's last metro-area price release, so there is no price level for them yet; use the statewide figure.</p>
@@ -210,8 +210,8 @@ ob_start();
 $hwm_sections['limits'] = (string) ob_get_clean();
 
 $hwm_order = $hwm_elec
-	? array( 'cost', 'local', 'metros', 'items', 'calc', 'notes', 'running', 'rebates', 'fuel', 'tankless', 'limits' )
-	: array( 'cost', 'local', 'items', 'metros', 'calc', 'notes', 'fuel', 'tankless', 'running', 'rebates', 'limits' );
+	? array( 'cost', 'metros', 'local', 'items', 'calc', 'notes', 'running', 'rebates', 'fuel', 'tankless', 'limits' )
+	: array( 'cost', 'metros', 'items', 'local', 'calc', 'notes', 'fuel', 'tankless', 'running', 'rebates', 'limits' );
 ?>
 <p class="notice"><strong>How these prices are built.</strong> Retail unit prices plus our national labor ranges scaled by <?php echo $hwm_name; // phpcs:ignore ?>'s price level, the same model as the <?php echo hwm_link( 'water-heater-cost-calculator', 'water heater cost calculator' ); // phpcs:ignore ?> (<?php echo hwm_link( 'methodology', 'formulas published' ); // phpcs:ignore ?>).</p>
 <?php
@@ -230,6 +230,10 @@ $faq = array(
 	array(
 		'q' => 'How much does it cost to replace a water heater in ' . hwm_value( $hwm_c, 'figures.name' ) . '?',
 		'a' => 'About $' . hwm_value( $hwm_c, 'figures.g50.typical' ) . ' for a 50-gallon gas tank and $' . hwm_value( $hwm_c, 'figures.e50.typical' ) . ' for a 50-gallon electric tank, installed, including labor, permit and haul-away. Typical ranges are $' . hwm_value( $hwm_c, 'figures.g50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.g50.high' ) . ' for gas and $' . hwm_value( $hwm_c, 'figures.e50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.e50.high' ) . ' for electric.',
+	),
+	array(
+		'q' => 'How much does it cost to replace a water heater in ' . hwm_value( $hwm_c, 'figures.metroFirst.city' ) . '?',
+		'a' => 'About $' . hwm_value( $hwm_c, 'figures.metroFirst.g50' ) . ' for a 50-gallon gas tank and $' . hwm_value( $hwm_c, 'figures.metroFirst.e50' ) . ' for a 50-gallon electric tank, installed, in the ' . hwm_value( $hwm_c, 'figures.metroFirst.name' ) . ' metro area. Its price level is ' . hwm_value( $hwm_c, 'figures.metroFirst.rpp' ) . ' (U.S. = 100), so labor and permit are scaled by that instead of the statewide level. The unit price is the same everywhere.',
 	),
 	array(
 		'q' => 'How much does a tankless water heater cost installed in ' . hwm_value( $hwm_c, 'figures.name' ) . '?',

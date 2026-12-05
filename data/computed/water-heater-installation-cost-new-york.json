@@ -265,12 +265,20 @@
     "warmMonthInlet": "61.9",
     "warmMonthCost": "22",
     "winterExtraPct": 34,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "New York",
+      "name": "New York-Newark-Jersey City, NY-NJ",
+      "g50": "1,924",
+      "e50": "1,675",
+      "rpp": "112.6"
+    },
+    "metroLeadCities": "New York, Buffalo, Rochester",
     "metroCheap": {
-      "name": "Syracuse, NY",
-      "g50": "1,770",
-      "e50": "1,547",
-      "rpp": "95.7"
+      "name": "Utica-Rome, NY",
+      "g50": "1,743",
+      "e50": "1,524",
+      "rpp": "92.7"
     },
     "metroDear": {
       "name": "New York-Newark-Jersey City, NY-NJ",
@@ -278,7 +286,7 @@
       "e50": "1,675",
       "rpp": "112.6"
     },
-    "metroSpread": "154",
+    "metroSpread": "181",
     "metroSkipped": "Kiryas Joel-Poughkeepsie-Newburgh, NY",
     "metroYear": 2024,
     "rebate": {
@@ -332,7 +340,7 @@
       "Electricity is expensive in New York (26.39 cents per kWh, the 7th highest), so a standard electric tank costs about $947 a year to run and a heat pump saves about $715 a year against it.",
       "Incoming water drops to about 42.0 °F in the coldest month, so a whole-house tankless unit runs only one shower at full hot flow at a time in winter; a tank, or two tankless units, suits larger households better.",
       "11% of New York homes still heat water with fuel oil, often from the heating boiler; those systems are priced differently from the tanks on this page.",
-      "Where you live inside New York matters: the same 50-gallon gas job is about $1,924 in the New York-Newark-Jersey City, NY-NJ area and $1,770 in the Syracuse, NY area.",
+      "Where you live inside New York matters: the same 50-gallon gas job is about $1,924 in the New York-Newark-Jersey City, NY-NJ area and $1,743 in the Utica-Rome, NY area.",
       "In New York City, a Licensed Master Plumber files the work."
     ]
   },
@@ -639,15 +647,33 @@
           "e50": "1,547"
         },
         {
+          "name": "Utica-Rome, NY",
+          "rpp": "92.7",
+          "g50": "1,743",
+          "e50": "1,524"
+        },
+        {
+          "name": "Binghamton, NY",
+          "rpp": "92.9",
+          "g50": "1,745",
+          "e50": "1,526"
+        },
+        {
+          "name": "Kingston, NY",
+          "rpp": "100.7",
+          "g50": "1,816",
+          "e50": "1,585"
+        },
+        {
           "name": "New York statewide",
           "rpp": "107.9",
           "g50": "1,881",
           "e50": "1,640"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL35620, RPPALL15380, RPPALL40380, RPPALL10580, RPPALL45060); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL35620, RPPALL15380, RPPALL40380, RPPALL10580, RPPALL45060, RPPALL46540, RPPALL13780, RPPALL28740); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL35620",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "New York month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",

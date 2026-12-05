@@ -265,7 +265,15 @@
     "warmMonthInlet": "80.1",
     "warmMonthCost": "26",
     "winterExtraPct": 49,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Atlanta",
+      "name": "Atlanta-Sandy Springs-Roswell, GA",
+      "g50": "1,810",
+      "e50": "1,579",
+      "rpp": "100.1"
+    },
+    "metroLeadCities": "Atlanta, Augusta, Savannah",
     "metroCheap": {
       "name": "Macon-Bibb County, GA",
       "g50": "1,704",
@@ -631,15 +639,33 @@
           "e50": "1,492"
         },
         {
+          "name": "Gainesville, GA",
+          "rpp": "96.8",
+          "g50": "1,780",
+          "e50": "1,555"
+        },
+        {
+          "name": "Athens-Clarke County, GA",
+          "rpp": "93.3",
+          "g50": "1,748",
+          "e50": "1,528"
+        },
+        {
+          "name": "Warner Robins, GA",
+          "rpp": "93.8",
+          "g50": "1,753",
+          "e50": "1,532"
+        },
+        {
           "name": "Georgia statewide",
           "rpp": "96.3",
           "g50": "1,775",
           "e50": "1,551"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL12060, RPPALL12260, RPPALL42340, RPPALL17980, RPPALL31420); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL12060, RPPALL12260, RPPALL42340, RPPALL17980, RPPALL31420, RPPALL23580, RPPALL12020, RPPALL47580); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL12060",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Georgia month by month: incoming water, tankless output and the electric tank energy bill",

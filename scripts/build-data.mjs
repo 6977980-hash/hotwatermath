@@ -619,6 +619,25 @@ const madeLabel = (m) => (m.month ? `${MONTHS[m.month - 1]} ${m.year}` : `${m.ye
 			o.weekToMonth = [...byMonth.entries()].map(([m, ws]) => ({ month: MONTHS[m - 1], weeks: `${ws[0]}–${ws[ws.length - 1]}` }));
 		}
 		if (b.lookupMisses) o.lookupMisses = b.lookupMisses;
+		// "How old is it now?" table (GSC push 2026-12-05): build year → serial start → age today → share of a tank's typical life.
+		// Only for brands whose current code puts the year at the very start of the serial.
+		const yearStart = brandId === 'bradford-white'
+			? (yr) => { const yf = code.patterns[0].fields.year; const c = [...yf.cycleStarts].reverse().find((st) => yr >= st); return c === undefined || yr - c >= yf.letters.length ? null : yf.letters[yr - c]; }
+			: ['ao-smith', 'state'].includes(brandId) ? (yr) => (yr >= 2008 ? String(yr % 100).padStart(2, '0') : null) : null;
+		if (yearStart) {
+			const tank = ls.types.gas_tank;
+			const rows = [];
+			for (let yr = refYear - 1; yr >= 2008; yr--) {
+				const est = F.ageEstimate({ year: yr, month: 7 }, asOf, tank, [], adj.minimumLifeYears, ls.statusBands);
+				rows.push({ start: yearStart(yr), year: String(yr), age: fmt(Math.floor(est.age)), used: `${pct(est.usedFraction)}%`, status: statusLabel[est.status] });
+			}
+			o.tables = { ...(o.tables || {}), ageByYear: table(
+				`${code.label} serial start, build year and age (as of ${MONTHS[asOf.getUTCMonth()]} ${refYear}, mid-year build assumed)`,
+				[{ key: 'start', label: brandId === 'bradford-white' ? 'First letter' : 'First two digits' }, { key: 'year', label: 'Built' }, { key: 'age', label: 'Age (years)', num: true }, { key: 'used', label: `Share of a ${tank.typical}-year tank life`, num: true }, { key: 'status', label: 'What it means' }],
+				rows,
+				{ source: `Serial code: ${code.label} pattern on this page; typical tank life ${tank.typical} years (${tank.low} to ${tank.high}) from U.S. Department of Energy figures; bands: our age calculator`, sourceUrl: ls.meta.sourceUrl, sourceDate: ls.meta.sourceDate },
+			) };
+		}
 		out[b.slug] = o;
 		// Methodology cross-check table: add the brand hand-checks that the age page does not already list.
 		const have = new Set(ageOut.crossChecks.map((c) => c.label));
@@ -1765,7 +1784,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			inletAnnual: fmt(inl.annualAvg, 1), inletWinter: fmt(inl.coldestMonth, 1), inletSummer: fmt(inl.warmestMonth, 1), riseW: fmt(riseW, 1), riseA: fmt(riseA, 1), riseS: fmt(riseS, 1),
 			refModel: `${ref.maker} ${ref.model}`, refInput: fmt(ref.inputBtuh), gpmW: fmt(gW, 1), gpmA: fmt(gA, 1), gpmS: fmt(gS, 1), showerGpm: fmt(showerGpm, 1), showersW: Math.floor(gW / showerGpm), showersS: Math.floor(gS / showerGpm), seasonLossPct: Math.round((1 - gW / gS) * 100),
 			electricPct: wh.electricPct, gasPct: wh.gasPct, propanePct: wh.propanePct, fuelOilPct: wh.fuelOilPct ?? 0, homesMillion: fmt(wh.homesMillion, 2), elecFirst, mainType, mainLabel: model.types[mainType].label,
-			hpPaysInLife: hpPay !== null && hpPay <= model.types.heat_pump.life, elecMajority: wh.electricPct >= 50, gasMajority: wh.gasPct >= 50, fuelOilShown: (wh.fuelOilPct ?? 0) > 0, gasTanklessSave: fmt(gYear - yearOf(op, 'gas_tankless')), gasTanklessYear: fmt(yearOf(op, 'gas_tankless')), tlPremium: fmt(j.toTl.typical - j.g50.typical), coldMonth: coldM.month, coldMonthInlet: coldM.inlet, coldMonthCost: coldM.cost, warmMonth: warmM.month, warmMonthInlet: warmM.inlet, warmMonthCost: warmM.cost, winterExtraPct: Math.round((F.temperatureRise(setF, coldM.inletNum) / F.temperatureRise(setF, warmM.inletNum) - 1) * 100), metroCount: metros.length, metroCheap: { name: mSorted[0].name, g50: fmt(mSorted[0].g50), e50: fmt(mSorted[0].e50), rpp: fmt(mSorted[0].rpp, 1) }, metroDear: { name: mSorted[mSorted.length - 1].name, g50: fmt(mSorted[mSorted.length - 1].g50), e50: fmt(mSorted[mSorted.length - 1].e50), rpp: fmt(mSorted[mSorted.length - 1].rpp, 1) }, metroSpread: fmt(mSorted[mSorted.length - 1].g50 - mSorted[0].g50), metroSkipped: metroSkipped.join('; '), metroYear: metros[0].year, rebate: s.rebate, notes: s.notes, heehrMax: fmt(sp.references.heehrHpwhMaxUsd.value), presetExtras,
+			hpPaysInLife: hpPay !== null && hpPay <= model.types.heat_pump.life, elecMajority: wh.electricPct >= 50, gasMajority: wh.gasPct >= 50, fuelOilShown: (wh.fuelOilPct ?? 0) > 0, gasTanklessSave: fmt(gYear - yearOf(op, 'gas_tankless')), gasTanklessYear: fmt(yearOf(op, 'gas_tankless')), tlPremium: fmt(j.toTl.typical - j.g50.typical), coldMonth: coldM.month, coldMonthInlet: coldM.inlet, coldMonthCost: coldM.cost, warmMonth: warmM.month, warmMonthInlet: warmM.inlet, warmMonthCost: warmM.cost, winterExtraPct: Math.round((F.temperatureRise(setF, coldM.inletNum) / F.temperatureRise(setF, warmM.inletNum) - 1) * 100), metroCount: metros.length, metroFirst: { city: metros[0].name.split(', ')[0].split('-')[0], name: metros[0].name, g50: fmt(metros[0].g50), e50: fmt(metros[0].e50), rpp: fmt(metros[0].rpp, 1) }, metroLeadCities: (() => { const c = metros.slice(0, 3).map((x) => x.name.split(', ')[0].split('-')[0]); return c.join(', '); })(), metroCheap: { name: mSorted[0].name, g50: fmt(mSorted[0].g50), e50: fmt(mSorted[0].e50), rpp: fmt(mSorted[0].rpp, 1) }, metroDear: { name: mSorted[mSorted.length - 1].name, g50: fmt(mSorted[mSorted.length - 1].g50), e50: fmt(mSorted[mSorted.length - 1].e50), rpp: fmt(mSorted[mSorted.length - 1].rpp, 1) }, metroSpread: fmt(mSorted[mSorted.length - 1].g50 - mSorted[0].g50), metroSkipped: metroSkipped.join('; '), metroYear: metros[0].year, rebate: s.rebate, notes: s.notes, heehrMax: fmt(sp.references.heehrHpwhMaxUsd.value), presetExtras,
 		};
 		// State-only sections (audit F-16): sourced utility and state rebates (data/hpwh-rebates.json) and the
 		// hand-written "what makes it different" text, whose {tokens} are filled from this state's own figures.
@@ -1961,6 +1980,15 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	const retex18 = units.find((u) => u.model === 'RETEX-18');
 	const v = units.filter((u) => u.kw208);
 	const lowPct = Math.round((F.powerAtVoltage(1, 240, e.lowVolts)) * 100);
+	// Tank heaters (GSC push 2026-12-05): one element runs at a time; branch circuit ≥ 125% of the rating (E3702.10).
+	const tankRows = sf.element.ratings.map((r) => {
+		const amps = F.electricAmps(r.watts / 1000, r.volts);
+		const min = (amps * e.storageRulePct) / 100;
+		const brk = F.smallestAtLeast(min, std, 'a')?.a ?? null;
+		const wire = brk === null ? null : e.smallConductorMaxA.find((c) => c.a >= brk)?.awg ?? null;
+		return { ...r, amps, min, brk, wire };
+	}).sort((a, b) => a.volts - b.volts || a.watts - b.watts);
+	const t4500 = tankRows.find((r) => r.watts === 4500 && r.volts === 240);
 	out['tankless-water-heater-electrical-requirements'] = {
 		meta: { ...derived('data/safety.json (Stiebel Eltron and Rheem published requirements, IRC 2021 ampacity rows)'), notes: 'Amps = kW × 1,000 ÷ 240 V (formulas.electricAmps); per circuit = amps ÷ number of circuits; breaker as % of draw = breaker ÷ amps per circuit; "125% would give" = the next standard breaker size (IRC Table E3705.6) at or above 125% of the amps per circuit, shown only to explain why manufacturer tables differ from the storage-tank rule; power on 208 V = kW × (208 ÷ 240)².' },
 		figures: {
@@ -1968,11 +1996,13 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			r18Amps: fmt(retex18.total), r18Per: fmt(retex18.per, 1), r18Breaker: retex18.breakerA, r18Pct: retex18.pct,
 			lowPct, lowLossPct: 100 - lowPct, t24kw208: fmt(F.powerAtVoltage(24, 240, e.lowVolts), 1),
 			t24kw: fmt(tempra24.kw), t24Watts: fmt(tempra24.kw * 1000), r18kw: fmt(retex18.kw), r18Circuits: retex18.circuits, maxKw: fmt(Math.max(...units.map((u) => u.kw))),
+			tank4500Amps: fmt(t4500.amps, 1), tank4500Min: fmt(t4500.min, 1), tank4500Brk: t4500.brk, tank4500Wire: t4500.wire,
 			maxAmps: fmt(Math.max(...units.map((u) => u.total))), minPct: Math.min(...units.map((u) => u.pct)), maxPct: Math.max(...units.map((u) => u.pct)),
 		},
 		tables: {
 			units: table('What two manufacturers specify for their electric tankless units (240 V)', [{ key: 'model', label: 'Model' }, { key: 'kw', label: 'Power', unit: 'kW', num: true }, { key: 'amps', label: 'Total draw', unit: 'A', num: true }, { key: 'breakers', label: 'Breakers (double-pole)' }, { key: 'per', label: 'Draw per circuit', unit: 'A', num: true }, { key: 'pct', label: 'Breaker vs draw', num: true }, { key: 'wire', label: 'Copper wire per circuit' }, { key: 'service', label: 'Main service (maker)' }], units.map((u) => ({ model: `${u.maker} ${u.model}`, kw: fmt(u.kw, 1), amps: fmt(u.total, 1), breakers: `${u.circuits} × ${u.breakerA} A`, per: fmt(u.per, 1), pct: `${u.pct}%`, wire: u.wire, service: u.serviceA ? `${u.serviceA} A minimum` : 'Not stated' })), { source: `Breakers, wire and service minimums as published by Stiebel Eltron (Tempra Trend/Plus specifications, rev. 6.2025) and Rheem (form THD-PTE Rev. 2), checked ${sf.references['stiebel-tempra'].checked}. Draw = kW × 1,000 ÷ 240 V; draw per circuit assumes the load is split evenly. Not a wiring design: the installation manual of your unit and your local code decide.`, sourceUrl: meth, sourceDate: sf.meta.sourceDate }),
 			ampacity: table(`Copper wire ampacity in the code (${e.edition}, Table E3705.1, excerpt)`, [{ key: 'awg', label: 'Copper wire' }, { key: 'c60', label: '60 °C column (NM cable)', unit: 'A', num: true }, { key: 'c75', label: '75 °C column', unit: 'A', num: true }, { key: 'c90', label: '90 °C column', unit: 'A', num: true }], e.ampacity.map((r) => ({ awg: `${r.awg} AWG`, c60: fmt(r.c60), c75: fmt(r.c75), c90: fmt(r.c90) })), { source: `${e.edition}, Table E3705.1 [NEC 310.16], copper rows 10 to 4 AWG only. NM cable is held to the 60 °C column (E3705.4.4 [334.80]); terminations on circuits of 100 A or less use 60 °C unless the equipment is marked otherwise (E3705.4.1 [110.14(C)]). Ambient temperature and bundling corrections also apply.`, sourceUrl: sf.references['irc-2021-electrical'].sourceUrl, sourceDate: sf.references['irc-2021-electrical'].checked }),
+			tank: table(`Tank electric water heaters: amps and the code's minimum breaker (${e.edition})`, [{ key: 'w', label: 'Element', unit: 'W', num: true }, { key: 'v', label: 'Volts', unit: 'V', num: true }, { key: 'a', label: 'Draw', unit: 'A', num: true }, { key: 'min', label: '125% minimum', unit: 'A', num: true }, { key: 'brk', label: 'Smallest standard breaker', unit: 'A', num: true }, { key: 'wire', label: 'Smallest copper wire for that breaker' }], tankRows.map((r) => ({ w: fmt(r.watts), v: r.volts, a: fmt(r.amps, 1), min: fmt(r.min, 1), brk: r.brk ?? '—', wire: r.wire ? `${r.wire} AWG` : '—' })), { source: `Element ratings: ${sf.element.ratingsSource}. Draw = watts ÷ volts, one element at a time (A. O. Smith: the control "only energizes one element at a time"). 125% rule for storage heaters of ${e.storageMaxGallons} gallons or less: ${e.edition} E3702.10 [NEC 422.13]; standard sizes: Table E3705.6 [240.6]; small-wire breaker limits: Table E3705.5.3 [240.4(D)]. A minimum, not a design: the heater's label and manual can require more.`, sourceUrl: sf.references['irc-2021-electrical'].sourceUrl, sourceDate: sf.references['irc-2021-electrical'].checked }),
 			v208: table('The same unit on 208 V instead of 240 V', [{ key: 'model', label: 'Model' }, { key: 'kw', label: 'At 240 V', unit: 'kW', num: true }, { key: 'calc', label: 'Ohm\'s law at 208 V', unit: 'kW', num: true }, { key: 'maker', label: 'Maker lists at 208 V', unit: 'kW', num: true }], v.map((u) => ({ model: `${u.maker} ${u.model}`, kw: fmt(u.kw, 1), calc: fmt(F.powerAtVoltage(u.kw, 240, e.lowVolts), 1), maker: fmt(u.kw208, 1) })), { source: `kW × (208 ÷ 240)²; maker figures from the Stiebel Eltron Tempra specifications. Rheem: 240 V units on 208 V give "25% reduced temperature output".`, sourceUrl: meth, sourceDate: sf.meta.sourceDate }),
 		},
 		tanklessDefault: (() => {

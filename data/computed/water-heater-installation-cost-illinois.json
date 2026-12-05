@@ -265,12 +265,20 @@
     "warmMonthInlet": "70.4",
     "warmMonthCost": "12",
     "winterExtraPct": 48,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Chicago",
+      "name": "Chicago-Naperville-Elgin, IL-IN",
+      "g50": "1,841",
+      "e50": "1,606",
+      "rpp": "103.6"
+    },
+    "metroLeadCities": "Chicago, Peoria, Rockford",
     "metroCheap": {
-      "name": "Peoria, IL",
-      "g50": "1,729",
-      "e50": "1,512",
-      "rpp": "91.2"
+      "name": "Decatur, IL",
+      "g50": "1,704",
+      "e50": "1,491",
+      "rpp": "88.4"
     },
     "metroDear": {
       "name": "Chicago-Naperville-Elgin, IL-IN",
@@ -278,7 +286,7 @@
       "e50": "1,606",
       "rpp": "103.6"
     },
-    "metroSpread": "112",
+    "metroSpread": "137",
     "metroSkipped": "",
     "metroYear": 2024,
     "rebate": {
@@ -331,7 +339,7 @@
       "Illinois's price level matches the U.S. average exactly, so its prices are the national prices; only your metro area moves them.",
       "Natural gas is cheap in Illinois ($1.07 per therm, the 12th lowest of the 50 states and DC), so a gas tank costs only about $174 a year to run, and gas stays the cheapest tank to own over 10 years.",
       "69% of Illinois homes heat water with natural gas, against 48% nationally, so most replacements here are gas-to-gas with an existing vent and gas line.",
-      "Where you live inside Illinois matters: the same 50-gallon gas job is about $1,841 in the Chicago-Naperville-Elgin, IL-IN area and $1,729 in the Peoria, IL area.",
+      "Where you live inside Illinois matters: the same 50-gallon gas job is about $1,841 in the Chicago-Naperville-Elgin, IL-IN area and $1,704 in the Decatur, IL area.",
       "Chicago spells out how a replacement must be connected."
     ]
   },
@@ -638,15 +646,33 @@
           "e50": "1,524"
         },
         {
+          "name": "Bloomington, IL",
+          "rpp": "93.5",
+          "g50": "1,750",
+          "e50": "1,530"
+        },
+        {
+          "name": "Kankakee, IL",
+          "rpp": "96.4",
+          "g50": "1,777",
+          "e50": "1,552"
+        },
+        {
+          "name": "Decatur, IL",
+          "rpp": "88.4",
+          "g50": "1,704",
+          "e50": "1,491"
+        },
+        {
           "name": "Illinois statewide",
           "rpp": "100.0",
           "g50": "1,809",
           "e50": "1,579"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL16980, RPPALL37900, RPPALL40420, RPPALL16580, RPPALL44100); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL16980, RPPALL37900, RPPALL40420, RPPALL16580, RPPALL44100, RPPALL14010, RPPALL28100, RPPALL19500); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL16980",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Illinois month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",
