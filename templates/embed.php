@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $hwm_slug = (string) $hwm_embed_entry['slug'];
+$GLOBALS['hwm_embed'] = true; // parts/label-photo.php prints nothing in an embed (keeps the frame small).
 $hwm_out  = hwm_tool_content( $hwm_slug, $hwm_embed_entry );
 ?><!doctype html>
 <html lang="<?php echo esc_attr( (string) hwm_site( 'language' ) ); ?>">

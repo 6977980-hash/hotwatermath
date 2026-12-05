@@ -1,7 +1,7 @@
 /**
  * label-reader.js: read a water heater rating plate from a photo, in the visitor's browser.
  * Shared by the age calculator (and the brand age pages) and the model number lookup. It is loaded with a
- * dynamic import() only when the page has the photo control, and the text recognition engine (Tesseract.js,
+ * dynamic import() after the page, only when the page has the photo control (never in /embed/), and the text recognition engine (Tesseract.js,
  * self-hosted in assets/vendor/tesseract-7.0.0/, about data/label-reader.json → client.downloadMb MB) loads only
  * after the visitor picks a photo. The photo never leaves the device: it is drawn on a canvas and read in a Web Worker.
  *
@@ -9,7 +9,8 @@
  * Data: data/label-reader.json → client (brand names, confusable characters), printed by parts/label-photo.php.
  */
 
-import { decodeModel } from './formulas.js';
+import { decodeModel, decodeSerial } from './formulas.js';
+import { track } from './ui.js';
 
 const SIMD_TEST = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
 
@@ -319,10 +320,30 @@ export async function prepareImage(file, maxSide, turn = 0) {
 }
 
 /**
- * Wire one photo control (parts/label-photo.php) to a calculator form.
- * @param {{root:HTMLElement, form:HTMLFormElement, check?:object, track?:Function}} opts
+ * Validators from a tool's client data: a serial "fits" when the brand's date code decodes it to a plausible date
+ * (age calculator: cfg.brands; model lookup: cfg.serialBrands); a model fits the brand's model rule (lookup only;
+ * elsewhere parseLabelText uses the rules printed with the photo control).
  */
-export function attachLabelReader({ root, form, check = {}, track = () => {} }) {
+export function toolChecks(toolCfg) {
+	const serialBrands = toolCfg.brands || toolCfg.serialBrands || {};
+	const check = {
+		serial: (v, id) => {
+			const o = (toolCfg.brandOptions || []).find((x) => x.id === id);
+			const code = o && o.decodeAs ? serialBrands[o.decodeAs] : null;
+			const now = new Date();
+			return Boolean(code && decodeSerial(v, code.patterns, now, now.getFullYear() - toolCfg.maxAgeYears));
+		},
+	};
+	if (toolCfg.models && toolCfg.modelMap) check.model = (v, id) => Boolean(toolCfg.modelMap[id] && decodeModel(v, toolCfg.models[toolCfg.modelMap[id]].patterns));
+	return check;
+}
+
+/**
+ * Wire one photo control (parts/label-photo.php) to a calculator form.
+ * @param {{root:HTMLElement, form:HTMLFormElement, toolCfg:object}} opts toolCfg = the tool's client data.
+ */
+export function attachLabelReader({ root, form, toolCfg }) {
+	const check = toolChecks(toolCfg);
 	const box = root.querySelector('[data-lr]');
 	const cfgEl = document.getElementById('hwm-lr-data');
 	if (!box || !cfgEl || box.dataset.lrReady) return;
