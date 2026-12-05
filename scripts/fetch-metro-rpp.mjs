@@ -1,5 +1,5 @@
 /**
- * Writes data/metro-price-parities.json: the five largest metropolitan areas of each state that has a state cost page
+ * Writes data/metro-price-parities.json: the eight largest metropolitan areas of each state that has a state cost page
  * (data/state-pages.json), with BEA's Regional Price Parity (all items) for each, read from FRED.
  *
  * Largest = Census Vintage 2025 CBSA population estimate (POPESTIMATE2025), metropolitan statistical areas only, listed
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CENSUS = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv';
-const PER_STATE = 5;
+const PER_STATE = 8;
 const get = async (url) => {
 	const res = await fetch(url, { headers: { 'User-Agent': 'HotWaterMath-data/1.0 (+https://hotwatermath.com/methodology/)' } });
 	if (!res.ok) throw new Error(`${res.status} ${url}`);

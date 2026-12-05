@@ -55,7 +55,7 @@ $hwm_rule = (array) hwm_raw( $hwm_tr, 'rules' );
 </dl>
 <?php echo hwm_table( 'computed/reference-tables', 'fixtures' ); // phpcs:ignore -- escaped in the part. ?>
 
-<h2>Tankless water heater size chart</h2>
+<h2>Tankless water heater size chart: GPM by temperature rise</h2>
 <p>Read across from your temperature rise to see the most hot water each size can make. A <?php echo $hwm_v( 'chartHighlight.gasBtuh' ); // phpcs:ignore ?> BTU/h gas unit, the largest common size for homes, delivers about <?php echo $hwm_v( 'chartHighlight.gasGpm' ); // phpcs:ignore ?> GPM at a <?php echo $hwm_v( 'chartHighlight.rise' ); // phpcs:ignore ?> °F rise; a <?php echo $hwm_v( 'chartHighlight.kw' ); // phpcs:ignore ?> kW electric unit delivers about <?php echo $hwm_v( 'chartHighlight.elecGpm' ); // phpcs:ignore ?> GPM at the same rise.</p>
 <?php echo hwm_table( $hwm_c, 'gasChart' ); // phpcs:ignore ?>
 <?php echo hwm_table( $hwm_c, 'electricChart' ); // phpcs:ignore ?>
@@ -127,6 +127,10 @@ $faq    = array(
 	array(
 		'q' => 'What size tankless water heater do I need for a family of 4?',
 		'a' => 'Most families of four size for two showers and a bathroom faucet at once, about ' . hwm_value( $hwm_c, 'climate.0.mixedGpm' ) . ' GPM at the fixtures, of which about ' . hwm_value( $hwm_c, 'climate.0.gpm' ) . ' GPM is hot water in a warm state. In ' . $hwm_c0['name'] . ' that needs about ' . $hwm_c0['gasInput'] . ' BTU/h of gas input; in ' . $hwm_c2['name'] . ' about ' . $hwm_c2['gasInput'] . ' BTU/h, which takes ' . $hwm_c2['gasUnits'] . ' units. Enter your state and fixtures for your number.',
+	),
+	array(
+		'q' => 'How many GPM do I need from a tankless water heater?',
+		'a' => 'Add the flow of the fixtures you run at the same time, then keep only the hot share. Two showers running at once are about ' . hwm_value( $hwm_c, 'defaultCase.mixedGpm' ) . ' GPM at the showerheads but about ' . hwm_value( $hwm_c, 'defaultCase.gpm' ) . ' GPM of hot water at a ' . hwm_value( $hwm_c, 'defaultCase.rise' ) . ' °F rise. Then check the size chart: a unit\'s GPM falls as the rise grows.',
 	),
 	array(
 		'q' => 'What size tankless water heater do I need for 2 or 3 bathrooms?',

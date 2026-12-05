@@ -272,12 +272,20 @@
     "warmMonthInlet": "73.7",
     "warmMonthCost": "22",
     "winterExtraPct": 38,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Los Angeles",
+      "name": "Los Angeles-Long Beach-Anaheim, CA",
+      "g50": "1,932",
+      "e50": "1,682",
+      "rpp": "113.6"
+    },
+    "metroLeadCities": "Los Angeles, Riverside, San Francisco",
     "metroCheap": {
-      "name": "Riverside-San Bernardino-Ontario, CA",
-      "g50": "1,868",
-      "e50": "1,628",
-      "rpp": "106.4"
+      "name": "Bakersfield-Delano, CA",
+      "g50": "1,817",
+      "e50": "1,586",
+      "rpp": "100.9"
     },
     "metroDear": {
       "name": "San Francisco-Oakland-Fremont, CA",
@@ -285,7 +293,7 @@
       "e50": "1,698",
       "rpp": "115.6"
     },
-    "metroSpread": "83",
+    "metroSpread": "134",
     "metroSkipped": "",
     "metroYear": 2024,
     "rebate": {
@@ -351,7 +359,7 @@
       "Electricity is expensive in California (31.35 cents per kWh, the 2nd highest), so a standard electric tank costs about $910 a year to run and a heat pump saves about $687 a year against it.",
       "Natural gas costs more here than in most states ($2.15 per therm, the 4th highest), so gas's running-cost advantage is smaller than the national picture suggests.",
       "78% of California homes heat water with natural gas, against 48% nationally, so most replacements here are gas-to-gas with an existing vent and gas line.",
-      "Where you live inside California matters: the same 50-gallon gas job is about $1,951 in the San Francisco-Oakland-Fremont, CA area and $1,868 in the Riverside-San Bernardino-Ontario, CA area.",
+      "Where you live inside California matters: the same 50-gallon gas job is about $1,951 in the San Francisco-Oakland-Fremont, CA area and $1,817 in the Bakersfield-Delano, CA area.",
       "California requires earthquake straps.",
       "California's energy code applies to a replacement too."
     ]
@@ -659,15 +667,33 @@
           "e50": "1,630"
         },
         {
+          "name": "San Jose-Sunnyvale-Santa Clara, CA",
+          "rpp": "110.4",
+          "g50": "1,904",
+          "e50": "1,658"
+        },
+        {
+          "name": "Fresno, CA",
+          "rpp": "102.2",
+          "g50": "1,829",
+          "e50": "1,596"
+        },
+        {
+          "name": "Bakersfield-Delano, CA",
+          "rpp": "100.9",
+          "g50": "1,817",
+          "e50": "1,586"
+        },
+        {
           "name": "California statewide",
           "rpp": "110.7",
           "g50": "1,907",
           "e50": "1,661"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL31080, RPPALL40140, RPPALL41860, RPPALL41740, RPPALL40900); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL31080, RPPALL40140, RPPALL41860, RPPALL41740, RPPALL40900, RPPALL41940, RPPALL23420, RPPALL12540); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL31080",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "California month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",

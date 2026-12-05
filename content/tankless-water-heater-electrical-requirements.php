@@ -47,6 +47,12 @@ hwm_part( 'safety-notice', array( 'gas' => false, 'power' => true, 'scald' => fa
 <p>For a tankless unit, the manufacturer's marked rating governs, and it must not be exceeded (E4101.4.1). Stiebel Eltron states its approach plainly: "Overcurrent protection sized at 100% of load. Tankless water heaters are considered a non-continuous load." Its Tempra 24 draws <?php echo $hwm_v( 't24Per' ); // phpcs:ignore ?> A per circuit on <?php echo $hwm_v( 't24Breaker' ); // phpcs:ignore ?> A breakers. Rheem's RETEX-18 draws <?php echo $hwm_v( 'r18Per' ); // phpcs:ignore ?> A per circuit on <?php echo $hwm_v( 'r18Breaker' ); // phpcs:ignore ?> A breakers, <?php echo $hwm_v( 'r18Pct' ); // phpcs:ignore ?>% of the draw.</p>
 <p>Applying the storage-tank rule anyway would put the Tempra 24 on <?php echo $hwm_v( 't24At125' ); // phpcs:ignore ?> A breakers, above the <?php echo $hwm_v( 't24Breaker' ); // phpcs:ignore ?> A its maker specifies, which the code does not allow. If your electrician or inspector reads it differently in your area, their reading wins; what should never happen is a breaker larger than the one marked on the unit.</p>
 
+<h2>What breaker and amps does a tank electric water heater need?</h2>
+<p>A standard 4,500-watt tank heater draws <?php echo $hwm_v( 'tank4500Amps' ); // phpcs:ignore ?> amps at 240 volts, and the code's minimum is a <?php echo $hwm_v( 'tank4500Brk' ); // phpcs:ignore ?> A circuit on <?php echo $hwm_v( 'tank4500Wire' ); // phpcs:ignore ?> AWG copper. Here the 125% rule does apply: a tank of <?php echo $hwm_s( 'storageMaxGallons' ); // phpcs:ignore ?> gallons or less needs a circuit of at least 125% of its rating, <?php echo $hwm_v( 'tank4500Min' ); // phpcs:ignore ?> A for this one (<?php echo esc_html( $hwm_irc ); ?>, E3702.10).</p>
+<p>Tank size does not change the amps; the element wattage on the data plate does. A typical electric tank has an upper and a lower element, and A. O. Smith's guide says its control "only energizes one element at a time", so the draw is one element's watts divided by the voltage. The table works the code's minimum out for the element ratings sold for home water heaters.</p>
+<?php echo hwm_table( $hwm_c, 'tank' ); // phpcs:ignore -- escaped in the part. ?>
+<p>These are code minimums, not a design. The heater's label and installation manual can ask for a larger breaker, the breaker may never exceed what the label allows, and a long run may need larger wire. A heat pump water heater lists its own circuit on the label. Replacing an element with a different wattage changes all of this, which is why the <?php echo hwm_link( 'water-heater-element-replacement', 'element replacement guide' ); // phpcs:ignore ?> says to match the data plate.</p>
+
 <h2>What wire size does a tankless water heater need?</h2>
 <p>The size in the manual, at the temperature rating the manual names. Stiebel Eltron specifies 8 AWG copper for most Tempra circuits and adds: "Copper conductors with a temperature rating of <?php echo $hwm_s( 'stiebelConductorC' ); // phpcs:ignore ?> °C or greater must be used." Rheem specifies 6 or 8 AWG copper. The temperature rating matters because the code gives the same wire a different ampacity in each column.</p>
 <?php echo hwm_table( $hwm_c, 'ampacity' ); // phpcs:ignore -- escaped in the part. ?>
@@ -110,6 +116,10 @@ $faq = array(
 	array(
 		'q' => 'Does a tankless water heater need 200 amp service?',
 		'a' => 'It depends on the unit and the rest of the house. Stiebel Eltron recommends minimum services from ' . hwm_value( 'safety', 'electrical.units.0.serviceA' ) . ' A for its smallest model to ' . hwm_value( 'safety', 'electrical.units.4.serviceA' ) . ' A for its ' . hwm_value( 'safety', 'electrical.units.4.kw' ) . ' kW model and ' . hwm_value( 'safety', 'electrical.units.5.serviceA' ) . ' A for ' . hwm_value( $hwm_c, 'figures.maxKw' ) . ' kW. An electrician\'s load calculation for your home decides.',
+	),
+	array(
+		'q' => 'What size breaker does a 50-gallon electric water heater need?',
+		'a' => 'It depends on the element wattage on the data plate, not the gallons. A common 4,500-watt element draws ' . hwm_value( $hwm_c, 'figures.tank4500Amps' ) . ' amps at 240 volts, so the code minimum is a ' . hwm_value( $hwm_c, 'figures.tank4500Brk' ) . ' A double-pole breaker on ' . hwm_value( $hwm_c, 'figures.tank4500Wire' ) . ' AWG copper (125% rule, IRC E3702.10). The heater\'s label and manual can require more, and an electrician confirms it.',
 	),
 	array(
 		'q' => 'Is a tankless water heater a continuous load?',

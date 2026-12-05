@@ -265,12 +265,20 @@
     "warmMonthInlet": "61.2",
     "warmMonthCost": "14",
     "winterExtraPct": 34,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Detroit",
+      "name": "Detroit-Warren-Dearborn, MI",
+      "g50": "1,812",
+      "e50": "1,581",
+      "rpp": "100.3"
+    },
+    "metroLeadCities": "Detroit, Grand Rapids, Lansing",
     "metroCheap": {
-      "name": "Flint, MI",
-      "g50": "1,746",
-      "e50": "1,526",
-      "rpp": "93.0"
+      "name": "Saginaw, MI",
+      "g50": "1,726",
+      "e50": "1,510",
+      "rpp": "90.9"
     },
     "metroDear": {
       "name": "Ann Arbor, MI",
@@ -278,7 +286,7 @@
       "e50": "1,586",
       "rpp": "100.9"
     },
-    "metroSpread": "71",
+    "metroSpread": "91",
     "metroSkipped": "",
     "metroYear": 2024,
     "rebate": {
@@ -331,7 +339,7 @@
       "Natural gas is cheap in Michigan ($1.03 per therm, the 9th lowest of the 50 states and DC), so a gas tank costs only about $187 a year to run, and gas stays the cheapest tank to own over 10 years.",
       "66% of Michigan homes heat water with natural gas, against 48% nationally, so most replacements here are gas-to-gas with an existing vent and gas line.",
       "Incoming water drops to about 41.2 °F in the coldest month, so a whole-house tankless unit runs only one shower at full hot flow at a time in winter; a tank, or two tankless units, suits larger households better.",
-      "Where you live inside Michigan matters: the same 50-gallon gas job is about $1,817 in the Ann Arbor, MI area and $1,746 in the Flint, MI area.",
+      "Where you live inside Michigan matters: the same 50-gallon gas job is about $1,817 in the Ann Arbor, MI area and $1,726 in the Saginaw, MI area.",
       "Michigan lets a homeowner pull the plumbing permit."
     ]
   },
@@ -638,15 +646,33 @@
           "e50": "1,586"
         },
         {
+          "name": "Kalamazoo-Portage, MI",
+          "rpp": "94.8",
+          "g50": "1,761",
+          "e50": "1,539"
+        },
+        {
+          "name": "Saginaw, MI",
+          "rpp": "90.9",
+          "g50": "1,726",
+          "e50": "1,510"
+        },
+        {
+          "name": "Muskegon-Norton Shores, MI",
+          "rpp": "92.5",
+          "g50": "1,741",
+          "e50": "1,523"
+        },
+        {
           "name": "Michigan statewide",
           "rpp": "96.2",
           "g50": "1,774",
           "e50": "1,550"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL19820, RPPALL24340, RPPALL29620, RPPALL22420, RPPALL11460); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL19820, RPPALL24340, RPPALL29620, RPPALL22420, RPPALL11460, RPPALL28020, RPPALL40980, RPPALL34740); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL19820",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Michigan month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",

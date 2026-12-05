@@ -38,8 +38,9 @@ $hwm_questions = array(
 
 /** Calculators grouped by the job the visitor has (slug lists; a slug that is not open is skipped). */
 $hwm_tool_groups = array(
-	array( 'Size it', array( 'water-heater-size-calculator', 'tankless-water-heater-size-calculator', 'water-heater-expansion-tank-size' ) ),
-	array( 'Old or broken unit', array( 'water-heater-age-calculator', 'repair-or-replace-water-heater' ) ),
+	array( 'Start here', array( 'water-heater-size-calculator', 'tankless-water-heater-size-calculator', 'water-heater-age-calculator' ) ),
+	array( 'Size it', array( 'water-heater-expansion-tank-size' ) ),
+	array( 'Old or broken unit', array( 'repair-or-replace-water-heater' ) ),
 	array( 'Compare costs', array( 'water-heater-cost-calculator', 'tankless-vs-tank-water-heater', 'gas-vs-electric-water-heater' ) ),
 );
 $hwm_by_slug = array();
@@ -50,7 +51,7 @@ foreach ( $hwm_tools as $hwm_t ) {
 $hwm_placed = array_merge( ...array_column( $hwm_tool_groups, 1 ) );
 foreach ( array_keys( $hwm_by_slug ) as $hwm_s ) {
 	if ( ! in_array( $hwm_s, $hwm_placed, true ) ) {
-		$hwm_tool_groups[2][1][] = $hwm_s;
+		$hwm_tool_groups[3][1][] = $hwm_s;
 	}
 }
 
@@ -123,7 +124,7 @@ $hwm_per_group = 8;
 			<?php foreach ( $hwm_group[1] as $hwm_s ) : ?>
 				<?php if ( ! isset( $hwm_by_slug[ $hwm_s ] ) ) { continue; } ?>
 				<?php $hwm_p = $hwm_by_slug[ $hwm_s ]; ?>
-				<li class="card card--tool">
+				<li class="card card--tool<?php echo 'Start here' === $hwm_group[0] ? ' card--featured' : ''; ?>">
 					<span class="card__top"><?php echo $hwm_icon( (string) $hwm_p['slug'] ); // phpcs:ignore -- our own static SVG. ?><span class="card__tag"><?php echo esc_html( $hwm_group[0] ); ?></span></span>
 					<h3><a href="<?php echo esc_url( hwm_url( $hwm_p['slug'] ) ); ?>"><?php echo esc_html( (string) $hwm_p['title'] ); ?></a></h3>
 					<p><?php echo esc_html( (string) ( $hwm_p['summary'] ?? '' ) ); ?></p>

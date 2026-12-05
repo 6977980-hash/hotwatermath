@@ -672,5 +672,165 @@
       "month": "December",
       "weeks": "49–53"
     }
-  ]
+  ],
+  "tables": {
+    "ageByYear": {
+      "caption": "State serial start, build year and age (as of November 2026, mid-year build assumed)",
+      "columns": [
+        {
+          "key": "start",
+          "label": "First two digits"
+        },
+        {
+          "key": "year",
+          "label": "Built"
+        },
+        {
+          "key": "age",
+          "label": "Age (years)",
+          "num": true
+        },
+        {
+          "key": "used",
+          "label": "Share of a 13-year tank life",
+          "num": true
+        },
+        {
+          "key": "status",
+          "label": "What it means"
+        }
+      ],
+      "rows": [
+        {
+          "start": "25",
+          "year": "2025",
+          "age": "1",
+          "used": "10%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "24",
+          "year": "2024",
+          "age": "2",
+          "used": "18%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "23",
+          "year": "2023",
+          "age": "3",
+          "used": "25%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "22",
+          "year": "2022",
+          "age": "4",
+          "used": "33%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "21",
+          "year": "2021",
+          "age": "5",
+          "used": "41%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "20",
+          "year": "2020",
+          "age": "6",
+          "used": "49%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "19",
+          "year": "2019",
+          "age": "7",
+          "used": "56%",
+          "status": "Well within expected life"
+        },
+        {
+          "start": "18",
+          "year": "2018",
+          "age": "8",
+          "used": "64%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "17",
+          "year": "2017",
+          "age": "9",
+          "used": "72%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "16",
+          "year": "2016",
+          "age": "10",
+          "used": "79%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "15",
+          "year": "2015",
+          "age": "11",
+          "used": "87%",
+          "status": "Getting older: plan ahead"
+        },
+        {
+          "start": "14",
+          "year": "2014",
+          "age": "12",
+          "used": "95%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "13",
+          "year": "2013",
+          "age": "13",
+          "used": "102%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "12",
+          "year": "2012",
+          "age": "14",
+          "used": "110%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "11",
+          "year": "2011",
+          "age": "15",
+          "used": "118%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "10",
+          "year": "2010",
+          "age": "16",
+          "used": "125%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "09",
+          "year": "2009",
+          "age": "17",
+          "used": "133%",
+          "status": "Near or past expected life"
+        },
+        {
+          "start": "08",
+          "year": "2008",
+          "age": "18",
+          "used": "141%",
+          "status": "Near or past expected life"
+        }
+      ],
+      "source": "Serial code: State pattern on this page; typical tank life 13 years (10 to 15) from U.S. Department of Energy figures; bands: our age calculator",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-09209.htm",
+      "sourceDate": "2026-11-12"
+    }
+  }
 }

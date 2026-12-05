@@ -90,6 +90,10 @@ $hwm_tf  = static fn( int $i ): string => esc_html( hwm_value( $hwm_et, 'expansi
 <?php
 $faq = array(
 	array(
+		'q' => 'What size expansion tank do I need for a 40-gallon water heater?',
+		'a' => 'A ' . hwm_value( $hwm_c, 'tables.quick.rows.1.p60' ) . '-gallon thermal expansion tank at ' . hwm_value( $hwm_c, 'figures.supply' ) . ' psi supply pressure with the heater set to ' . hwm_value( $hwm_c, 'figures.temp' ) . ' °F, the smallest common size. Set the tank\'s air charge to your water pressure before it goes in. The chart above shows every heater size.',
+	),
+	array(
 		'q' => 'What size expansion tank do I need for a 50-gallon water heater?',
 		'a' => 'Usually a ' . hwm_value( $hwm_c, 'figures.d0.tank' ) . '. At ' . hwm_value( $hwm_c, 'figures.temp' ) . ' °F and ' . hwm_value( $hwm_c, 'figures.supply' ) . ' psi supply, a 50-gallon heater needs about ' . hwm_value( $hwm_c, 'figures.d0.required' ) . ' gallons of tank volume. At ' . hwm_value( $hwm_c, 'figures.maxSupply' ) . ' psi it needs ' . hwm_value( $hwm_c, 'figures.r50at80.required' ) . ' gallons, still a ' . hwm_value( $hwm_c, 'figures.r50at80.tank' ) . '. Hotter settings may need a ' . hwm_value( $hwm_c, 'figures.r80.safer' ) . '.',
 	),

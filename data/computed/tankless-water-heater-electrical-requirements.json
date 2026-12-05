@@ -23,6 +23,10 @@
     "r18kw": "18",
     "r18Circuits": 2,
     "maxKw": "36",
+    "tank4500Amps": "18.8",
+    "tank4500Min": "23.4",
+    "tank4500Brk": 25,
+    "tank4500Wire": "10",
     "maxAmps": "150",
     "minPct": 100,
     "maxPct": 120
@@ -240,6 +244,98 @@
         }
       ],
       "source": "2021 International Residential Code, Part VIII, Table E3705.1 [NEC 310.16], copper rows 10 to 4 AWG only. NM cable is held to the 60 °C column (E3705.4.4 [334.80]); terminations on circuits of 100 A or less use 60 °C unless the equipment is marked otherwise (E3705.4.1 [110.14(C)]). Ambient temperature and bundling corrections also apply.",
+      "sourceUrl": "https://codes.iccsafe.org/content/IRC2021P2/chapter-37-branch-circuit-and-feeder-requirements",
+      "sourceDate": "2026-11-13"
+    },
+    "tank": {
+      "caption": "Tank electric water heaters: amps and the code's minimum breaker (2021 International Residential Code, Part VIII)",
+      "columns": [
+        {
+          "key": "w",
+          "label": "Element",
+          "unit": "W",
+          "num": true
+        },
+        {
+          "key": "v",
+          "label": "Volts",
+          "unit": "V",
+          "num": true
+        },
+        {
+          "key": "a",
+          "label": "Draw",
+          "unit": "A",
+          "num": true
+        },
+        {
+          "key": "min",
+          "label": "125% minimum",
+          "unit": "A",
+          "num": true
+        },
+        {
+          "key": "brk",
+          "label": "Smallest standard breaker",
+          "unit": "A",
+          "num": true
+        },
+        {
+          "key": "wire",
+          "label": "Smallest copper wire for that breaker"
+        }
+      ],
+      "rows": [
+        {
+          "w": "1,500",
+          "v": 120,
+          "a": "12.5",
+          "min": "15.6",
+          "brk": 20,
+          "wire": "12 AWG"
+        },
+        {
+          "w": "2,000",
+          "v": 120,
+          "a": "16.7",
+          "min": "20.8",
+          "brk": 25,
+          "wire": "10 AWG"
+        },
+        {
+          "w": "3,500",
+          "v": 240,
+          "a": "14.6",
+          "min": "18.2",
+          "brk": 20,
+          "wire": "12 AWG"
+        },
+        {
+          "w": "3,800",
+          "v": 240,
+          "a": "15.8",
+          "min": "19.8",
+          "brk": 20,
+          "wire": "12 AWG"
+        },
+        {
+          "w": "4,500",
+          "v": 240,
+          "a": "18.8",
+          "min": "23.4",
+          "brk": 25,
+          "wire": "10 AWG"
+        },
+        {
+          "w": "5,500",
+          "v": 240,
+          "a": "22.9",
+          "min": "28.6",
+          "brk": 30,
+          "wire": "10 AWG"
+        }
+      ],
+      "source": "Element ratings: Element ratings sold for residential water heaters (The Home Depot listings, 2026-11-13); the right one for your heater is the voltage and wattage on its data plate (A. O. Smith). Draw = watts ÷ volts, one element at a time (A. O. Smith: the control \"only energizes one element at a time\"). 125% rule for storage heaters of 120 gallons or less: 2021 International Residential Code, Part VIII E3702.10 [NEC 422.13]; standard sizes: Table E3705.6 [240.6]; small-wire breaker limits: Table E3705.5.3 [240.4(D)]. A minimum, not a design: the heater's label and manual can require more.",
       "sourceUrl": "https://codes.iccsafe.org/content/IRC2021P2/chapter-37-branch-circuit-and-feeder-requirements",
       "sourceDate": "2026-11-13"
     },

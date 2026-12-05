@@ -216,7 +216,7 @@
       "subtitle": "Flow, temperature rise and unit size for your home and state.",
       "quickAnswer": "Size for the fixtures you run at once in your coldest month. Two showers at a 70 °F rise need about 3.9 GPM of hot water, about 145,000 BTU/h of gas.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-14",
+      "dateModified": "2026-12-05",
       "scripts": [
         "tankless-size"
       ],
@@ -247,10 +247,10 @@
       "metaTitle": "Water Heater Size Calculator by Household | Hot Water Math",
       "description": "What size water heater do you need? Count your busiest hour to get the first hour rating and gas, electric or heat pump tank size, checked against makers.",
       "h1": "Water heater size calculator",
-      "subtitle": "Tank size by first hour rating.",
+      "subtitle": "A first hour rating calculator for tank size.",
       "quickAnswer": "Size a tank by first hour rating, not gallons. A typical family of four needs about 69 gallons: a 50-gallon gas or 55-gallon electric tank.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "scripts": [
         "tank-size"
       ],
@@ -285,7 +285,7 @@
       "subtitle": "Your quote, weighed against age.",
       "quickAnswer": "Replace if the tank leaks or the repair tops 50% of a new unit. Near the end of its life, replace once a repair tops 25%.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "repair-replace"
       ],
@@ -402,7 +402,7 @@
       "subtitle": "Lifespan by type from U.S. Department of Energy data, what shortens it, and a check for your own unit.",
       "quickAnswer": "A storage tank water heater, gas or electric, typically lasts about 13 years, usually 10 to 15. A tankless water heater averages about 20 years. Hard water and skipped flushing shorten both.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "age"
       ],
@@ -449,7 +449,7 @@
       "phase": "6d",
       "group": "Costs & Sizing",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "title": "Gas Line Size for a Tankless Water Heater",
       "summary": "What the fuel gas code tables say about pipe size for a tankless water heater, for discussion with your installer.",
       "metaTitle": "Gas Line Size for Tankless Water Heater | Hot Water Math",
@@ -477,7 +477,7 @@
       "phase": "6d",
       "group": "Costs & Sizing",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "title": "Tankless Water Heater Electrical Requirements",
       "summary": "Breakers, wire and service capacity for electric tankless units, from manufacturer manuals and the electrical code.",
       "metaTitle": "Tankless Water Heater Breaker and Wire Size | Hot Water Math",
@@ -509,7 +509,7 @@
       "metaTitle": "Bradford White Water Heater Age by Serial | Hot Water Math",
       "description": "Read a Bradford White water heater's age from the first two letters of its serial number: year and month letter charts, worked examples and a decoder.",
       "h1": "Bradford White water heater age",
-      "subtitle": "Read the year and month letters in the serial.",
+      "subtitle": "Read the year and month letters in the serial number.",
       "quickAnswer": "The first letter of a Bradford White serial is the year and the second is the month: XA means January 2021. Year letters repeat every 20 years.",
       "keywords": [
         "bradford white water heater serial number lookup",
@@ -518,7 +518,7 @@
         "bradford white date code"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "age"
       ],
@@ -535,7 +535,7 @@
       "metaTitle": "A. O. Smith Water Heater Age by Serial | Hot Water Math",
       "description": "Find an A. O. Smith water heater's age from its serial number: year and week since 2008, month letters before, CPSC-checked examples and a decoder.",
       "h1": "A. O. Smith water heater age",
-      "subtitle": "Read the build date from any A. O. Smith serial.",
+      "subtitle": "Read the build date from any A. O. Smith serial number.",
       "quickAnswer": "Since 2008, the first four digits of an A. O. Smith serial are the year and week: 2105 is week 5 of 2021. Older serials use a month letter.",
       "keywords": [
         "ao smith water heater serial number lookup",
@@ -544,7 +544,7 @@
         "a.o. smith serial number date"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "age"
       ],
@@ -587,7 +587,7 @@
       "metaTitle": "State Water Heater Age by Serial Number | Hot Water Math",
       "description": "Find a State water heater's age from its serial number: year and week since 2008, month letter codes before, recall-checked examples and a decoder.",
       "h1": "State water heater age",
-      "subtitle": "Read the build date from a State serial, any era.",
+      "subtitle": "Read the build date from a State serial number, any era.",
       "quickAnswer": "Since 2008, a State serial starts with the year and week: 1907 is week 7 of 2019. Before that, a month letter comes first: C05 is March 2005.",
       "keywords": [
         "state water heater serial number lookup",
@@ -596,7 +596,7 @@
         "state industries serial number"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "age"
       ],
@@ -942,7 +942,7 @@
       "phase": "6d",
       "group": "Troubleshooting & Care",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "title": "Water Heater Temperature Setting",
       "problemLabel": "Water too hot or not hot enough",
       "summary": "What temperature to set a water heater to, 120 vs 140 °F, scald times, Legionella guidance and how to check your tap.",
@@ -971,7 +971,7 @@
       "phase": "6d",
       "group": "Troubleshooting & Care",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "title": "Water Heater Pressure Relief Valve Leaking",
       "problemLabel": "Relief valve leaking",
       "summary": "Why the temperature and pressure relief valve drips or gushes, the pressure numbers that matter, and when the valve needs replacing.",
@@ -1118,7 +1118,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in California",
       "summary": "What a new water heater costs installed in California, itemized, with California energy prices, incoming water temperature and rebate status.",
@@ -1146,7 +1146,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Texas",
       "summary": "What a new water heater costs installed in Texas, itemized, with Texas energy prices, incoming water temperature and rebate status.",
@@ -1174,7 +1174,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Florida",
       "summary": "What a new water heater costs installed in Florida, itemized, with Florida energy prices, incoming water temperature and rebate status.",
@@ -1202,7 +1202,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in New York",
       "summary": "What a new water heater costs installed in New York, itemized, with New York energy prices, incoming water temperature and rebate status.",
@@ -1230,7 +1230,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Pennsylvania",
       "summary": "What a new water heater costs installed in Pennsylvania, itemized, with Pennsylvania energy prices, incoming water temperature and rebate status.",
@@ -1258,7 +1258,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Illinois",
       "summary": "What a new water heater costs installed in Illinois, itemized, with Illinois energy prices, incoming water temperature and rebate status.",
@@ -1286,7 +1286,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Ohio",
       "summary": "What a new water heater costs installed in Ohio, itemized, with Ohio energy prices, incoming water temperature and rebate status.",
@@ -1314,7 +1314,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Georgia",
       "summary": "What a new water heater costs installed in Georgia, itemized, with Georgia energy prices, incoming water temperature and rebate status.",
@@ -1342,7 +1342,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in North Carolina",
       "summary": "What a new water heater costs installed in North Carolina, itemized, with North Carolina energy prices, incoming water temperature and rebate status.",
@@ -1370,7 +1370,7 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in Michigan",
       "summary": "What a new water heater costs installed in Michigan, itemized, with Michigan energy prices, incoming water temperature and rebate status.",
@@ -1531,7 +1531,7 @@
       "status": "live",
       "phase": "6",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-14",
+      "dateModified": "2026-12-05",
       "title": "Expansion Tank Size Calculator",
       "summary": "Find the thermal expansion tank size your water heater needs from its gallons, setting and water pressure.",
       "metaTitle": "Water Heater Expansion Tank Size Calculator | Hot Water Math",

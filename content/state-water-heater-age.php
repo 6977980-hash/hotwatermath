@@ -100,9 +100,16 @@ hwm_part(
 
 <h2>Other names that use the State code</h2>
 <p>The Energy Trust of Oregon decoder lists many brand names under State Industries, among them <?php echo esc_html( implode( ', ', $hwm_alias ) ); ?>. If your label carries one of these names and says it was made by State Industries, choose State in the calculator.</p>
+<h3>State Select, Premier and ProLine water heater age</h3>
+<p>These are State's own product lines, not other brands, so they are dated with the State code on this page. State's <?php echo $hwm_ext( 'https://www.statewaterheaters.com/media/catalogs/pocket_guide-old.pdf', 'pocket product catalog' ); // phpcs:ignore ?> lists Premier and Select gas models, and its current site sells ProLine models. Choose State in the calculator for any of them.</p>
 <h3>Kenmore water heater age</h3>
 <p>Kenmore is the tricky one: Kenmore water heaters were made by more than one manufacturer, so the State code only fits units whose plate names State or A. O. Smith as the maker. For those, the CPSC's 2018 recall is clear: it lists Kenmore among the A. O. Smith-made brands whose first four serial digits, <?php echo esc_html( $hwm_r18['firstDigits'] . ' to ' . $hwm_r18['lastDigits'] ); ?> in the recall, are the year and week of production. A Kenmore serial starting with four digits therefore reads like this page's current code; choose Kenmore in the calculator and it applies the State rules with a warning.</p>
 <p>If your Kenmore plate names another maker, or the serial does not fit any layout above, enter the year printed on the label instead of guessing.</p>
+
+<h2>How old is my State water heater? Age by serial number</h2>
+<p>For any State tank built since 2008, the first two digits of the serial number are the build year. Find them in the table to see the heater's age now and how much of a typical tank's life it has used.</p>
+<?php echo hwm_table( $hwm_c, 'ageByYear' ); // phpcs:ignore -- escaped in the part. ?>
+<p>The next two digits are the week, so 01 to 26 is the first half of the year and 27 to 53 the second; the table assumes mid-year. Serials that start with a letter are older than 2008: use the decoder above. The "what it means" column uses the same bands as the <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?>. A heater in the last band is worth pricing before it fails: the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?> shows the most a repair is worth at that age.</p>
 
 <h2>How long does a State water heater last?</h2>
 <p>We could not find a lifespan figure that State publishes for its own tanks. Its parent company, A. O. Smith, says traditional tanks last <?php echo esc_html( $hwm_mv['tankLow'] . ' to ' . $hwm_mv['tankHigh'] ); ?> years, and Department of Energy survey data gives a typical storage tank <?php echo $hwm_l( 'types.gas_tank.typical' ); // phpcs:ignore ?> years, with most lasting <?php echo $hwm_l( 'types.gas_tank.low' ); // phpcs:ignore ?> to <?php echo $hwm_l( 'types.gas_tank.high' ); // phpcs:ignore ?>. The calculator uses the DOE figures.</p>

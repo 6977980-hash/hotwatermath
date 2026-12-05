@@ -1290,6 +1290,12 @@
         "ref": "rheem-retex"
       }
     ],
+    "smallConductorMaxA": [
+      { "awg": "14", "a": 15 },
+      { "awg": "12", "a": 20 },
+      { "awg": "10", "a": 30 }
+    ],
+    "smallConductorNote": "IRC 2021 Table E3705.5.3 [NEC 240.4(D)]: largest breaker allowed on small copper conductors, read 2026-11-13 from the IRC 2021 Part VIII text (irc-2021-electrical reference). Restated as three rows only.",
     "standardBreakersA": [
       15,
       20,

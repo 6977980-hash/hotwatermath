@@ -136,8 +136,8 @@ $faq = array(
 		'a' => 'Yes, usually one size up. A 50-gallon gas tank in our sample delivers about ' . hwm_value( $hwm_c, 'compare.gas50' ) . ' gallons in the first hour and a 50-gallon electric tank about ' . hwm_value( $hwm_c, 'compare.elec50' ) . ', because electric elements reheat water more slowly than a gas burner.',
 	),
 	array(
-		'q' => 'What is a first hour rating?',
-		'a' => 'The first hour rating is the gallons of hot water a heater can supply in one hour, starting with a full tank. DOE measures it in the federal test, and it is printed on the EnergyGuide label. Choose a rating at least equal to your peak-hour demand.',
+		'q' => 'How do I calculate the first hour rating I need?',
+		'a' => 'Add up the hot water used in your busiest hour: each shower, bath, dishwasher or laundry load times its gallons per use. The total is the first hour rating (FHR) you need. A heater\'s own FHR is not calculated from its gallons; DOE measures it in the federal test and it is printed on the EnergyGuide label. Pick a model whose label meets your total.',
 	),
 );
 $sources = array(

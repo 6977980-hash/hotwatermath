@@ -265,7 +265,15 @@
     "warmMonthInlet": "75.6",
     "warmMonthCost": "28",
     "winterExtraPct": 45,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Charlotte",
+      "name": "Charlotte-Concord-Gastonia, NC-SC",
+      "g50": "1,784",
+      "e50": "1,559",
+      "rpp": "97.3"
+    },
+    "metroLeadCities": "Charlotte, Raleigh, Greensboro",
     "metroCheap": {
       "name": "Winston-Salem, NC",
       "g50": "1,736",
@@ -634,15 +642,33 @@
           "e50": "1,561"
         },
         {
+          "name": "Wilmington, NC",
+          "rpp": "96.4",
+          "g50": "1,777",
+          "e50": "1,552"
+        },
+        {
+          "name": "Asheville, NC",
+          "rpp": "96.5",
+          "g50": "1,777",
+          "e50": "1,553"
+        },
+        {
+          "name": "Fayetteville, NC",
+          "rpp": "92.0",
+          "g50": "1,736",
+          "e50": "1,518"
+        },
+        {
           "name": "North Carolina statewide",
           "rpp": "94.3",
           "g50": "1,757",
           "e50": "1,536"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL16740, RPPALL39580, RPPALL24660, RPPALL49180, RPPALL20500); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL16740, RPPALL39580, RPPALL24660, RPPALL49180, RPPALL20500, RPPALL48900, RPPALL11700, RPPALL22180); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL16740",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "North Carolina month by month: incoming water, tankless output and the electric tank energy bill",

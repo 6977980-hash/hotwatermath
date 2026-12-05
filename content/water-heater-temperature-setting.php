@@ -78,7 +78,7 @@ ob_start();
 hwm_part( 'tank-size-inputs' );
 hwm_part( 'calculator', array( 'tool' => 'water-heater-size-calculator', 'inputs' => (string) ob_get_clean(), 'label' => 'Water heater size check' ) );
 ?>
-<p>For other causes, such as a failed element or a broken dip tube, see <?php echo hwm_link( 'hot-water-runs-out-fast', 'hot water runs out fast' ); // phpcs:ignore ?>.</p>
+<p>The check above is the short version of our <?php echo hwm_link( 'water-heater-size-calculator', 'water heater size calculator' ); // phpcs:ignore ?>, which counts your busiest hour and gives the first hour rating to shop for. On a tankless unit the setting works differently: every degree you add is another degree of temperature rise the unit must make, which lowers its flow; the <?php echo hwm_link( 'tankless-water-heater-size-calculator', 'tankless water heater size calculator' ); // phpcs:ignore ?> shows the gallons per minute at your setting. For other causes, such as a failed element or a broken dip tube, see <?php echo hwm_link( 'hot-water-runs-out-fast', 'hot water runs out fast' ); // phpcs:ignore ?>.</p>
 
 <h2>How to check your hot water temperature</h2>
 <p>Measure it at a tap, because the dial is approximate. The CPSC's method:</p>

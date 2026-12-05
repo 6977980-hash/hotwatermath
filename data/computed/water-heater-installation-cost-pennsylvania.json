@@ -265,7 +265,15 @@
     "warmMonthInlet": "65.6",
     "warmMonthCost": "18",
     "winterExtraPct": 37,
-    "metroCount": 5,
+    "metroCount": 8,
+    "metroFirst": {
+      "city": "Philadelphia",
+      "name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+      "g50": "1,833",
+      "e50": "1,599",
+      "rpp": "102.6"
+    },
+    "metroLeadCities": "Philadelphia, Pittsburgh, Allentown",
     "metroCheap": {
       "name": "Scranton--Wilkes-Barre, PA",
       "g50": "1,750",
@@ -644,15 +652,33 @@
           "e50": "1,530"
         },
         {
+          "name": "Lancaster, PA",
+          "rpp": "98.3",
+          "g50": "1,794",
+          "e50": "1,567"
+        },
+        {
+          "name": "York-Hanover, PA",
+          "rpp": "96.0",
+          "g50": "1,773",
+          "e50": "1,549"
+        },
+        {
+          "name": "Reading, PA",
+          "rpp": "97.1",
+          "g50": "1,782",
+          "e50": "1,557"
+        },
+        {
           "name": "Pennsylvania statewide",
           "rpp": "97.6",
           "g50": "1,787",
           "e50": "1,561"
         }
       ],
-      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL37980, RPPALL38300, RPPALL10900, RPPALL25420, RPPALL42540); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
+      "source": "BEA Regional Price Parities by metro area via FRED (RPPALL37980, RPPALL38300, RPPALL10900, RPPALL25420, RPPALL42540, RPPALL29540, RPPALL49620, RPPALL39740); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
       "sourceUrl": "https://fred.stlouisfed.org/series/RPPALL37980",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2026-12-05"
     },
     "months": {
       "caption": "Pennsylvania month by month: incoming water, tankless output and the gas tank (standard vent) energy bill",
