@@ -28,6 +28,7 @@ import { describe as describeRb } from '../assets/js/rebate-finder.js';
 import { describe as describeQc } from '../assets/js/quote-checker.js';
 import { describe as describeRl } from '../assets/js/recall-lookup.js';
 import { describe as describeMs } from '../assets/js/maintenance-schedule.js';
+import { describe as describeWm, twoShowers as twoShowersWm } from '../assets/js/water-map.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data/computed');
@@ -91,6 +92,11 @@ export const INPUTS = [
 	'data/failure-database.json',
 	'assets/js/recall-lookup.js',
 	'assets/js/maintenance-schedule.js',
+	'data/water-map.json',
+	'data/zip-county.json',
+	'data/water-hardness.json',
+	'assets/js/water-map.js',
+	'assets/js/zip-water.js',
 ];
 
 const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
@@ -2021,6 +2027,200 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	}
 }
 
+/* ---------- 2026-12-05: ZIP water map (water hardness + incoming water temperature by ZIP) ---------- */
+{
+	const wm = d['water-map'];
+	const wh = d['water-hardness'];
+	const zc = d['zip-county'];
+	const corr = d['groundwater-temp-by-state'].correlation;
+	const stInlet = out['inlet-temps'].states;
+	const task = (id) => d.maintenance.tasks.find((t) => t.id === id);
+	const tk = out['tankless-water-heater-size-calculator'].client;
+	const advice = {
+		classes: wh.classes,
+		hardScheduleFrom: wh.hardScheduleFrom,
+		tanklessMaxMgL: wh.tanklessLimit.maxMgL,
+		flush: { everyMonths: task('flush').everyMonths, hardEveryMonths: task('flush').hardEveryMonths },
+		anodeEveryMonths: task('anode').everyMonths,
+		descaleEveryMonths: task('descale').everyMonths,
+	};
+	const mgLPerGpg = wh.mgLPerGpg.value;
+	const cls = (mgL) => F.hardnessClass(mgL, wh.classes);
+	const gpg = (mgL) => F.hardnessGpg(mgL, mgLPerGpg);
+
+	// County records (the per-digit lookup files and the county CSV).
+	const recs = {};
+	for (const [fips, c] of Object.entries(wm.counties)) {
+		const st = wm.states[c.st];
+		const pick = F.pickHardness(c.hardness, st.hardness, wm.minSites);
+		// The mains correlation was fitted to the lower 48; in interior Alaska it gives water below freezing, which pipes
+		// cannot carry, so those boroughs use the state estimate (Anchorage) like counties without a NOAA series.
+		const own = c.air ? F.mainsWaterTemp(c.air.annualAvgAirF, c.air.maxMonthlyDiffF, corr) : null;
+		const ownOk = own && own.coldestMonth > F.PHYSICS.freezingF;
+		const temps = ownOk ? own : stInlet[c.st];
+		const h = c.hardness;
+		recs[fips] = {
+			n: c.name, st: c.st, h: pick.mgL, hb: pick.basis, hs: pick.sites, cs: h ? h.sites : 0, cn: h ? h.samples : 0,
+			...(h ? { cm: h.medianMgL, y: [h.firstYear, h.lastYear] } : {}),
+			...(h?.groundwater ? { gw: [h.groundwater.medianMgL, h.groundwater.sites] } : {}),
+			...(h?.surface ? { sw: [h.surface.medianMgL, h.surface.sites] } : {}),
+			t: [temps.annualAvg, temps.coldestMonth, temps.warmestMonth], tb: ownOk ? 'county' : 'state',
+		};
+	}
+	// Per leading ZIP digit: the ZIP lists and the county records they point to.
+	const zipOf = {};
+	const byDigit = {};
+	for (const [fips, list] of Object.entries(zc.byCounty)) {
+		for (const z of list.split(' ')) {
+			zipOf[z] = fips;
+			const f = (byDigit[z[0]] ||= { zips: {}, counties: {} });
+			(f.zips[fips] ||= []).push(z);
+			f.counties[fips] = recs[fips];
+		}
+	}
+	mkdirSync(join(outDir, 'water-map'), { recursive: true });
+	for (const [digit, f] of Object.entries(byDigit)) {
+		out[`water-map/${digit}`] = {
+			meta: { ...derived('data/water-map.json, data/zip-county.json and data/water-hardness.json'), notes: `ZIP lookup file for ZIP codes starting with ${digit}; field names are explained in assets/js/zip-water.js.` },
+			zips: Object.fromEntries(Object.entries(f.zips).map(([k, v]) => [k, v.sort().join(' ')])),
+			counties: f.counties,
+		};
+	}
+
+	// State table and tile map.
+	const TILES = { AK: [0, 0], ME: [10, 0], VT: [9, 1], NH: [10, 1], WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], WI: [6, 2], MI: [7, 2], NY: [8, 2], RI: [9, 2], MA: [10, 2], OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3], CA: [0, 4], UT: [1, 4], CO: [2, 4], NE: [3, 4], MO: [4, 4], KY: [5, 4], WV: [6, 4], VA: [7, 4], MD: [8, 4], DE: [9, 4], AZ: [1, 5], NM: [2, 5], KS: [3, 5], AR: [4, 5], TN: [5, 5], NC: [6, 5], SC: [7, 5], DC: [8, 5], OK: [3, 6], LA: [4, 6], MS: [5, 6], AL: [6, 6], GA: [7, 6], HI: [0, 7], TX: [3, 7], FL: [8, 7] };
+	const stRows = Object.entries(wm.states).map(([code, s]) => ({ code, name: s.name, h: s.hardness, cls: cls(s.hardness.medianMgL), inlet: stInlet[code] }))
+		.sort((a, b) => b.h.medianMgL - a.h.medianMgL || a.name.localeCompare(b.name));
+	stRows.forEach((s, i) => { s.rank = i + 1; });
+	if (Object.keys(TILES).length !== stRows.length) throw new Error('water map: tile grid must hold every state + DC');
+	const nat = wm.national;
+	const natCls = cls(nat.medianMgL);
+	const countyList = Object.entries(recs);
+	const ownCounties = countyList.filter(([, r]) => r.hb === 'county');
+	const classCount = Object.fromEntries(wh.classes.map((k) => [k.id, ownCounties.filter(([, r]) => cls(r.h).id === k.id).length]));
+	const overMax = ownCounties.filter(([, r]) => Math.round(r.h) > wh.tanklessLimit.maxMgL).length;
+	const zipsWithOwn = Object.keys(zipOf).filter((z) => recs[zipOf[z]].hb === 'county').length;
+
+	const client = {
+		mgLPerGpg,
+		minSites: wm.minSites,
+		startYear: wm.startYear,
+		normals: wm.normals,
+		national: nat,
+		usInlet: { avg: d['hot-water-use'].testConditions.inletF },
+		advice,
+		limits: limitsOf('water-hardness-by-zip-code'),
+		states: Object.fromEntries(stRows.map((s) => [s.code, { name: s.name, h: s.h.medianMgL, hs: s.h.sites }])),
+		tankless: { setpointF: tk.setpointF, counts: { shower: 2 }, fixtures: { shower: tk.fixtures.shower }, gasEfficiency: tk.gasEfficiency.condensing, volts: tk.volts, gasSizesBtuh: tk.gasSizesBtuh, electricUnits: tk.electricUnits },
+		// files (the lookup file URLs) are added by PHP (hwm_zip_files) so they carry the deploy version.
+		tanklessUrl: '/tankless-water-heater-size-calculator/',
+	};
+	const lookup = (zip) => { const fips = zipOf[zip]; if (!fips) throw new Error(`water map: example ZIP ${zip} has no county`); return { zip, matchedZip: zip, approx: false, fips, county: recs[fips] }; };
+	const v0 = { zip: '', myHardness: '', myUnit: 'mgL' };
+	const d0 = describeWm(v0, client, null);
+
+	// Big-city comparison: a downtown ZIP of each of the ten largest U.S. cities (Census Vintage 2024 city estimates).
+	const CITIES = [['New York', '10007'], ['Los Angeles', '90012'], ['Chicago', '60602'], ['Houston', '77002'], ['Phoenix', '85004'], ['Philadelphia', '19107'], ['San Antonio', '78205'], ['San Diego', '92101'], ['Dallas', '75201'], ['Jacksonville', '32202']];
+	const cityRows = CITIES.map(([city, zip]) => {
+		const hit = lookup(zip);
+		const r = describeWm({ zip, myHardness: null, myUnit: 'mgL' }, client, hit);
+		const s = twoShowersWm(hit.county.t[1], client);
+		const c = hit.county;
+		return { city, zip, county: `${c.n}, ${c.st}`, mgL: fmt(c.h), gpg: fmt(gpg(c.h), 1), cls: cls(c.h).label, basis: c.hb === 'county' ? `County, ${fmt(c.hs)} sites` : `State (county has ${c.cs})`, inlet: fmt(c.t[1]), flush: r.result.hard ? 'Every 6 months' : 'Every year', gas: fmt(s.gasInputBtuh) };
+	});
+	// Worked example: Phoenix (very hard, warm) next to Seattle (moderately hard, cooler).
+	const exA = describeWm({ zip: '85004', myHardness: null, myUnit: 'mgL' }, client, lookup('85004'));
+	const exB = describeWm({ zip: '98101', myHardness: null, myUnit: 'mgL' }, client, lookup('98101'));
+	const exRec = (z) => recs[zipOf[z]];
+	const ex = (z, r) => ({ zip: z, county: exRec(z).n, st: wm.states[exRec(z).st].name, mgL: fmt(exRec(z).h), gpg: fmt(gpg(exRec(z).h), 1), cls: cls(exRec(z).h).label.toLowerCase(), sites: fmt(exRec(z).hs), cold: fmt(exRec(z).t[1]), avg: fmt(exRec(z).t[0]), rise: fmt(tk.setpointF - exRec(z).t[1]), gas: fmt(twoShowersWm(exRec(z).t[1], client).gasInputBtuh), kw: fmt(twoShowersWm(exRec(z).t[1], client).kw, 1), units: twoShowersWm(exRec(z).t[1], client).gasUnitsAtLargest, flush: r.result.hard ? task('flush').hardEveryMonths : task('flush').everyMonths, over: Math.round(exRec(z).h) > wh.tanklessLimit.maxMgL, gw: exRec(z).gw ? fmt(exRec(z).gw[0]) : '', sw: exRec(z).sw ? fmt(exRec(z).sw[0]) : '' });
+
+	// Coldest and warmest incoming water among counties with their own NOAA series (for the temperature section).
+	const withAir = countyList.filter(([, r]) => r.tb === 'county');
+	const coldC = withAir.reduce((a, b) => (b[1].t[1] < a[1].t[1] ? b : a));
+	const warmC = withAir.reduce((a, b) => (b[1].t[1] > a[1].t[1] ? b : a));
+	const hardestSt = stRows[0];
+	const softestSt = stRows[stRows.length - 1];
+
+	const mapSrc = { source: `${wm.meta.source}. Median of site medians; ${fmt(nat.sites)} sites, ${fmt(nat.samples)} samples since ${wm.startYear}`, sourceUrl: wm.meta.sourceUrl, sourceDate: wm.meta.sourceDate };
+	const figures = {
+		nat: { sites: fmt(nat.sites), samples: fmt(nat.samples), mgL: fmt(nat.medianMgL), gpg: fmt(gpg(nat.medianMgL), 1), cls: natCls.label.toLowerCase(), gw: fmt(nat.groundwaterMedianMgL), sw: fmt(nat.surfaceMedianMgL), counties: fmt(countyList.length), ownCounties: fmt(ownCounties.length), zips: fmt(Object.keys(zipOf).length), zipsOwn: fmt(zipsWithOwn), zipsOwnPct: fmt((zipsWithOwn / Object.keys(zipOf).length) * 100), startYear: wm.startYear, minSites: wm.minSites, normals: `${wm.normals[0]}–${wm.normals[1]}` },
+		classCount: Object.fromEntries(Object.entries(classCount).map(([k, v]) => [k, fmt(v)])),
+		classPct: Object.fromEntries(Object.entries(classCount).map(([k, v]) => [k, fmt((v / ownCounties.length) * 100)])),
+		hardOrVeryHardPct: fmt(((classCount.hard + classCount.veryHard) / ownCounties.length) * 100),
+		overMax: fmt(overMax), overMaxPct: fmt((overMax / ownCounties.length) * 100), tanklessMax: fmt(wh.tanklessLimit.maxMgL), tanklessMaxGpg: fmt(gpg(wh.tanklessLimit.maxMgL), 1),
+		hardest: { name: hardestSt.name, mgL: fmt(hardestSt.h.medianMgL), gpg: fmt(gpg(hardestSt.h.medianMgL), 1) },
+		softest: { name: softestSt.name, mgL: fmt(softestSt.h.medianMgL), gpg: fmt(gpg(softestSt.h.medianMgL), 1) },
+		hardTop: stRows.slice(0, 5).map((s) => s.name),
+		softTop: stRows.slice(-5).reverse().map((s) => s.name),
+		coldCounty: { name: `${coldC[1].n}, ${coldC[1].st}`, f: fmt(coldC[1].t[1]) },
+		warmCounty: { name: `${warmC[1].n}, ${warmC[1].st}`, f: fmt(warmC[1].t[1]) },
+		mgLPerGpg, setpoint: tk.setpointF, showerGpm: tk.fixtures.shower.gpm, showerUseF: tk.fixtures.shower.useTempF, largestGas: fmt(Math.max(...tk.gasSizesBtuh)),
+		flushMonths: task('flush').everyMonths, flushHardMonths: task('flush').hardEveryMonths, anodeMonths: task('anode').everyMonths, descaleMonths: task('descale').everyMonths,
+		classes: wh.classes.map((k, i) => ({ id: k.id, label: k.label, from: i ? wh.classes[i - 1].maxMgL + 1 : 0, ...(k.maxMgL !== undefined ? { to: k.maxMgL, gpgTo: fmt(gpg(k.maxMgL), 1) } : {}), gpgFrom: fmt(gpg(i ? wh.classes[i - 1].maxMgL + 1 : 0), 1) })),
+		exA: ex('85004', exA), exB: ex('98101', exB),
+		ccrDeadline: 'July 1',
+	};
+	const tiles = stRows.map((s) => ({ code: s.code, name: s.name, x: TILES[s.code][0], y: TILES[s.code][1], cls: s.cls.id, label: s.cls.label, mgL: fmt(s.h.medianMgL) }));
+
+	out['water-hardness-by-zip-code'] = {
+		meta: { ...derived('data/water-map.json (USGS, NOAA), data/zip-county.json (Census), data/water-hardness.json and data/maintenance.json'), sourceDate: wm.meta.sourceDate, notes: 'Default result, state table, tile map, big-city table and worked examples for the ZIP water map. County records are in data/computed/water-map/<digit>.json; the county CSV table is in data/computed/water-map-counties.json.' },
+		defaultInputs: v0,
+		default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, table: d0.table, sources: `Hardness: USGS samples via the Water Quality Portal (${fmt(nat.sites)} sites, ${wm.startYear}–${wm.meta.sourceDate.slice(0, 4)}); classes: USGS; incoming water: NOAA ${wm.normals[0]}–${wm.normals[1]} county normals with the DOE EnergyPlus mains correlation; intervals: A. O. Smith, GE, Rinnai; tankless limit: Rinnai and Rheem manuals. <a href="/methodology/#water-hardness-by-zip-code">Method and cross-checks</a>.` },
+		client,
+		figures,
+		tiles,
+		crossChecks: (() => {
+			const usgsClasses = [[60, 'soft'], [61, 'moderate'], [120, 'moderate'], [121, 'hard'], [180, 'hard'], [181, 'veryHard']];
+			const st = (code) => stInlet[code];
+			return [
+				...usgsClasses.map(([v, want]) => ({ label: `${v} mg/L`, ours: cls(v).label, published: `USGS: ${wh.classes.find((k) => k.id === want).label}`, match: cls(v).id === want, why: 'USGS bands are whole mg/L; values are rounded before they are classed.', source: 'USGS Water Science School', sourceUrl: wh.references['usgs-hardness'].sourceUrl })),
+				...['MN', 'TX'].map((code) => {
+					const counties = countyList.filter(([, r]) => r.st === code && r.tb === 'county').map(([, r]) => r.t[1]);
+					const lo = Math.min(...counties), hi = Math.max(...counties);
+					return { label: `${wm.states[code].name}: state coldest-month estimate inside its county range`, ours: `Counties ${fmt(lo, 1)}–${fmt(hi, 1)} °F`, published: `State estimate ${fmt(st(code).coldestMonth, 1)} °F (our tankless calculator)`, match: st(code).coldestMonth >= lo && st(code).coldestMonth <= hi, why: 'The statewide value should fall between the coldest and warmest county, because both use the same NOAA data and correlation.', source: 'NOAA statewide vs county normals, same correlation', sourceUrl: d['groundwater-temp-by-state'].correlation.sourceUrl };
+				}),
+			];
+		})(),
+		tables: {
+			states: table(
+				`Water hardness and incoming water temperature by state (USGS samples since ${wm.startYear})`,
+				[{ key: 'rank', label: 'Rank (hardest first)', num: true }, { key: 'name', label: 'State' }, { key: 'mgL', label: 'Median hardness', unit: 'mg/L', num: true }, { key: 'gpg', label: 'Median hardness', unit: 'gpg', num: true }, { key: 'cls', label: 'USGS class' }, { key: 'gw', label: 'Wells and springs', unit: 'mg/L', num: true }, { key: 'sw', label: 'Rivers and lakes', unit: 'mg/L', num: true }, { key: 'sites', label: 'USGS sites', num: true }, { key: 'samples', label: 'Samples', num: true }, { key: 'cold', label: 'Incoming water, coldest month', unit: '°F', num: true }, { key: 'avg', label: 'Incoming water, year average', unit: '°F', num: true }],
+				stRows.map((s) => ({ rank: s.rank, name: s.name, mgL: fmt(s.h.medianMgL), gpg: fmt(gpg(s.h.medianMgL), 1), cls: s.cls.label, gw: s.h.groundwater ? fmt(s.h.groundwater.medianMgL) : '', sw: s.h.surface ? fmt(s.h.surface.medianMgL) : '', sites: fmt(s.h.sites), samples: fmt(s.h.samples), cold: fmt(s.inlet.coldestMonth), avg: fmt(s.inlet.annualAvg) })),
+				mapSrc,
+			),
+			classes: table(
+				'Water hardness classes and what they mean for a water heater',
+				[{ key: 'cls', label: 'USGS class' }, { key: 'mgL', label: 'mg/L as CaCO3' }, { key: 'gpg', label: 'Grains per gallon' }, { key: 'counties', label: 'Counties in this class', num: true }, { key: 'flush', label: 'Tank flush' }, { key: 'tankless', label: 'Tankless' }],
+				figures.classes.map((k) => ({ cls: k.label, mgL: k.to === undefined ? `${k.from}+` : `${k.from}–${k.to}`, gpg: k.gpgTo === undefined ? `${k.gpgFrom}+` : `${k.gpgFrom}–${k.gpgTo}`, counties: figures.classCount[k.id], flush: wh.classes.findIndex((x) => x.id === k.id) >= wh.classes.findIndex((x) => x.id === wh.hardScheduleFrom) ? `Every ${task('flush').hardEveryMonths} months` : `Every ${task('flush').everyMonths} months`, tankless: k.to === undefined ? `Descale yearly; above ${wh.tanklessLimit.maxMgL} mg/L treat the water (Rinnai, Rheem)` : 'Descale at least yearly' })),
+				{ source: `Classes: USGS; counties: ${fmt(ownCounties.length)} counties with at least ${wm.minSites} USGS sites; flush: A. O. Smith; tankless: Rinnai and Rheem manuals`, sourceUrl: wh.meta.sourceUrl, sourceDate: wh.meta.sourceDate },
+			),
+			cities: table(
+				'County source water in the 10 largest U.S. cities (USGS samples, not the city utility\'s tap water)',
+				[{ key: 'city', label: 'City' }, { key: 'zip', label: 'ZIP' }, { key: 'county', label: 'County' }, { key: 'mgL', label: 'Hardness', unit: 'mg/L', num: true }, { key: 'gpg', label: 'Hardness', unit: 'gpg', num: true }, { key: 'cls', label: 'Class' }, { key: 'basis', label: 'Based on' }, { key: 'inlet', label: 'Winter incoming water', unit: '°F', num: true }, { key: 'flush', label: 'Tank flush' }, { key: 'gas', label: 'Gas tankless, 2 showers', unit: 'BTU/h', num: true }],
+				cityRows,
+				{ source: `${mapSrc.source}; city list: U.S. Census Bureau Vintage 2024 city population estimates; gas need at ${tk.setpointF} °F with two ${tk.fixtures.shower.gpm} GPM showers, UEF ${tk.gasEfficiency.condensing}`, sourceUrl: wm.meta.sourceUrl, sourceDate: wm.meta.sourceDate },
+			),
+		},
+	};
+
+	// County CSV (its own file so the page does not load 3,000+ rows).
+	out['water-map-counties'] = {
+		meta: { ...derived('data/water-map.json and data/zip-county.json'), sourceDate: wm.meta.sourceDate, notes: 'One row per county for the /data/ CSV.' },
+		tables: {
+			counties: table(
+				`Water hardness and incoming water temperature by U.S. county (USGS samples since ${wm.startYear}, NOAA ${wm.normals[0]}–${wm.normals[1]} normals)`,
+				[{ key: 'fips', label: 'County FIPS' }, { key: 'county', label: 'County' }, { key: 'st', label: 'State' }, { key: 'mgL', label: 'Hardness shown', unit: 'mg/L' }, { key: 'basis', label: 'Hardness basis' }, { key: 'cls', label: 'USGS class' }, { key: 'cm', label: 'County median', unit: 'mg/L' }, { key: 'cs', label: 'County USGS sites' }, { key: 'cn', label: 'County samples' }, { key: 'first', label: 'First sample year' }, { key: 'last', label: 'Last sample year' }, { key: 'gw', label: 'Groundwater median', unit: 'mg/L' }, { key: 'gws', label: 'Groundwater sites' }, { key: 'sw', label: 'Surface water median', unit: 'mg/L' }, { key: 'sws', label: 'Surface water sites' }, { key: 'avg', label: 'Incoming water year average', unit: '°F' }, { key: 'cold', label: 'Incoming water coldest month', unit: '°F' }, { key: 'warm', label: 'Incoming water warmest month', unit: '°F' }, { key: 'tb', label: 'Temperature basis' }, { key: 'zips', label: 'ZIP areas' }],
+				countyList.sort((a, b) => a[0].localeCompare(b[0])).map(([fips, r]) => ({ fips, county: r.n, st: r.st, mgL: r.h, basis: r.hb, cls: cls(r.h).label, cm: r.cm ?? '', cs: r.cs, cn: r.cn, first: r.y ? r.y[0] : '', last: r.y ? r.y[1] : '', gw: r.gw ? r.gw[0] : '', gws: r.gw ? r.gw[1] : 0, sw: r.sw ? r.sw[0] : '', sws: r.sw ? r.sw[1] : 0, avg: r.t[0], cold: r.t[1], warm: r.t[2], tb: r.tb, zips: wm.counties[fips].zips })),
+				mapSrc,
+			),
+		},
+	};
+
+	// Guards: registry text quotes these figures.
+	const reg = d.pages.pages.find((x) => x.slug === 'water-hardness-by-zip-code');
+	if (reg) for (const [field, needles] of [['quickAnswer', [figures.nat.sites, `${figures.nat.mgL} mg/L`]], ['description', [figures.nat.samples]]]) for (const n of needles) if (!String(reg[field]).includes(n)) throw new Error(`pages.json ${field} for the ZIP water map must contain ${n}; update it.`);
+}
+
 /* ---------- Phase 8: water heater cost index by state + /data/ datasets ---------- */
 {
 	const years = d['decision-rules'].ownershipYearsDefault;
@@ -2362,7 +2562,10 @@ const dateLong = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US
 	const lifespans = Object.fromEntries(Object.entries(d.lifespans.types).map(([k, x]) => [k, { low: x.low, typical: x.typical, high: x.high }]));
 	const tasks = m.tasks.map((t) => ({ ...t, publisher: refs[t.ref].publisher, sourceUrl: refs[t.ref].sourceUrl }));
 	const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-	const client = { types: m.types, water: m.water, tasks, replacement: m.replacement, dueSoonDays: m.dueSoonDays, lifespans, limits: limitsOf('water-heater-maintenance-schedule'), months };
+	const wh = d['water-hardness'];
+	// ZIP → USGS hardness (zip-water.js) picks the water type: USGS hard and very hard use the hard-water flush interval.
+	const zipWater = { classes: wh.classes, hardScheduleFrom: wh.hardScheduleFrom, mgLPerGpg: wh.mgLPerGpg.value, pageUrl: d.pages.pages.find((x) => x.slug === 'water-hardness-by-zip-code')?.status === 'live' ? '/water-hardness-by-zip-code/' : '' };
+	const client = { types: m.types, water: m.water, tasks, replacement: m.replacement, dueSoonDays: m.dueSoonDays, lifespans, limits: limitsOf('water-heater-maintenance-schedule'), months, zipWater };
 	const v0 = { type: 'gas_tank', installYear: asOf.getUTCFullYear() - 3, installMonth: 4, water: 'normal', lastYear: asOf.getUTCFullYear(), lastMonth: 3 };
 	const d0 = describeMs(v0, client, asOf);
 	const ex = { type: 'electric_tank', installYear: 2022, installMonth: 6, water: 'hard', lastYear: 2025, lastMonth: 9 };
@@ -2420,7 +2623,9 @@ const dateLong = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US
 
 /* ---------- write + manifest ---------- */
 for (const [name, obj] of Object.entries(out)) {
-	writeFileSync(join(outDir, `${name}.json`), JSON.stringify(obj, null, 2) + '\n');
+	// The ZIP lookup files and the county table are machine-read only: written compact to keep them small.
+	const compact = name.startsWith('water-map');
+	writeFileSync(join(outDir, `${name}.json`), (compact ? JSON.stringify(obj) : JSON.stringify(obj, null, 2)) + '\n');
 	console.log(`wrote data/computed/${name}.json`);
 }
 const hash = (f) => createHash('sha256').update(readFileSync(join(root, f))).digest('hex').slice(0, 16);

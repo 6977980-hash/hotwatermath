@@ -63,7 +63,8 @@ export function invalidResult(bad) {
 	};
 }
 
-/** Read a form's named inputs into a plain object (numbers parsed for inputmode=decimal / type=number). */
+/** Read a form's named inputs into a plain object (numbers parsed for inputmode=decimal / type=number; a field with
+ * data-text, such as a ZIP code, stays a string so leading zeros survive). */
 export function readInputs(form) {
 	const out = {};
 	for (const el of form.elements) {
@@ -72,7 +73,7 @@ export function readInputs(form) {
 			out[el.name] = el.checked;
 		} else if (el.type === 'radio') {
 			if (el.checked) out[el.name] = el.value;
-		} else if (el.type === 'number' || el.inputMode === 'decimal' || el.inputMode === 'numeric') {
+		} else if ((el.type === 'number' || el.inputMode === 'decimal' || el.inputMode === 'numeric') && !('text' in el.dataset)) {
 			out[el.name] = parseNumber(el.value);
 		} else {
 			out[el.name] = el.value;

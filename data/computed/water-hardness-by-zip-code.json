@@ -1,0 +1,2099 @@
+{
+  "meta": {
+    "source": "Computed by npm run build:data from data/water-map.json (USGS, NOAA), data/zip-county.json (Census), data/water-hardness.json and data/maintenance.json with assets/js/formulas.js",
+    "sourceUrl": "https://hotwatermath.com/methodology/",
+    "sourceDate": "2026-12-05",
+    "notes": "Default result, state table, tile map, big-city table and worked examples for the ZIP water map. County records are in data/computed/water-map/<digit>.json; the county CSV table is in data/computed/water-map-counties.json."
+  },
+  "defaultInputs": {
+    "zip": "",
+    "myHardness": "",
+    "myUnit": "mgL"
+  },
+  "default": {
+    "status": "warn",
+    "statusLabel": "Hard",
+    "headline": "U.S. median: 152 mg/L (8.9 gpg), hard water",
+    "explain": "Across 41,451 USGS sampling sites since 2000, half measure above 152 mg/L. Wells run harder (175 mg/L) than rivers and lakes (98 mg/L). Type your ZIP for your county and its incoming water temperature.",
+    "formula": "Hardness = U.S. median of 41,451 site medians = 152 mg/L as CaCO3\nGrains per gallon = 152 ÷ 17.11806 = 8.9 gpg (NIST)\nUSGS class: Hard (Soft 0–60, Moderately hard 61–120, Hard 121–180, Very hard 181+ mg/L)\nTank flush: hard or very hard → every 6 months",
+    "table": {
+      "caption": "U.S. overview",
+      "columns": [
+        {
+          "key": "what",
+          "label": "What"
+        },
+        {
+          "key": "value",
+          "label": "Your area"
+        },
+        {
+          "key": "src",
+          "label": "Source"
+        }
+      ],
+      "rows": [
+        {
+          "what": "Water hardness",
+          "value": "152 mg/L = 8.9 gpg (hard)",
+          "src": "USGS samples (Water Quality Portal)"
+        },
+        {
+          "what": "Tank: flush",
+          "value": "every 6 months",
+          "src": "A. O. Smith"
+        },
+        {
+          "what": "Tank: check the anode rod",
+          "value": "every year",
+          "src": "GE Appliances"
+        },
+        {
+          "what": "Tankless: descale",
+          "value": "at least every year",
+          "src": "Rinnai; Rheem water quality chart"
+        }
+      ]
+    },
+    "sources": "Hardness: USGS samples via the Water Quality Portal (41,451 sites, 2000–2026); classes: USGS; incoming water: NOAA 1991–2020 county normals with the DOE EnergyPlus mains correlation; intervals: A. O. Smith, GE, Rinnai; tankless limit: Rinnai and Rheem manuals. <a href=\"/methodology/#water-hardness-by-zip-code\">Method and cross-checks</a>."
+  },
+  "client": {
+    "mgLPerGpg": 17.11806,
+    "minSites": 3,
+    "startYear": 2000,
+    "normals": [
+      1991,
+      2020
+    ],
+    "national": {
+      "sites": 41451,
+      "samples": 312636,
+      "medianMgL": 152,
+      "groundwaterMedianMgL": 175,
+      "surfaceMedianMgL": 98
+    },
+    "usInlet": {
+      "avg": 58
+    },
+    "advice": {
+      "classes": [
+        {
+          "id": "soft",
+          "label": "Soft",
+          "maxMgL": 60
+        },
+        {
+          "id": "moderate",
+          "label": "Moderately hard",
+          "maxMgL": 120
+        },
+        {
+          "id": "hard",
+          "label": "Hard",
+          "maxMgL": 180
+        },
+        {
+          "id": "veryHard",
+          "label": "Very hard"
+        }
+      ],
+      "hardScheduleFrom": "hard",
+      "tanklessMaxMgL": 200,
+      "flush": {
+        "everyMonths": 12,
+        "hardEveryMonths": 6
+      },
+      "anodeEveryMonths": 12,
+      "descaleEveryMonths": 12
+    },
+    "limits": {
+      "myHardness": {
+        "label": "Your water hardness",
+        "min": 0,
+        "max": 2000,
+        "optional": true,
+        "unit": "mg/L",
+        "note": "Above 2,000 mg/L is brine, not tap water; check the unit (mg/L or grains per gallon)."
+      }
+    },
+    "states": {
+      "SD": {
+        "name": "South Dakota",
+        "h": 371,
+        "hs": 258
+      },
+      "ND": {
+        "name": "North Dakota",
+        "h": 360,
+        "hs": 586
+      },
+      "OH": {
+        "name": "Ohio",
+        "h": 337,
+        "hs": 542
+      },
+      "IA": {
+        "name": "Iowa",
+        "h": 334,
+        "hs": 714
+      },
+      "IL": {
+        "name": "Illinois",
+        "h": 321,
+        "hs": 336
+      },
+      "UT": {
+        "name": "Utah",
+        "h": 302,
+        "hs": 1422
+      },
+      "IN": {
+        "name": "Indiana",
+        "h": 290,
+        "hs": 240
+      },
+      "KY": {
+        "name": "Kentucky",
+        "h": 278,
+        "hs": 34
+      },
+      "NM": {
+        "name": "New Mexico",
+        "h": 271,
+        "hs": 1058
+      },
+      "MN": {
+        "name": "Minnesota",
+        "h": 262,
+        "hs": 515
+      },
+      "MO": {
+        "name": "Missouri",
+        "h": 252,
+        "hs": 691
+      },
+      "KS": {
+        "name": "Kansas",
+        "h": 250,
+        "hs": 540
+      },
+      "AZ": {
+        "name": "Arizona",
+        "h": 247,
+        "hs": 1050
+      },
+      "NE": {
+        "name": "Nebraska",
+        "h": 242,
+        "hs": 950
+      },
+      "WI": {
+        "name": "Wisconsin",
+        "h": 230,
+        "hs": 445
+      },
+      "OK": {
+        "name": "Oklahoma",
+        "h": 228,
+        "hs": 389
+      },
+      "TX": {
+        "name": "Texas",
+        "h": 226,
+        "hs": 1555
+      },
+      "FL": {
+        "name": "Florida",
+        "h": 212,
+        "hs": 1256
+      },
+      "WY": {
+        "name": "Wyoming",
+        "h": 197,
+        "hs": 775
+      },
+      "CO": {
+        "name": "Colorado",
+        "h": 180,
+        "hs": 2182
+      },
+      "ID": {
+        "name": "Idaho",
+        "h": 163,
+        "hs": 2492
+      },
+      "CA": {
+        "name": "California",
+        "h": 160,
+        "hs": 5691
+      },
+      "MI": {
+        "name": "Michigan",
+        "h": 160,
+        "hs": 1243
+      },
+      "NV": {
+        "name": "Nevada",
+        "h": 155,
+        "hs": 868
+      },
+      "DC": {
+        "name": "District of Columbia",
+        "h": 147,
+        "hs": 47
+      },
+      "MT": {
+        "name": "Montana",
+        "h": 143,
+        "hs": 937
+      },
+      "WV": {
+        "name": "West Virginia",
+        "h": 105,
+        "hs": 399
+      },
+      "WA": {
+        "name": "Washington",
+        "h": 84,
+        "hs": 660
+      },
+      "PA": {
+        "name": "Pennsylvania",
+        "h": 83,
+        "hs": 1926
+      },
+      "OR": {
+        "name": "Oregon",
+        "h": 75,
+        "hs": 325
+      },
+      "AK": {
+        "name": "Alaska",
+        "h": 72,
+        "hs": 257
+      },
+      "AR": {
+        "name": "Arkansas",
+        "h": 70,
+        "hs": 523
+      },
+      "CT": {
+        "name": "Connecticut",
+        "h": 70,
+        "hs": 189
+      },
+      "HI": {
+        "name": "Hawaii",
+        "h": 68,
+        "hs": 87
+      },
+      "MD": {
+        "name": "Maryland",
+        "h": 67,
+        "hs": 1000
+      },
+      "VA": {
+        "name": "Virginia",
+        "h": 64,
+        "hs": 866
+      },
+      "NY": {
+        "name": "New York",
+        "h": 63,
+        "hs": 2322
+      },
+      "MS": {
+        "name": "Mississippi",
+        "h": 62,
+        "hs": 246
+      },
+      "NJ": {
+        "name": "New Jersey",
+        "h": 62,
+        "hs": 1588
+      },
+      "LA": {
+        "name": "Louisiana",
+        "h": 55,
+        "hs": 685
+      },
+      "TN": {
+        "name": "Tennessee",
+        "h": 53,
+        "hs": 329
+      },
+      "MA": {
+        "name": "Massachusetts",
+        "h": 52,
+        "hs": 308
+      },
+      "NC": {
+        "name": "North Carolina",
+        "h": 51,
+        "hs": 984
+      },
+      "DE": {
+        "name": "Delaware",
+        "h": 48,
+        "hs": 353
+      },
+      "VT": {
+        "name": "Vermont",
+        "h": 46,
+        "hs": 74
+      },
+      "GA": {
+        "name": "Georgia",
+        "h": 42,
+        "hs": 677
+      },
+      "AL": {
+        "name": "Alabama",
+        "h": 37,
+        "hs": 323
+      },
+      "ME": {
+        "name": "Maine",
+        "h": 37,
+        "hs": 127
+      },
+      "NH": {
+        "name": "New Hampshire",
+        "h": 28,
+        "hs": 72
+      },
+      "RI": {
+        "name": "Rhode Island",
+        "h": 19,
+        "hs": 34
+      },
+      "SC": {
+        "name": "South Carolina",
+        "h": 17,
+        "hs": 281
+      }
+    },
+    "tankless": {
+      "setpointF": 120,
+      "counts": {
+        "shower": 2
+      },
+      "fixtures": {
+        "shower": {
+          "label": "Shower",
+          "gpm": 2.5,
+          "lowFlowGpm": 2,
+          "useTempF": 105
+        }
+      },
+      "gasEfficiency": 0.95,
+      "volts": 240,
+      "gasSizesBtuh": [
+        120000,
+        150000,
+        180000,
+        199000
+      ],
+      "electricUnits": [
+        {
+          "model": "RETEX-13",
+          "kw": 13,
+          "amps": 54,
+          "breakers": "1 × 60 A",
+          "wire": "6 AWG copper"
+        },
+        {
+          "model": "RETEX-18",
+          "kw": 18,
+          "amps": 75,
+          "breakers": "2 × 40 A",
+          "wire": "8 AWG copper"
+        },
+        {
+          "model": "RETEX-24",
+          "kw": 24,
+          "amps": 100,
+          "breakers": "3 × 40 A",
+          "wire": "8 AWG copper"
+        },
+        {
+          "model": "RETEX-27",
+          "kw": 27,
+          "amps": 113,
+          "breakers": "3 × 40 A",
+          "wire": "8 AWG copper"
+        },
+        {
+          "model": "RETEX-36",
+          "kw": 36,
+          "amps": 150,
+          "breakers": "4 × 40 A",
+          "wire": "8 AWG copper"
+        }
+      ]
+    },
+    "tanklessUrl": "/tankless-water-heater-size-calculator/"
+  },
+  "figures": {
+    "nat": {
+      "sites": "41,451",
+      "samples": "312,636",
+      "mgL": "152",
+      "gpg": "8.9",
+      "cls": "hard",
+      "gw": "175",
+      "sw": "98",
+      "counties": "3,143",
+      "ownCounties": "1,654",
+      "zips": "33,642",
+      "zipsOwn": "23,380",
+      "zipsOwnPct": "69",
+      "startYear": 2000,
+      "minSites": 3,
+      "normals": "1991–2020"
+    },
+    "classCount": {
+      "soft": "403",
+      "moderate": "275",
+      "hard": "248",
+      "veryHard": "728"
+    },
+    "classPct": {
+      "soft": "24",
+      "moderate": "17",
+      "hard": "15",
+      "veryHard": "44"
+    },
+    "hardOrVeryHardPct": "59",
+    "overMax": "665",
+    "overMaxPct": "40",
+    "tanklessMax": "200",
+    "tanklessMaxGpg": "11.7",
+    "hardest": {
+      "name": "South Dakota",
+      "mgL": "371",
+      "gpg": "21.7"
+    },
+    "softest": {
+      "name": "South Carolina",
+      "mgL": "17",
+      "gpg": "1.0"
+    },
+    "hardTop": [
+      "South Dakota",
+      "North Dakota",
+      "Ohio",
+      "Iowa",
+      "Illinois"
+    ],
+    "softTop": [
+      "South Carolina",
+      "Rhode Island",
+      "New Hampshire",
+      "Maine",
+      "Alabama"
+    ],
+    "coldCounty": {
+      "name": "Skagway Municipality, AK",
+      "f": "32"
+    },
+    "warmCounty": {
+      "name": "Honolulu County, HI",
+      "f": "77"
+    },
+    "mgLPerGpg": 17.11806,
+    "setpoint": 120,
+    "showerGpm": 2.5,
+    "showerUseF": 105,
+    "largestGas": "199,000",
+    "flushMonths": 12,
+    "flushHardMonths": 6,
+    "anodeMonths": 12,
+    "descaleMonths": 12,
+    "classes": [
+      {
+        "id": "soft",
+        "label": "Soft",
+        "from": 0,
+        "to": 60,
+        "gpgTo": "3.5",
+        "gpgFrom": "0.0"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderately hard",
+        "from": 61,
+        "to": 120,
+        "gpgTo": "7.0",
+        "gpgFrom": "3.6"
+      },
+      {
+        "id": "hard",
+        "label": "Hard",
+        "from": 121,
+        "to": 180,
+        "gpgTo": "10.5",
+        "gpgFrom": "7.1"
+      },
+      {
+        "id": "veryHard",
+        "label": "Very hard",
+        "from": 181,
+        "gpgFrom": "10.6"
+      }
+    ],
+    "exA": {
+      "zip": "85004",
+      "county": "Maricopa County",
+      "st": "Arizona",
+      "mgL": "218",
+      "gpg": "12.7",
+      "cls": "very hard",
+      "sites": "112",
+      "cold": "64",
+      "avg": "77",
+      "rise": "56",
+      "gas": "107,088",
+      "kw": "29.8",
+      "units": 1,
+      "flush": 6,
+      "over": true,
+      "gw": "244",
+      "sw": "133"
+    },
+    "exB": {
+      "zip": "98101",
+      "county": "King County",
+      "st": "Washington",
+      "mgL": "63",
+      "gpg": "3.7",
+      "cls": "moderately hard",
+      "sites": "30",
+      "cold": "48",
+      "avg": "54",
+      "rise": "72",
+      "gas": "150,183",
+      "kw": "41.8",
+      "units": 1,
+      "flush": 12,
+      "over": false,
+      "gw": "52",
+      "sw": "70"
+    },
+    "ccrDeadline": "July 1"
+  },
+  "tiles": [
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "x": 3,
+      "y": 3,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "371"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "x": 3,
+      "y": 2,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "360"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "x": 6,
+      "y": 3,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "337"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "x": 4,
+      "y": 3,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "334"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "x": 5,
+      "y": 2,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "321"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "x": 1,
+      "y": 4,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "302"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "x": 5,
+      "y": 3,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "290"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "x": 5,
+      "y": 4,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "278"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "x": 2,
+      "y": 5,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "271"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "x": 4,
+      "y": 2,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "262"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "x": 4,
+      "y": 4,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "252"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "x": 3,
+      "y": 5,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "250"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "x": 1,
+      "y": 5,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "247"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "x": 3,
+      "y": 4,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "242"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "x": 6,
+      "y": 2,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "230"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "x": 3,
+      "y": 6,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "228"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "x": 3,
+      "y": 7,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "226"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "x": 8,
+      "y": 7,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "212"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "x": 2,
+      "y": 3,
+      "cls": "veryHard",
+      "label": "Very hard",
+      "mgL": "197"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "x": 2,
+      "y": 4,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "180"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "x": 1,
+      "y": 2,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "163"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "x": 0,
+      "y": 4,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "160"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "x": 7,
+      "y": 2,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "160"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "x": 1,
+      "y": 3,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "155"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "x": 8,
+      "y": 5,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "147"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "x": 2,
+      "y": 2,
+      "cls": "hard",
+      "label": "Hard",
+      "mgL": "143"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "x": 6,
+      "y": 4,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "105"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "x": 0,
+      "y": 2,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "84"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "x": 7,
+      "y": 3,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "83"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "x": 0,
+      "y": 3,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "75"
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "x": 0,
+      "y": 0,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "72"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "x": 4,
+      "y": 5,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "70"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "x": 9,
+      "y": 3,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "70"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "x": 0,
+      "y": 7,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "68"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "x": 8,
+      "y": 4,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "67"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "x": 7,
+      "y": 4,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "64"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "x": 8,
+      "y": 2,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "63"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "x": 5,
+      "y": 6,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "62"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "x": 8,
+      "y": 3,
+      "cls": "moderate",
+      "label": "Moderately hard",
+      "mgL": "62"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "x": 4,
+      "y": 6,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "55"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "x": 5,
+      "y": 5,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "53"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "x": 10,
+      "y": 2,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "52"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "x": 6,
+      "y": 5,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "51"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "x": 9,
+      "y": 4,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "48"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "x": 9,
+      "y": 1,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "46"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "x": 7,
+      "y": 6,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "42"
+    },
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "x": 6,
+      "y": 6,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "37"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "x": 10,
+      "y": 0,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "37"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "x": 10,
+      "y": 1,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "28"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "x": 9,
+      "y": 2,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "19"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "x": 7,
+      "y": 5,
+      "cls": "soft",
+      "label": "Soft",
+      "mgL": "17"
+    }
+  ],
+  "crossChecks": [
+    {
+      "label": "60 mg/L",
+      "ours": "Soft",
+      "published": "USGS: Soft",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "61 mg/L",
+      "ours": "Moderately hard",
+      "published": "USGS: Moderately hard",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "120 mg/L",
+      "ours": "Moderately hard",
+      "published": "USGS: Moderately hard",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "121 mg/L",
+      "ours": "Hard",
+      "published": "USGS: Hard",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "180 mg/L",
+      "ours": "Hard",
+      "published": "USGS: Hard",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "181 mg/L",
+      "ours": "Very hard",
+      "published": "USGS: Very hard",
+      "match": true,
+      "why": "USGS bands are whole mg/L; values are rounded before they are classed.",
+      "source": "USGS Water Science School",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"
+    },
+    {
+      "label": "Minnesota: state coldest-month estimate inside its county range",
+      "ours": "Counties 33.7–40.4 °F",
+      "published": "State estimate 36.6 °F (our tankless calculator)",
+      "match": true,
+      "why": "The statewide value should fall between the coldest and warmest county, because both use the same NOAA data and correlation.",
+      "source": "NOAA statewide vs county normals, same correlation",
+      "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html"
+    },
+    {
+      "label": "Texas: state coldest-month estimate inside its county range",
+      "ours": "Counties 50.8–72.0 °F",
+      "published": "State estimate 60.7 °F (our tankless calculator)",
+      "match": true,
+      "why": "The statewide value should fall between the coldest and warmest county, because both use the same NOAA data and correlation.",
+      "source": "NOAA statewide vs county normals, same correlation",
+      "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html"
+    }
+  ],
+  "tables": {
+    "states": {
+      "caption": "Water hardness and incoming water temperature by state (USGS samples since 2000)",
+      "columns": [
+        {
+          "key": "rank",
+          "label": "Rank (hardest first)",
+          "num": true
+        },
+        {
+          "key": "name",
+          "label": "State"
+        },
+        {
+          "key": "mgL",
+          "label": "Median hardness",
+          "unit": "mg/L",
+          "num": true
+        },
+        {
+          "key": "gpg",
+          "label": "Median hardness",
+          "unit": "gpg",
+          "num": true
+        },
+        {
+          "key": "cls",
+          "label": "USGS class"
+        },
+        {
+          "key": "gw",
+          "label": "Wells and springs",
+          "unit": "mg/L",
+          "num": true
+        },
+        {
+          "key": "sw",
+          "label": "Rivers and lakes",
+          "unit": "mg/L",
+          "num": true
+        },
+        {
+          "key": "sites",
+          "label": "USGS sites",
+          "num": true
+        },
+        {
+          "key": "samples",
+          "label": "Samples",
+          "num": true
+        },
+        {
+          "key": "cold",
+          "label": "Incoming water, coldest month",
+          "unit": "°F",
+          "num": true
+        },
+        {
+          "key": "avg",
+          "label": "Incoming water, year average",
+          "unit": "°F",
+          "num": true
+        }
+      ],
+      "rows": [
+        {
+          "rank": 1,
+          "name": "South Dakota",
+          "mgL": "371",
+          "gpg": "21.7",
+          "cls": "Very hard",
+          "gw": "321",
+          "sw": "533",
+          "sites": "258",
+          "samples": "1,016",
+          "cold": "40",
+          "avg": "52"
+        },
+        {
+          "rank": 2,
+          "name": "North Dakota",
+          "mgL": "360",
+          "gpg": "21.0",
+          "cls": "Very hard",
+          "gw": "263",
+          "sw": "407",
+          "sites": "586",
+          "samples": "10,510",
+          "cold": "36",
+          "avg": "47"
+        },
+        {
+          "rank": 3,
+          "name": "Ohio",
+          "mgL": "337",
+          "gpg": "19.7",
+          "cls": "Very hard",
+          "gw": "365",
+          "sw": "289",
+          "sites": "542",
+          "samples": "1,598",
+          "cold": "47",
+          "avg": "58"
+        },
+        {
+          "rank": 4,
+          "name": "Iowa",
+          "mgL": "334",
+          "gpg": "19.5",
+          "cls": "Very hard",
+          "gw": "349",
+          "sw": "280",
+          "sites": "714",
+          "samples": "3,696",
+          "cold": "42",
+          "avg": "54"
+        },
+        {
+          "rank": 5,
+          "name": "Illinois",
+          "mgL": "321",
+          "gpg": "18.8",
+          "cls": "Very hard",
+          "gw": "339",
+          "sw": "277",
+          "sites": "336",
+          "samples": "2,147",
+          "cold": "47",
+          "avg": "59"
+        },
+        {
+          "rank": 6,
+          "name": "Utah",
+          "mgL": "302",
+          "gpg": "17.6",
+          "cls": "Very hard",
+          "gw": "285",
+          "sw": "344",
+          "sites": "1,422",
+          "samples": "6,220",
+          "cold": "45",
+          "avg": "55"
+        },
+        {
+          "rank": 7,
+          "name": "Indiana",
+          "mgL": "290",
+          "gpg": "16.9",
+          "cls": "Very hard",
+          "gw": "319",
+          "sw": "193",
+          "sites": "240",
+          "samples": "1,806",
+          "cold": "47",
+          "avg": "58"
+        },
+        {
+          "rank": 8,
+          "name": "Kentucky",
+          "mgL": "278",
+          "gpg": "16.2",
+          "cls": "Very hard",
+          "gw": "338",
+          "sw": "68",
+          "sites": "34",
+          "samples": "446",
+          "cold": "51",
+          "avg": "62"
+        },
+        {
+          "rank": 9,
+          "name": "New Mexico",
+          "mgL": "271",
+          "gpg": "15.8",
+          "cls": "Very hard",
+          "gw": "269",
+          "sw": "288",
+          "sites": "1,058",
+          "samples": "4,749",
+          "cold": "51",
+          "avg": "61"
+        },
+        {
+          "rank": 10,
+          "name": "Minnesota",
+          "mgL": "262",
+          "gpg": "15.3",
+          "cls": "Very hard",
+          "gw": "331",
+          "sw": "115",
+          "sites": "515",
+          "samples": "2,136",
+          "cold": "37",
+          "avg": "48"
+        },
+        {
+          "rank": 11,
+          "name": "Missouri",
+          "mgL": "252",
+          "gpg": "14.7",
+          "cls": "Very hard",
+          "gw": "310",
+          "sw": "206",
+          "sites": "691",
+          "samples": "8,258",
+          "cold": "49",
+          "avg": "61"
+        },
+        {
+          "rank": 12,
+          "name": "Kansas",
+          "mgL": "250",
+          "gpg": "14.6",
+          "cls": "Very hard",
+          "gw": "263",
+          "sw": "226",
+          "sites": "540",
+          "samples": "6,292",
+          "cold": "49",
+          "avg": "61"
+        },
+        {
+          "rank": 13,
+          "name": "Arizona",
+          "mgL": "247",
+          "gpg": "14.4",
+          "cls": "Very hard",
+          "gw": "239",
+          "sw": "280",
+          "sites": "1,050",
+          "samples": "4,599",
+          "cold": "56",
+          "avg": "67"
+        },
+        {
+          "rank": 14,
+          "name": "Nebraska",
+          "mgL": "242",
+          "gpg": "14.1",
+          "cls": "Very hard",
+          "gw": "244",
+          "sw": "230",
+          "sites": "950",
+          "samples": "4,072",
+          "cold": "44",
+          "avg": "55"
+        },
+        {
+          "rank": 15,
+          "name": "Wisconsin",
+          "mgL": "230",
+          "gpg": "13.4",
+          "cls": "Very hard",
+          "gw": "267",
+          "sw": "162",
+          "sites": "445",
+          "samples": "3,291",
+          "cold": "39",
+          "avg": "50"
+        },
+        {
+          "rank": 16,
+          "name": "Oklahoma",
+          "mgL": "228",
+          "gpg": "13.3",
+          "cls": "Very hard",
+          "gw": "224",
+          "sw": "249",
+          "sites": "389",
+          "samples": "2,704",
+          "cold": "54",
+          "avg": "66"
+        },
+        {
+          "rank": 17,
+          "name": "Texas",
+          "mgL": "226",
+          "gpg": "13.2",
+          "cls": "Very hard",
+          "gw": "241",
+          "sw": "173",
+          "sites": "1,555",
+          "samples": "17,907",
+          "cold": "61",
+          "avg": "72"
+        },
+        {
+          "rank": 18,
+          "name": "Florida",
+          "mgL": "212",
+          "gpg": "12.4",
+          "cls": "Very hard",
+          "gw": "230",
+          "sw": "83",
+          "sites": "1,256",
+          "samples": "5,245",
+          "cold": "69",
+          "avg": "77"
+        },
+        {
+          "rank": 19,
+          "name": "Wyoming",
+          "mgL": "197",
+          "gpg": "11.5",
+          "cls": "Very hard",
+          "gw": "172",
+          "sw": "345",
+          "sites": "775",
+          "samples": "9,461",
+          "cold": "40",
+          "avg": "48"
+        },
+        {
+          "rank": 20,
+          "name": "Colorado",
+          "mgL": "180",
+          "gpg": "10.5",
+          "cls": "Hard",
+          "gw": "211",
+          "sw": "152",
+          "sites": "2,182",
+          "samples": "31,603",
+          "cold": "43",
+          "avg": "52"
+        },
+        {
+          "rank": 21,
+          "name": "Idaho",
+          "mgL": "163",
+          "gpg": "9.5",
+          "cls": "Hard",
+          "gw": "172",
+          "sw": "45",
+          "sites": "2,492",
+          "samples": "10,283",
+          "cold": "42",
+          "avg": "50"
+        },
+        {
+          "rank": 22,
+          "name": "California",
+          "mgL": "160",
+          "gpg": "9.3",
+          "cls": "Hard",
+          "gw": "163",
+          "sw": "120",
+          "sites": "5,691",
+          "samples": "18,127",
+          "cold": "56",
+          "avg": "65"
+        },
+        {
+          "rank": 23,
+          "name": "Michigan",
+          "mgL": "160",
+          "gpg": "9.3",
+          "cls": "Hard",
+          "gw": "346",
+          "sw": "140",
+          "sites": "1,243",
+          "samples": "5,539",
+          "cold": "41",
+          "avg": "51"
+        },
+        {
+          "rank": 24,
+          "name": "Nevada",
+          "mgL": "155",
+          "gpg": "9.1",
+          "cls": "Hard",
+          "gw": "153",
+          "sw": "167",
+          "sites": "868",
+          "samples": "2,932",
+          "cold": "47",
+          "avg": "57"
+        },
+        {
+          "rank": 25,
+          "name": "District of Columbia",
+          "mgL": "147",
+          "gpg": "8.6",
+          "cls": "Hard",
+          "gw": "121",
+          "sw": "187",
+          "sites": "47",
+          "samples": "100",
+          "cold": "54",
+          "avg": "66"
+        },
+        {
+          "rank": 26,
+          "name": "Montana",
+          "mgL": "143",
+          "gpg": "8.4",
+          "cls": "Hard",
+          "gw": "224",
+          "sw": "80",
+          "sites": "937",
+          "samples": "10,937",
+          "cold": "40",
+          "avg": "49"
+        },
+        {
+          "rank": 27,
+          "name": "West Virginia",
+          "mgL": "105",
+          "gpg": "6.1",
+          "cls": "Moderately hard",
+          "gw": "108",
+          "sw": "95",
+          "sites": "399",
+          "samples": "674",
+          "cold": "49",
+          "avg": "59"
+        },
+        {
+          "rank": 28,
+          "name": "Washington",
+          "mgL": "84",
+          "gpg": "4.9",
+          "cls": "Moderately hard",
+          "gw": "102",
+          "sw": "57",
+          "sites": "660",
+          "samples": "2,883",
+          "cold": "46",
+          "avg": "53"
+        },
+        {
+          "rank": 29,
+          "name": "Pennsylvania",
+          "mgL": "83",
+          "gpg": "4.8",
+          "cls": "Moderately hard",
+          "gw": "90",
+          "sw": "74",
+          "sites": "1,926",
+          "samples": "30,409",
+          "cold": "45",
+          "avg": "56"
+        },
+        {
+          "rank": 30,
+          "name": "Oregon",
+          "mgL": "75",
+          "gpg": "4.4",
+          "cls": "Moderately hard",
+          "gw": "82",
+          "sw": "47",
+          "sites": "325",
+          "samples": "1,926",
+          "cold": "46",
+          "avg": "54"
+        },
+        {
+          "rank": 31,
+          "name": "Alaska",
+          "mgL": "72",
+          "gpg": "4.2",
+          "cls": "Moderately hard",
+          "gw": "122",
+          "sw": "65",
+          "sites": "257",
+          "samples": "1,572",
+          "cold": "37",
+          "avg": "44"
+        },
+        {
+          "rank": 32,
+          "name": "Arkansas",
+          "mgL": "70",
+          "gpg": "4.1",
+          "cls": "Moderately hard",
+          "gw": "89",
+          "sw": "31",
+          "sites": "523",
+          "samples": "7,533",
+          "cold": "56",
+          "avg": "67"
+        },
+        {
+          "rank": 33,
+          "name": "Connecticut",
+          "mgL": "70",
+          "gpg": "4.1",
+          "cls": "Moderately hard",
+          "gw": "84",
+          "sw": "39",
+          "sites": "189",
+          "samples": "5,475",
+          "cold": "46",
+          "avg": "56"
+        },
+        {
+          "rank": 34,
+          "name": "Hawaii",
+          "mgL": "68",
+          "gpg": "4.0",
+          "cls": "Moderately hard",
+          "gw": "72",
+          "sw": "24",
+          "sites": "87",
+          "samples": "270",
+          "cold": "81",
+          "avg": "84"
+        },
+        {
+          "rank": 35,
+          "name": "Maryland",
+          "mgL": "67",
+          "gpg": "3.9",
+          "cls": "Moderately hard",
+          "gw": "72",
+          "sw": "58",
+          "sites": "1,000",
+          "samples": "3,106",
+          "cold": "50",
+          "avg": "61"
+        },
+        {
+          "rank": 36,
+          "name": "Virginia",
+          "mgL": "64",
+          "gpg": "3.7",
+          "cls": "Moderately hard",
+          "gw": "96",
+          "sw": "34",
+          "sites": "866",
+          "samples": "6,739",
+          "cold": "52",
+          "avg": "62"
+        },
+        {
+          "rank": 37,
+          "name": "New York",
+          "mgL": "63",
+          "gpg": "3.7",
+          "cls": "Moderately hard",
+          "gw": "153",
+          "sw": "12",
+          "sites": "2,322",
+          "samples": "22,922",
+          "cold": "42",
+          "avg": "52"
+        },
+        {
+          "rank": 38,
+          "name": "Mississippi",
+          "mgL": "62",
+          "gpg": "3.6",
+          "cls": "Moderately hard",
+          "gw": "67",
+          "sw": "42",
+          "sites": "246",
+          "samples": "1,400",
+          "cold": "60",
+          "avg": "70"
+        },
+        {
+          "rank": 39,
+          "name": "New Jersey",
+          "mgL": "62",
+          "gpg": "3.6",
+          "cls": "Moderately hard",
+          "gw": "58",
+          "sw": "63",
+          "sites": "1,588",
+          "samples": "14,180",
+          "cold": "49",
+          "avg": "60"
+        },
+        {
+          "rank": 40,
+          "name": "Louisiana",
+          "mgL": "55",
+          "gpg": "3.2",
+          "cls": "Soft",
+          "gw": "39",
+          "sw": "115",
+          "sites": "685",
+          "samples": "4,307",
+          "cold": "63",
+          "avg": "73"
+        },
+        {
+          "rank": 41,
+          "name": "Tennessee",
+          "mgL": "53",
+          "gpg": "3.1",
+          "cls": "Soft",
+          "gw": "58",
+          "sw": "38",
+          "sites": "329",
+          "samples": "1,263",
+          "cold": "54",
+          "avg": "64"
+        },
+        {
+          "rank": 42,
+          "name": "Massachusetts",
+          "mgL": "52",
+          "gpg": "3.0",
+          "cls": "Soft",
+          "gw": "52",
+          "sw": "51",
+          "sites": "308",
+          "samples": "3,318",
+          "cold": "45",
+          "avg": "55"
+        },
+        {
+          "rank": 43,
+          "name": "North Carolina",
+          "mgL": "51",
+          "gpg": "3.0",
+          "cls": "Soft",
+          "gw": "99",
+          "sw": "29",
+          "sites": "984",
+          "samples": "5,246",
+          "cold": "55",
+          "avg": "66"
+        },
+        {
+          "rank": 44,
+          "name": "Delaware",
+          "mgL": "48",
+          "gpg": "2.8",
+          "cls": "Soft",
+          "gw": "49",
+          "sw": "43",
+          "sites": "353",
+          "samples": "701",
+          "cold": "51",
+          "avg": "62"
+        },
+        {
+          "rank": 45,
+          "name": "Vermont",
+          "mgL": "46",
+          "gpg": "2.7",
+          "cls": "Soft",
+          "gw": "80",
+          "sw": "31",
+          "sites": "74",
+          "samples": "339",
+          "cold": "39",
+          "avg": "49"
+        },
+        {
+          "rank": 46,
+          "name": "Georgia",
+          "mgL": "42",
+          "gpg": "2.5",
+          "cls": "Soft",
+          "gw": "107",
+          "sw": "23",
+          "sites": "677",
+          "samples": "16,725",
+          "cold": "60",
+          "avg": "70"
+        },
+        {
+          "rank": 47,
+          "name": "Alabama",
+          "mgL": "37",
+          "gpg": "2.2",
+          "cls": "Soft",
+          "gw": "28",
+          "sw": "67",
+          "sites": "323",
+          "samples": "1,552",
+          "cold": "59",
+          "avg": "70"
+        },
+        {
+          "rank": 48,
+          "name": "Maine",
+          "mgL": "37",
+          "gpg": "2.2",
+          "cls": "Soft",
+          "gw": "54",
+          "sw": "7",
+          "sites": "127",
+          "samples": "689",
+          "cold": "38",
+          "avg": "48"
+        },
+        {
+          "rank": 49,
+          "name": "New Hampshire",
+          "mgL": "28",
+          "gpg": "1.6",
+          "cls": "Soft",
+          "gw": "77",
+          "sw": "4",
+          "sites": "72",
+          "samples": "324",
+          "cold": "40",
+          "avg": "50"
+        },
+        {
+          "rank": 50,
+          "name": "Rhode Island",
+          "mgL": "19",
+          "gpg": "1.1",
+          "cls": "Soft",
+          "gw": "45",
+          "sw": "16",
+          "sites": "34",
+          "samples": "1,692",
+          "cold": "47",
+          "avg": "57"
+        },
+        {
+          "rank": 51,
+          "name": "South Carolina",
+          "mgL": "17",
+          "gpg": "1.0",
+          "cls": "Soft",
+          "gw": "18",
+          "sw": "15",
+          "sites": "281",
+          "samples": "1,717",
+          "cold": "59",
+          "avg": "69"
+        }
+      ],
+      "source": "U.S. Geological Survey (USGS) water-quality samples, parameter 00900 (hardness, mg/L as CaCO3), via the Water Quality Portal (USGS, EPA, National Water Quality Monitoring Council); NOAA NCEI nClimDiv county average temperature, 1991–2020; U.S. Census Bureau 2020 ZCTA-to-county relationship file. Median of site medians; 41,451 sites, 312,636 samples since 2000",
+      "sourceUrl": "https://www.waterqualitydata.us/",
+      "sourceDate": "2026-12-05"
+    },
+    "classes": {
+      "caption": "Water hardness classes and what they mean for a water heater",
+      "columns": [
+        {
+          "key": "cls",
+          "label": "USGS class"
+        },
+        {
+          "key": "mgL",
+          "label": "mg/L as CaCO3"
+        },
+        {
+          "key": "gpg",
+          "label": "Grains per gallon"
+        },
+        {
+          "key": "counties",
+          "label": "Counties in this class",
+          "num": true
+        },
+        {
+          "key": "flush",
+          "label": "Tank flush"
+        },
+        {
+          "key": "tankless",
+          "label": "Tankless"
+        }
+      ],
+      "rows": [
+        {
+          "cls": "Soft",
+          "mgL": "0–60",
+          "gpg": "0.0–3.5",
+          "counties": "403",
+          "flush": "Every 12 months",
+          "tankless": "Descale at least yearly"
+        },
+        {
+          "cls": "Moderately hard",
+          "mgL": "61–120",
+          "gpg": "3.6–7.0",
+          "counties": "275",
+          "flush": "Every 12 months",
+          "tankless": "Descale at least yearly"
+        },
+        {
+          "cls": "Hard",
+          "mgL": "121–180",
+          "gpg": "7.1–10.5",
+          "counties": "248",
+          "flush": "Every 6 months",
+          "tankless": "Descale at least yearly"
+        },
+        {
+          "cls": "Very hard",
+          "mgL": "181+",
+          "gpg": "10.6+",
+          "counties": "728",
+          "flush": "Every 6 months",
+          "tankless": "Descale yearly; above 200 mg/L treat the water (Rinnai, Rheem)"
+        }
+      ],
+      "source": "Classes: USGS; counties: 1,654 counties with at least 3 USGS sites; flush: A. O. Smith; tankless: Rinnai and Rheem manuals",
+      "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water",
+      "sourceDate": "2026-12-05"
+    },
+    "cities": {
+      "caption": "County source water in the 10 largest U.S. cities (USGS samples, not the city utility's tap water)",
+      "columns": [
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "zip",
+          "label": "ZIP"
+        },
+        {
+          "key": "county",
+          "label": "County"
+        },
+        {
+          "key": "mgL",
+          "label": "Hardness",
+          "unit": "mg/L",
+          "num": true
+        },
+        {
+          "key": "gpg",
+          "label": "Hardness",
+          "unit": "gpg",
+          "num": true
+        },
+        {
+          "key": "cls",
+          "label": "Class"
+        },
+        {
+          "key": "basis",
+          "label": "Based on"
+        },
+        {
+          "key": "inlet",
+          "label": "Winter incoming water",
+          "unit": "°F",
+          "num": true
+        },
+        {
+          "key": "flush",
+          "label": "Tank flush"
+        },
+        {
+          "key": "gas",
+          "label": "Gas tankless, 2 showers",
+          "unit": "BTU/h",
+          "num": true
+        }
+      ],
+      "rows": [
+        {
+          "city": "New York",
+          "zip": "10007",
+          "county": "New York County, NY",
+          "mgL": "63",
+          "gpg": "3.7",
+          "cls": "Moderately hard",
+          "basis": "State (county has 0)",
+          "inlet": "50",
+          "flush": "Every year",
+          "gas": "145,319"
+        },
+        {
+          "city": "Los Angeles",
+          "zip": "90012",
+          "county": "Los Angeles County, CA",
+          "mgL": "201",
+          "gpg": "11.7",
+          "cls": "Very hard",
+          "basis": "County, 544 sites",
+          "inlet": "60",
+          "flush": "Every 6 months",
+          "gas": "117,412"
+        },
+        {
+          "city": "Chicago",
+          "zip": "60602",
+          "county": "Cook County, IL",
+          "mgL": "270",
+          "gpg": "15.8",
+          "cls": "Very hard",
+          "basis": "County, 33 sites",
+          "inlet": "45",
+          "flush": "Every 6 months",
+          "gas": "158,653"
+        },
+        {
+          "city": "Houston",
+          "zip": "77002",
+          "county": "Harris County, TX",
+          "mgL": "139",
+          "gpg": "8.1",
+          "cls": "Hard",
+          "basis": "County, 175 sites",
+          "inlet": "66",
+          "flush": "Every 6 months",
+          "gas": "103,729"
+        },
+        {
+          "city": "Phoenix",
+          "zip": "85004",
+          "county": "Maricopa County, AZ",
+          "mgL": "218",
+          "gpg": "12.7",
+          "cls": "Very hard",
+          "basis": "County, 112 sites",
+          "inlet": "64",
+          "flush": "Every 6 months",
+          "gas": "107,088"
+        },
+        {
+          "city": "Philadelphia",
+          "zip": "19107",
+          "county": "Philadelphia County, PA",
+          "mgL": "180",
+          "gpg": "10.5",
+          "cls": "Hard",
+          "basis": "County, 5 sites",
+          "inlet": "50",
+          "flush": "Every 6 months",
+          "gas": "145,112"
+        },
+        {
+          "city": "San Antonio",
+          "zip": "78205",
+          "county": "Bexar County, TX",
+          "mgL": "286",
+          "gpg": "16.7",
+          "cls": "Very hard",
+          "basis": "County, 138 sites",
+          "inlet": "65",
+          "flush": "Every 6 months",
+          "gas": "105,836"
+        },
+        {
+          "city": "San Diego",
+          "zip": "92101",
+          "county": "San Diego County, CA",
+          "mgL": "263",
+          "gpg": "15.4",
+          "cls": "Very hard",
+          "basis": "County, 240 sites",
+          "inlet": "62",
+          "flush": "Every 6 months",
+          "gas": "113,734"
+        },
+        {
+          "city": "Dallas",
+          "zip": "75201",
+          "county": "Dallas County, TX",
+          "mgL": "131",
+          "gpg": "7.7",
+          "cls": "Hard",
+          "basis": "County, 23 sites",
+          "inlet": "60",
+          "flush": "Every 6 months",
+          "gas": "118,318"
+        },
+        {
+          "city": "Jacksonville",
+          "zip": "32202",
+          "county": "Duval County, FL",
+          "mgL": "302",
+          "gpg": "17.6",
+          "cls": "Very hard",
+          "basis": "County, 65 sites",
+          "inlet": "66",
+          "flush": "Every 6 months",
+          "gas": "101,639"
+        }
+      ],
+      "source": "U.S. Geological Survey (USGS) water-quality samples, parameter 00900 (hardness, mg/L as CaCO3), via the Water Quality Portal (USGS, EPA, National Water Quality Monitoring Council); NOAA NCEI nClimDiv county average temperature, 1991–2020; U.S. Census Bureau 2020 ZCTA-to-county relationship file. Median of site medians; 41,451 sites, 312,636 samples since 2000; city list: U.S. Census Bureau Vintage 2024 city population estimates; gas need at 120 °F with two 2.5 GPM showers, UEF 0.95",
+      "sourceUrl": "https://www.waterqualitydata.us/",
+      "sourceDate": "2026-12-05"
+    }
+  }
+}

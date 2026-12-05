@@ -193,9 +193,12 @@ function hwm_schema_article( array $entry ): array {
 
 /**
  * Dataset schema (CLAUDE.md §6): every dataset on /data/, and on the page that shows a dataset's table
- * only that dataset (the cost index). Built from data/computed/datasets.json; CSV at /data/<id>.csv.
+ * only its datasets (the cost index, the ZIP water map). Built from data/computed/datasets.json; CSV at /data/<id>.csv.
  */
 function hwm_schema_datasets( string $slug ): array {
+	if ( ! in_array( $slug, array( 'data', 'water-heater-installation-cost-index', 'water-hardness-by-zip-code' ), true ) ) {
+		return array(); // Only these pages print Dataset markup; skip reading the (large) datasets file elsewhere.
+	}
 	$sets = (array) hwm_raw( 'computed/datasets', 'datasets' );
 	$lic  = (array) hwm_raw( 'computed/datasets', 'license' );
 	$ids  = hwm_schema_ids();
@@ -204,8 +207,8 @@ function hwm_schema_datasets( string $slug ): array {
 		if ( 'data' !== $slug && ( $set['page'] ?? '' ) !== $slug ) {
 			continue;
 		}
-		if ( 'data' !== $slug && 'water-heater-installation-cost-index' !== $slug ) {
-			continue; // Only /data/ and the index article print Dataset markup.
+		if ( 'data' !== $slug && ! in_array( $slug, array( 'water-heater-installation-cost-index', 'water-hardness-by-zip-code' ), true ) ) {
+			continue; // Only /data/, the cost index and the ZIP water map print Dataset markup.
 		}
 		$csv   = hwm_origin() . '/data/' . $set['id'] . '.csv';
 		$out[] = array(

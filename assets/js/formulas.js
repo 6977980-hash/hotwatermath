@@ -20,6 +20,7 @@ export const PHYSICS = Object.freeze({
 	weeksPerYear: 52,
 	litersPerGallon: 3.785, // one US gallon in liters (3.78541, rounded)
 	fahrenheitPerCelsius: 1.8, // size of one °C step in °F
+	freezingF: 32, // water freezes at 32 °F (definition of the Fahrenheit scale)
 });
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -1112,4 +1113,86 @@ export function maintenanceSchedule(v, cfg, asOf) {
 		rows.push({ id: cfg.replacement.id, label: cfg.replacement.label, everyMonths: null, due, status: status(due) });
 	}
 	return rows.sort((a, b) => a.due - b.due);
+}
+
+/* ---------- 2026-12-05: ZIP water map (water hardness + incoming water temperature) ---------- */
+
+/**
+ * Hardness in grains per US gallon from mg/L as CaCO3 (NIST SP 811: 1 gr/gal = 17.118 06 mg/L).
+ * @param {number} mgL
+ * @param {number} mgLPerGpg From data/water-hardness.json.
+ * @returns {number|null} gpg with one decimal
+ */
+export function hardnessGpg(mgL, mgLPerGpg) {
+	return isNum(mgL) && mgLPerGpg > 0 ? round(mgL / mgLPerGpg, 1) : null;
+}
+
+/**
+ * USGS hardness class: the first class whose maxMgL is at least the value (the last class has no maxMgL = no limit).
+ * USGS bands are whole numbers (0–60, 61–120 ...), so a value is compared after rounding to a whole mg/L.
+ * @param {number} mgL
+ * @param {Array<{id:string, label:string, maxMgL?:number}>} classes
+ * @returns {{id:string, label:string, index:number}|null}
+ */
+export function hardnessClass(mgL, classes) {
+	if (!isNum(mgL) || mgL < 0) return null;
+	const v = Math.round(mgL);
+	const i = classes.findIndex((c) => !isNum(c.maxMgL) || v <= c.maxMgL);
+	return i < 0 ? null : { id: classes[i].id, label: classes[i].label, index: i };
+}
+
+/**
+ * Pick the hardness to show for a county: its own median of site medians when at least minSites USGS sites were
+ * sampled there, else the state's median (basis 'state'). A value the user typed always wins (basis 'yours').
+ * @param {{medianMgL:number, sites:number}|null} county
+ * @param {{medianMgL:number, sites:number}|null} state
+ * @param {number} minSites
+ * @param {number|null} [userMgL]
+ * @returns {{mgL:number|null, basis:'yours'|'county'|'state'|'none', sites:number}}
+ */
+export function pickHardness(county, state, minSites, userMgL = null) {
+	if (isNum(userMgL) && userMgL >= 0) return { mgL: userMgL, basis: 'yours', sites: 0 };
+	if (county && isNum(county.medianMgL) && county.sites >= minSites) return { mgL: county.medianMgL, basis: 'county', sites: county.sites };
+	if (state && isNum(state.medianMgL)) return { mgL: state.medianMgL, basis: 'state', sites: state.sites };
+	return { mgL: null, basis: 'none', sites: 0 };
+}
+
+/**
+ * What hardness means for the water heater: tank flush interval (hard-water interval from the hardScheduleFrom class
+ * up), anode check interval, tankless descale interval, and whether the hardness is above the tankless makers'
+ * maximum (Rinnai and Rheem: up to 200 mg/L).
+ * @param {number} mgL
+ * @param {{classes:Array, hardScheduleFrom:string, tanklessMaxMgL:number, flush:{everyMonths:number, hardEveryMonths:number}, anodeEveryMonths:number, descaleEveryMonths:number}} cfg
+ * @returns {{cls:object|null, hard:boolean, flushMonths:number, anodeMonths:number, descaleMonths:number, overTanklessMax:boolean}}
+ */
+export function hardnessAdvice(mgL, cfg) {
+	const cls = hardnessClass(mgL, cfg.classes);
+	const from = cfg.classes.findIndex((c) => c.id === cfg.hardScheduleFrom);
+	const hard = !!cls && from >= 0 && cls.index >= from;
+	return {
+		cls,
+		hard,
+		flushMonths: hard ? cfg.flush.hardEveryMonths : cfg.flush.everyMonths,
+		anodeMonths: cfg.anodeEveryMonths,
+		descaleMonths: cfg.descaleEveryMonths,
+		overTanklessMax: isNum(mgL) && Math.round(mgL) > cfg.tanklessMaxMgL,
+	};
+}
+
+/**
+ * Nearest ZIP code in a sorted list that shares the first three digits (the USPS sectional center), for a ZIP with no
+ * Census ZIP Code Tabulation Area (PO-box-only and new ZIPs). Ties go to the lower ZIP.
+ * @param {string} zip Five digits.
+ * @param {string[]} zips Known five-digit ZIPs.
+ * @returns {string|null}
+ */
+export function nearestZip(zip, zips) {
+	if (!/^\d{5}$/.test(zip)) return null;
+	const n = Number(zip);
+	let best = null;
+	for (const z of zips) {
+		if (z.slice(0, 3) !== zip.slice(0, 3)) continue;
+		if (best === null || Math.abs(Number(z) - n) < Math.abs(Number(best) - n) || (Math.abs(Number(z) - n) === Math.abs(Number(best) - n) && z < best)) best = z;
+	}
+	return best;
 }

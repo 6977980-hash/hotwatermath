@@ -5,7 +5,8 @@
  * Data: <script id="hwm-ms-data"> (data/computed/water-heater-maintenance-schedule.json → client).
  * describe() is also used by scripts/build-data.mjs for the server-rendered default result.
  */
-import { maintenanceSchedule } from './formulas.js';
+import { maintenanceSchedule, hardnessClass, hardnessGpg } from './formulas.js';
+import { lookupZip, isZip, placeLabel } from './zip-water.js';
 import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, checkLimits, invalidResult } from './ui.js';
 
 const STATUS = { overdue: 'Overdue', soon: 'Due soon', ok: 'Scheduled' };
@@ -87,8 +88,39 @@ if (typeof document !== 'undefined') {
 		const deferred = debounce(() => run(true), 400);
 		form.addEventListener('input', deferred);
 		form.addEventListener('change', deferred);
+		/* ZIP → USGS hardness for the county (zip-water.js): hard or very hard → "hard", else "normal". A softener wins. */
+		const zipEl = form.elements.namedItem('zip');
+		const waterEl = form.elements.namedItem('water');
+		const zipNote = root.querySelector('[data-zip-note]');
+		const zipFiles = document.getElementById('hwm-zip-files');
+		const zw = cfg.zipWater;
+		const applyZip = async () => {
+			const z = String(zipEl?.value || '').trim();
+			if (!zipEl || !zipFiles || !zw || !isZip(z)) { if (zipNote) zipNote.textContent = ''; return false; }
+			const hit = await lookupZip(z, JSON.parse(zipFiles.textContent));
+			if (String(zipEl.value).trim() !== z) return false;
+			if (hit.error || hit.county.h === null) {
+				zipNote.textContent = hit.error === 'network' ? 'The ZIP data did not load; pick your water above.' : `No hardness data near ${z}; pick your water above.`;
+				return false;
+			}
+			const cls = hardnessClass(hit.county.h, zw.classes);
+			const hard = cls.index >= zw.classes.findIndex((k) => k.id === zw.hardScheduleFrom);
+			const basis = hit.county.hb === 'county' ? `median of ${hit.county.hs} USGS sites in the county` : 'state median; few USGS sites in the county';
+			if (waterEl && waterEl.value !== 'softened') waterEl.value = hard ? 'hard' : 'normal';
+			zipNote.innerHTML = '';
+			zipNote.append(`${placeLabel(hit)}: ${Math.round(hit.county.h)} mg/L (${hardnessGpg(hit.county.h, zw.mgLPerGpg)} gpg), ${cls.label.toLowerCase()} (${basis}). ${waterEl?.value === 'softened' ? 'Kept "softened".' : hard ? 'Set to hard water.' : 'Set to normal water.'} `);
+			if (zw.pageUrl) {
+				const a = document.createElement('a');
+				a.href = `${zw.pageUrl}?zip=${z}`;
+				a.textContent = 'Details';
+				zipNote.append(a);
+			}
+			return true;
+		};
+		zipEl?.addEventListener('input', debounce(async () => { if (await applyZip()) run(true); }, 400));
 		const fromUrl = readState(form);
 		run(fromUrl);
+		if (fromUrl && zipEl?.value) applyZip().then((ok) => { if (ok) run(true); });
 		wireActions(root, () => (last ? `${last.headline}. ${last.explain} ${window.location.href}` : window.location.href));
 		if (window.self !== window.top) track('embed_view', { tool: 'water-heater-maintenance-schedule', referrer: document.referrer });
 	}

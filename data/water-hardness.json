@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "source": "USGS Water Science School, Hardness of Water (classification); NIST SP 811 Appendix B.9 (grains per gallon); Rinnai and Rheem tankless installation manuals (hardness limit); EPA Consumer Confidence Report rule",
+    "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water",
+    "sourceDate": "2026-12-05",
+    "notes": "Rules for the ZIP water map (/water-hardness-by-zip-code/). The hardness and temperature values themselves are in data/water-map.json. Classes are USGS's, quoted below. hardScheduleFrom is our reading, not a maker's: A. O. Smith says to flush twice a year 'if you have hard water' without a number, so we use the USGS 'hard' class (121 mg/L) and above as hard water. Every quote below was opened on the date in references."
+  },
+  "classes": [
+    { "id": "soft", "label": "Soft", "maxMgL": 60 },
+    { "id": "moderate", "label": "Moderately hard", "maxMgL": 120 },
+    { "id": "hard", "label": "Hard", "maxMgL": 180 },
+    { "id": "veryHard", "label": "Very hard" }
+  ],
+  "classesQuote": "0 to 60 mg/L (milligrams per liter) as calcium carbonate is classified as soft; 61 to 120 mg/L as moderately hard; 121 to 180 mg/L as hard; and more than 180 mg/L as very hard.",
+  "classesRef": "usgs-hardness",
+  "scaleQuote": "When hard water is heated, such as in a home water heater, solid deposits of calcium carbonate can form. This scale can reduce the life of equipment, raise the costs of heating the water, lower the efficiency of electric water heaters, and clog pipes.",
+  "hardScheduleFrom": "hard",
+  "mgLPerGpg": {
+    "value": 17.11806,
+    "ref": "nist-811",
+    "quote": "grain per gallon (U.S.) (gr/gal) to milligram per liter (mg/L): multiply by 1.711 806 E+01"
+  },
+  "tanklessLimit": {
+    "maxMgL": 200,
+    "refs": ["rinnai-n-series", "rheem-eagle"],
+    "rinnaiQuote": "Table 5: Water Quality Guidelines. Total Hardness: Up to 200 mg/L. ... Hard water must be treated to prevent scale build-up or damage to the heat exchanger.",
+    "rheemQuote": "Chart for Recommended Water Quality Levels: Total Hardness Up to 200 mg/L. Water conditions outside of the levels specified below affect and may damage the water heater."
+  },
+  "references": {
+    "usgs-hardness": { "publisher": "U.S. Geological Survey", "title": "Hardness of Water (Water Science School)", "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water", "checked": "2026-12-05" },
+    "nist-811": { "publisher": "NIST", "title": "Guide for the Use of the International System of Units (SP 811), Appendix B.9: conversion factors", "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9", "checked": "2026-12-05" },
+    "rinnai-n-series": { "publisher": "Rinnai", "title": "N Series Residential Condensing Tankless Water Heater Installation and Operation Manual (100000467)", "sourceUrl": "https://media.rinnai.us/salsify_asset/s-bb57a000-5f48-4159-ac3c-47e47f8180f7/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf", "checked": "2026-12-05" },
+    "rheem-eagle": { "publisher": "Rheem", "title": "Eagle Tankless Water Heater Use & Care Manual with Installation Instructions (AP22009 Rev 04), warranty water quality chart", "sourceUrl": "https://files.rheem.com/blobazrheem/wp-content/uploads/sites/2/AP22009-Rev-04-UC-Manual-Eagle-Tankless-Indoor-and-Outdoor.pdf", "checked": "2026-12-05" },
+    "epa-ccr": { "publisher": "U.S. EPA", "title": "Consumer Confidence Reports (CCR): information for consumers", "sourceUrl": "https://www.epa.gov/ccr/ccr-information-consumers", "checked": "2026-12-05" }
+  }
+}

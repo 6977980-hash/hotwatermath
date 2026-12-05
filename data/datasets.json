@@ -208,6 +208,44 @@
       "basedOnFiles": [
         "serial-formats"
       ]
+    },
+    {
+      "id": "water-hardness-by-state",
+      "name": "Water hardness and incoming water temperature by state",
+      "description": "For all 50 states and DC: the median water hardness of USGS samples since 2000 (mg/L and grains per gallon, USGS class), groundwater and surface water medians, the number of sites and samples, and the estimated incoming water temperature in the coldest month and on average.",
+      "file": "water-hardness-by-zip-code",
+      "table": "states",
+      "page": "water-hardness-by-zip-code",
+      "keywords": [
+        "water hardness by state",
+        "hard water map",
+        "USGS water hardness",
+        "groundwater temperature by state"
+      ],
+      "basedOnFiles": [
+        "water-map",
+        "water-hardness",
+        "groundwater-temp-by-state"
+      ]
+    },
+    {
+      "id": "water-hardness-by-county",
+      "name": "Water hardness and incoming water temperature by county",
+      "description": "One row per U.S. county: median hardness of USGS samples since 2000 with site and sample counts, groundwater and surface water medians, first and last sample year, the value our ZIP tool shows (county, or state when fewer than 3 sites), and the incoming water temperature estimated from NOAA county normals.",
+      "file": "water-map-counties",
+      "table": "counties",
+      "page": "water-hardness-by-zip-code",
+      "keywords": [
+        "water hardness by county",
+        "water hardness by zip code",
+        "USGS hardness data",
+        "incoming water temperature by county"
+      ],
+      "basedOnFiles": [
+        "water-map",
+        "zip-county",
+        "water-hardness"
+      ]
     }
   ]
 }

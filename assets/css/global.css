@@ -446,3 +446,16 @@ form.is-sent [type="submit"] { opacity: .7; }
 .report-form textarea { width: 100%; min-height: 88px; }
 .heater-care { margin: var(--space-5) 0; }
 .heater-care__title { margin: 0 0 var(--space-2); }
+
+/* ZIP water map: state tile map colored by USGS hardness class (content/water-hardness-by-zip-code.php). */
+.hardness-map { max-width: 616px; }
+.hardness-map text { font-family: var(--font); text-anchor: middle; }
+.hardness-map .hm-code { font-size: 15px; font-weight: 700; }
+.hardness-map .hm-val { font-size: 12px; }
+.hardness-map .hm-legend { font-size: 13px; text-anchor: start; fill: var(--ink); }
+.hm-soft rect { fill: #e3eefa; stroke: #b5cbe3; }
+.hm-moderate rect { fill: #9cc3ea; }
+.hm-hard rect { fill: #2f6db0; }
+.hm-veryHard rect { fill: #0b3a66; }
+.hm-soft text, .hm-moderate text { fill: var(--ink); }
+.hm-hard text, .hm-veryHard text { fill: #fff; }
