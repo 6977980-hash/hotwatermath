@@ -35,7 +35,7 @@ echo preg_replace( '/\brel="(?![^"]*nofollow)([^"]*)"/', 'rel="nofollow $1"', (s
 <?php if ( ! empty( $hwm_embed_entry['scripts'] ) ) { echo hwm_importmap(); } // phpcs:ignore -- JSON of our own asset URLs. ?>
 <?php foreach ( (array) ( $hwm_embed_entry['scripts'] ?? array() ) as $hwm_script ) : ?>
 	<?php if ( preg_match( '/^[a-z0-9-]+$/', (string) $hwm_script ) ) : ?>
-		<script type="module" src="<?php echo esc_url( hwm_asset( 'js/' . $hwm_script . '.js' ) ); ?>"></script>
+		<script type="module" src="<?php echo esc_url( hwm_asset( hwm_js_dir() . '/' . $hwm_script . '.js' ) ); ?>"></script>
 	<?php endif; ?>
 <?php endforeach; ?>
 </body>

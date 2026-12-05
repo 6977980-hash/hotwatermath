@@ -8,6 +8,7 @@
 - `/water-hardness-by-zip-code/` (**draft**, needs owner OK): ZIP → county USGS hardness (mg/L, gpg, class, sites, groundwater vs surface) + incoming water temperature (county NOAA normals) + water heater advice (flush, anode, descale, tankless 200 mg/L limit, tankless size for 2 showers). State tile map + 51-row table, 10 largest cities table, Phoenix vs Seattle example, cite box, 2 CSVs.
 - Live tool changes: tankless size calculator (all 3 pages using `parts/tankless-inputs.php`) and maintenance schedule take an optional ZIP; /data/ lists 14 datasets.
 - Same day, other thread (PRs #62, #63, style 0.23.1): label photo reader on the age tools and model lookup; see the Log.
+- 2026-12-06 (style 0.24.3): **JS is now served from `assets/jsmin/`**, comment-free copies of `assets/js/` built by `npm run build:js` (whole lines of comments removed, code untouched). **After any change in `assets/js/`, run `npm run build:js` and commit `assets/jsmin/`**; `tests/jsmin.test.mjs` fails on a stale copy. All 21 embeds are back under the 36 KB budget (8 were over before).
 **Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data.
 
 **What exists now (new or changed):**
@@ -78,3 +79,4 @@
 - 2026-12-05 — ZIP water map — /water-hardness-by-zip-code/ (draft): USGS hardness (312,636 samples) + NOAA county water temperature by ZIP, state map, city table, county/state CSVs; ZIP field in tankless calculator and maintenance schedule (style 0.24.0).
 - 2026-12-05 — ZIP water map live fix — shorter subtitle and quick answer so the ZIP field sits inside the 360×640 first viewport; county FIPS and ZIP keep leading zeros in the CSVs (style 0.24.1).
 - 2026-12-05 — Embed budget — check-embeds limit 36 → 48 KB gzip (several embeds were already over 36 KB; DECISIONS row) (style 0.24.2).
+- 2026-12-06 — Embed budget fix — serve comment-free JS copies (`npm run build:js` → `assets/jsmin/`, formulas.js 19.1 → 8.7 KB gzip); every embed under 36 KB again; check-embeds limit back from 48 to 36 KB (style 0.24.3).

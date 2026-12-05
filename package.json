@@ -20,7 +20,8 @@
     "build:charts": "node scripts/build-charts.mjs",
     "check-embeds": "node scripts/check-embeds.mjs",
     "fetch:recalls": "node scripts/fetch-recalls.mjs",
-    "fetch:water-map": "node scripts/fetch-water-map.mjs"
+    "fetch:water-map": "node scripts/fetch-water-map.mjs",
+    "build:js": "node scripts/build-js.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2"
