@@ -77,7 +77,7 @@
   ],
   "inputs": {
     "assets/js/formulas.js": "5f32250c4248c0e4",
-    "scripts/build-data.mjs": "3af2b48064a01bac",
+    "scripts/build-data.mjs": "8dc3f192000fd31d",
     "data/site.json": "39bbbf46c910e1f7",
     "data/energy-prices.json": "b4e98398b34dad8f",
     "data/groundwater-temp-by-state.json": "e48d3fb12fd9de96",
@@ -102,7 +102,7 @@
     "assets/js/repair-replace.js": "7d49fbbea50a8ec7",
     "data/household-size-guides.json": "7bfdcaed71e35006",
     "data/installation-costs.json": "b53cea72e723cf98",
-    "data/pages.json": "d7a49fc5de4d21a1",
+    "data/pages.json": "8da70b57da2b8c6d",
     "assets/js/cost-model.js": "d5e158ebb5b24ad4",
     "assets/js/cost-calculator.js": "5e0d11a582147e8f",
     "assets/js/tankless-vs-tank.js": "202bbcc76c53cb92",
