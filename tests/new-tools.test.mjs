@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as F from '../assets/js/formulas.js';
-import { describe as describeMl, readModel, guessFromText } from '../assets/js/model-lookup.js';
+import { describe as describeMl, readModel } from '../assets/js/model-lookup.js';
+import { labelledValues } from '../assets/js/label-reader.js';
 import { describe as describeRb } from '../assets/js/rebate-finder.js';
 import { describe as describeQc } from '../assets/js/quote-checker.js';
 
@@ -62,10 +63,10 @@ test('model lookup describe: default Rheem gives build date, age and an ended wa
 	assert.match(none.explain, /no sourced model number key/);
 });
 
-test('guessFromText: finds model and serial after their labels', () => {
-	const g = guessFromText(['RHEEM', 'MODEL NO. XG50T06EC38U1', 'SERIAL NO: Q431912345']);
-	assert.equal(g.model, 'XG50T06EC38U1');
-	assert.equal(g.serial, 'Q431912345');
+test('label photo text: finds model and serial after their labels (label-reader.js)', () => {
+	const g = labelledValues(['RHEEM', 'MODEL NO. XG50T06EC38U1', 'SERIAL NO: Q431912345'].join('\n'));
+	assert.deepEqual(g.model, ['XG50T06EC38U1']);
+	assert.deepEqual(g.serial, ['Q431912345']);
 });
 
 test('heehrRebate: cap, half share, not eligible', () => {

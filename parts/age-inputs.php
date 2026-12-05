@@ -2,7 +2,7 @@
 /**
  * Age calculator inputs, shared by the age calculator, the brand age pages and the lifespan article.
  * Defaults come from data/computed/<file>.json → defaultInputs; options from serial-formats.json and lifespans.json.
- * Args: file (computed file name without "computed/", default water-heater-age-calculator).
+ * Args: file (computed file name without "computed/", default water-heater-age-calculator); photo (false hides the label photo reader).
  * Form field names never match WordPress query vars (madeYear/madeMonth, not year/monthnum).
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,6 +29,11 @@ $hwm_hint = (string) ( $args['serial_hint'] ?? 'On the rating plate. The example
 	<label for="age-serial">Serial number <span class="hint"><?php echo esc_html( $hwm_hint ); ?></span></label>
 	<input id="age-serial" name="serial" type="text" value="<?php echo esc_attr( (string) ( $hwm_def['serial'] ?? '' ) ); ?>" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
 </div>
+<?php
+if ( ! isset( $args['photo'] ) || $args['photo'] ) {
+	hwm_part( 'label-photo', array( 'prefix' => 'age', 'options' => $hwm_opts, 'selected' => (string) ( $hwm_def['brand'] ?? '' ), 'other' => array( 'slug' => 'water-heater-model-number-lookup', 'text' => 'Decode the model number too' ) ) );
+}
+?>
 <details class="disclosure">
 	<summary>No serial, or brand not decoded? Enter the year</summary>
 	<div class="field">

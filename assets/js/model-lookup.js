@@ -4,11 +4,11 @@
  * then works out the age, the life used and when the tank warranty ends. Math is in formulas.js; data comes from
  * <script type="application/json" id="hwm-ml-data"> (data/computed/water-heater-model-number-lookup.json → client).
  * describe() is also used by scripts/build-data.mjs for the server-rendered default result.
- * A photo of the label stays in the browser: it is shown next to the form and, where the browser has a built-in
- * text detector, used to suggest the model and serial. Nothing is uploaded.
+ * A photo of the label stays in the browser: label-reader.js reads it (lazy-loaded, see ui.js lazyLabelReader) and
+ * the visitor checks the values before they fill the form. Nothing is uploaded.
  */
 import { decodeModel, decodeSerial, ageEstimate, warrantyEnd } from './formulas.js';
-import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber } from './ui.js';
+import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber, lazyLabelReader } from './ui.js';
 
 const one = (v) => formatNumber(v, 1);
 
@@ -123,16 +123,6 @@ export function describe(v, cfg, today) {
 	return { status, statusLabel, headline: made && !est ? `${option.label}, built ${madeText}` : headline, explain: parts.join(' '), formula, table, made, facts: f };
 }
 
-/** Find a model and a serial in text read from a photo of the label (browser text detector). */
-export function guessFromText(lines) {
-	const out = {};
-	const text = lines.join('\n').toUpperCase();
-	const after = (re) => { const x = text.match(re); return x ? x[1].replace(/[^A-Z0-9-]/g, '') : ''; };
-	out.model = after(/(?:MODEL|M\/N|MOD\.?)\s*(?:NO\.?|NUMBER|#)?\s*[:.]?\s*([A-Z0-9][A-Z0-9 -]{4,20})/);
-	out.serial = after(/(?:SERIAL|S\/N|SER\.?)\s*(?:NO\.?|NUMBER|#)?\s*[:.]?\s*([A-Z0-9][A-Z0-9 -]{5,20})/);
-	return out;
-}
-
 /* ---------- browser wiring ---------- */
 if (typeof document !== 'undefined') {
 	const root = document.querySelector('.calc[data-tool="water-heater-model-number-lookup"]');
@@ -155,30 +145,18 @@ if (typeof document !== 'undefined') {
 		form.addEventListener('input', deferred);
 		form.addEventListener('change', deferred);
 
-		// Photo of the label: preview only, never uploaded.
-		const file = root.querySelector('[data-photo-input]');
-		const img = root.querySelector('[data-photo-preview]');
-		const note = root.querySelector('[data-photo-note]');
-		file?.addEventListener('change', async () => {
-			const f = file.files && file.files[0];
-			if (!f || !img) return;
-			if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
-			img.dataset.url = URL.createObjectURL(f);
-			img.src = img.dataset.url;
-			img.hidden = false;
-			if (!('TextDetector' in window)) { if (note) note.textContent = 'Read the model and serial from your photo and type them above. Your photo stays on this device.'; return; }
-			try {
-				await img.decode();
-				const found = await new window.TextDetector().detect(img);
-				const g = guessFromText(found.map((x) => x.rawValue));
-				const set = (name, val) => { const el = form.elements.namedItem(name); if (el && val && !el.value) el.value = val; };
-				set('model', g.model);
-				set('serial', g.serial);
-				if (note) note.textContent = g.model || g.serial ? 'We filled in what your browser could read. Check each character against the label.' : 'Your browser could not read the text. Type the model and serial above.';
-				run(true);
-			} catch {
-				if (note) note.textContent = 'Read the model and serial from your photo and type them above. Your photo stays on this device.';
-			}
+		// Label photo reader: check the serial against the brand's date code and the model against its model rule.
+		lazyLabelReader(root, form, {
+			serial: (v, id) => {
+				const o = cfg.brandOptions.find((x) => x.id === id);
+				const code = o && o.decodeAs ? cfg.serialBrands[o.decodeAs] : null;
+				const now = new Date();
+				return Boolean(code && decodeSerial(v, code.patterns, now, now.getFullYear() - cfg.maxAgeYears));
+			},
+			model: (v, id) => {
+				const b = cfg.modelMap[id] ? cfg.models[cfg.modelMap[id]] : null;
+				return Boolean(b && decodeModel(v, b.patterns));
+			},
 		});
 
 		const fromUrl = readState(form);
