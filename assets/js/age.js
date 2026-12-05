@@ -141,6 +141,7 @@ if (typeof document !== 'undefined') {
 		}
 		run(fromUrl);
 		wireActions(root, () => (last ? `${last.headline}. ${last.explain} ${window.location.href}` : window.location.href));
+		if (root.querySelector('[data-lr]')) import('./label-reader.js').then((m) => m.attachLabelReader({ root, form, toolCfg: cfg }));
 		if (window.self !== window.top) track('embed_view', { tool: root.dataset.tool, referrer: document.referrer });
 	}
 }

@@ -100,6 +100,10 @@ $hwm_rows = (array) hwm_raw( $hwm_c, 'summaryRows' );
 </figure>
 <p>Do not confuse the serial number with the model number, which names the product line and size. If the plate is painted over or faded, a flashlight held at a low angle often makes the characters readable. Bradford White and Navien show where the plate is on their own sites: <?php echo $hwm_ext( $hwm_look['Bradford White'] ?? '', 'Bradford White rating plate' ); // phpcs:ignore ?> and <?php echo $hwm_ext( $hwm_look['Navien'] ?? '', 'Navien serial label' ); // phpcs:ignore ?>.</p>
 
+<h2>Can you read a water heater label from a photo?</h2>
+<p>Yes. Press "Read the label from a photo" in the calculator and take a close, sharp photo of the rating plate. Your browser reads the brand, model and serial number, shows you what it found, and fills the calculator once you confirm. The photo is never uploaded.</p>
+<p>Text recognition makes mistakes on shiny, curved or worn labels, mostly between look-alike characters such as O and 0 or I and 1. When one such swap is the only way a serial number fits the brand's date code, the reader makes the swap and tells you which character it changed. A photo of the whole heater taken from across the room is too small to read, so fill the frame with the label. How the reader works is on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#label-photo-reader' ); ?>">our methodology page</a>.</p>
+
 <h2>Worked example: a Bradford White electric tank</h2>
 <p>Say the serial on an electric tank starts with <code>SF</code>, the water is hard, and the tank has never been flushed. Here is every step the calculator takes.</p>
 <ol>

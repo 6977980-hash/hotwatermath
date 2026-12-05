@@ -97,6 +97,7 @@ $hwm_dr   = 'decision-rules';
 				<li><a href="#state-cost-pages">State cost pages (installation cost by state)</a></li>
 				<li><a href="#cost-index">Water heater cost index by state</a></li>
 				<li><a href="#solar-water-heater-cost">Solar water heater cost and payback</a></li>
+				<li><a href="#label-photo-reader">Label photo reader</a></li>
 			</ol>
 		</li>
 		<li><a href="#data-sources">Where does our data come from?</a></li>
@@ -455,6 +456,19 @@ $hwm_dr   = 'decision-rules';
 	</ol>
 	<p><strong>Cross-check.</strong> For the spreadsheet's own example (<?php echo esc_html( number_format( (float) hwm_value( 'solar-water-heating', 'femp.example.gallonsPerDay' ) ) ); ?> gallons a day, <?php echo esc_html( hwm_value( 'solar-water-heating', 'femp.example.inletF' ) ); ?> to <?php echo esc_html( hwm_value( 'solar-water-heating', 'femp.example.hotF' ) ); ?> °F, <?php echo esc_html( hwm_value( 'solar-water-heating', 'femp.example.place' ) ); ?>) our code returns FEMP's collector area (<?php echo esc_html( number_format( (float) hwm_value( 'solar-water-heating', 'femp.example.areaFt2' ), 2 ) ); ?> ft²), solar heat (<?php echo esc_html( number_format( (float) hwm_value( 'solar-water-heating', 'femp.example.solarThermsYear' ), 1 ) ); ?> therms a year) and pump energy (<?php echo esc_html( hwm_value( 'solar-water-heating', 'femp.example.pumpThermsYear' ) ); ?> therms a year); a unit test keeps it that way. FEMP counts the pump at the fuel price; we price it at the electricity rate, which is what a home pays.</p>
 	<p><strong>Limitations.</strong> The installed cost is NREL's <?php echo esc_html( hwm_value( 'solar-water-heating', 'installedCost.year' ) ); ?> national range ($<?php echo esc_html( number_format( (float) hwm_value( 'solar-water-heating', 'installedCost.low' ) ) ); ?>–$<?php echo esc_html( number_format( (float) hwm_value( 'solar-water-heating', 'installedCost.high' ) ) ); ?>), not adjusted for inflation or state, because no newer public figure exists; we use its middle. Cost guides are shown beside it for comparison only. FEMP lists no city for <?php echo esc_html( hwm_value( 'computed/solar-water-heater-cost', 'figures.missing' ) ); ?>.</p>
+</section>
+
+<section id="label-photo-reader">
+	<h3>Label photo reader</h3>
+	<p>The age calculator, the brand age pages and the model number lookup can read a photo of the rating plate. Everything happens in your browser:</p>
+	<ol>
+		<li>The photo is drawn on a canvas, turned upright from its camera tag, scaled to at most <?php echo esc_html( hwm_value( 'label-reader', 'client.maxSide' ) ); ?> pixels on the long side, turned grey and contrast-stretched.</li>
+		<li><a href="<?php echo esc_url( (string) hwm_raw( 'label-reader', 'engine.url' ) ); ?>" rel="noopener"><?php echo esc_html( (string) hwm_raw( 'label-reader', 'engine.name' ) ); ?></a> <?php echo esc_html( (string) hwm_raw( 'label-reader', 'engine.version' ) ); ?> (open source, <?php echo esc_html( (string) hwm_raw( 'label-reader', 'engine.license' ) ); ?>) reads the text with its English model. We host the engine ourselves; it loads only after you pick a photo (about <?php echo esc_html( hwm_value( 'label-reader', 'engine.downloadMb' ) ); ?> MB the first time). A second and third reading run only when the brand or serial is missing; a fourth and fifth turn the photo a quarter turn each way when nothing is found.</li>
+		<li>The brand is the brand name printed most often on the plate (one misread letter allowed in names of six or more letters). The model and serial are the codes printed after "Model" and "Serial", on the same line or the line below.</li>
+		<li>A serial is checked against the brand's date code above, and a model against the brand's model rule where we have one. If it does not fit, we try swapping look-alike characters (O/0, I/1, S/5, B/8, Z/2, G/6) one or two at a time and keep the first version that fits, telling you which character changed.</li>
+		<li>Size, input, watts, volts, fuel and a printed manufacture date are read when the plate shows them.</li>
+	</ol>
+	<p>You see every value and can correct it before it fills the calculator. <strong>Limitations.</strong> Text recognition fails on blurry, shiny, curved or worn labels and on photos where the plate is small; then you type the numbers. On our test plates (clean, glare, blur, tilted, sideways, silver and low-contrast labels) it read the brand and a decodable serial on all but a very blurred, skewed photo; a whole-heater photo from a public image library was too small to read.</p>
 </section>
 
 <h2 id="data-sources">Where does our data come from?</h2>

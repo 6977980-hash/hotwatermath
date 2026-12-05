@@ -157,6 +157,16 @@ main { display: block; padding-bottom: var(--space-7); }
 .btn--ghost:hover { background: var(--brand-soft); color: var(--brand-dark); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
+/* Label photo reader */
+.label-reader { margin: 0 0 var(--space-4); }
+.label-reader__pick, .label-reader__progress { width: 100%; }
+.label-reader:has(:focus-visible) .label-reader__pick { outline: 3px solid var(--focus); outline-offset: 2px; }
+.label-reader__status:empty { display: none; }
+.label-reader__status { font-weight: 600; }
+.label-reader p { margin: var(--space-2) 0 0; }
+.label-reader__review { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); margin-top: var(--space-3); }
+.label-reader__review img { max-width: 100%; height: auto; max-height: 220px; }
+
 /* Forms */
 label, .label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
 .hint { display: block; font-size: var(--step--1); color: var(--muted); font-weight: 400; }

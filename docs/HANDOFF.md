@@ -7,6 +7,7 @@
 **Last completed work (2026-12-05):** ZIP water map (owner OK on coordinator idea #2), style 0.24.0.
 - `/water-hardness-by-zip-code/` (**draft**, needs owner OK): ZIP → county USGS hardness (mg/L, gpg, class, sites, groundwater vs surface) + incoming water temperature (county NOAA normals) + water heater advice (flush, anode, descale, tankless 200 mg/L limit, tankless size for 2 showers). State tile map + 51-row table, 10 largest cities table, Phoenix vs Seattle example, cite box, 2 CSVs.
 - Live tool changes: tankless size calculator (all 3 pages using `parts/tankless-inputs.php`) and maintenance schedule take an optional ZIP; /data/ lists 14 datasets.
+- Same day, other thread (PRs #62, #63, style 0.23.1): label photo reader on the age tools and model lookup; see the Log.
 **Next phase to run:** Phase 7 (from `docs/PHASES.md`), once Search Console has about 4 weeks of data.
 
 **What exists now (new or changed):**
@@ -72,4 +73,6 @@
 - 2026-11-21 — New tools done — recall lookup (24 CPSC recalls) + recall alerts, maintenance schedule + Heater Health Reminder, failure database form; own email lists over Hostinger SMTP; all draft (style 0.21.0).
 - 2026-11-21 — Go-live — owner OK: recall lookup and maintenance schedule live; failure database live with the new `noindex` flag; SMTP tested (style 0.21.1).
 - 2026-12-05 — GSC striking-distance push — owner OK on GSC audit #2 §8B: intent fixes from each page's GSC queries (tank electric amps/breaker table on the tankless electrical page from IRC E3702.10 + element ratings; "age by serial" tables on A. O. Smith, State, Bradford White; State Select/Premier/ProLine note; tankless repair section; FHR, GPM, 40-gallon expansion and Charlotte-type city FAQs; chart H2 wording), state cost pages now show 8 metro areas (fetch:metros PER_STATE 8) with the top cities in the H2, links from relief valve and temperature pages to the near-ranking pages, "Start here" size/tankless/age cards on home and /calculators/ (style 0.22.0). No new URLs, no title/meta changes.
+- 2026-12-05 — Label photo reader — in-browser OCR (self-hosted Tesseract.js 7) on the age calculator, brand age pages and model lookup: reads brand/model/serial, confusable-character fixes checked against the date code, visitor confirms, then fills the tool; recall link prefilled (style 0.23.0). No new URL.
+- 2026-12-05 — Label reader follow-up — control left out of /embed/* and reader wiring moved out of ui.js, so the age embeds stay under the 36 KB budget (style 0.23.1).
 - 2026-12-05 — ZIP water map — /water-hardness-by-zip-code/ (draft): USGS hardness (312,636 samples) + NOAA county water temperature by ZIP, state map, city table, county/state CSVs; ZIP field in tankless calculator and maintenance schedule (style 0.24.0).

@@ -103,7 +103,7 @@ hwm_part( 'safety-notice', array( 'gas' => true, 'power' => true, 'scald' => tru
 <p>The age of the tank matters more than the flush. Flushing removes sediment; it cannot undo corrosion. Check how old your heater is first with the <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?> below: in it, a tank past <?php echo esc_html( (string) hwm_value( $hwm_age, 'bandsPct.amberFrom' ) ); ?>% of its typical life is worth planning a replacement for, and one past <?php echo esc_html( (string) hwm_value( $hwm_age, 'bandsPct.redFrom' ) ); ?>% can fail at any time.</p>
 <?php
 ob_start();
-hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator' ) );
+hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator', 'photo' => false ) );
 hwm_part( 'calculator', array( 'tool' => 'water-heater-age-calculator', 'inputs' => (string) ob_get_clean(), 'label' => 'Water heater age calculator' ) );
 ?>
 <p>The calculator's "Tank flushed about once a year" box and water hardness setting change the expected life it uses. For what the numbers mean by type, see <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?>.</p>

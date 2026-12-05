@@ -17,6 +17,7 @@ $hwm_gtm_on  = '' !== hwm_gtm_id();
 
 <h2>What you type into a calculator</h2>
 <p>Our calculators run in your web browser. The values you enter, such as your household size, state or serial number, are not sent to us or stored by us. If you use "Share link", your inputs are placed in the link itself, so anyone you send the link to can see them.</p>
+<p>The "Read the label from a photo" button reads your photo inside your browser. The photo is not uploaded to us or anyone else and is not stored. To load faster next time, your browser keeps the text recognition model (not your photo) in its own storage; clearing your site data removes it.</p>
 
 <h2>Information collected automatically</h2>
 <ul>

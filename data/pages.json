@@ -78,7 +78,7 @@
       "subtitle": "Formulas, data sources, cross-checks against manufacturer sizing guides, update schedule and limitations.",
       "quickAnswer": "Every calculator uses published physics and sourced data files, never guesses. This page lists each formula, each source, and how our results compare with manufacturer sizing guides.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-05"
     },
     {
       "slug": "editorial-policy",
@@ -117,7 +117,7 @@
       "subtitle": "What data this site collects, which third parties are involved, and the choices you have.",
       "quickAnswer": "Our calculators run in your browser and we do not store what you type. Google Analytics and, once approved, Google AdSense may use cookies; you can refuse or opt out.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21"
+      "dateModified": "2026-12-05"
     },
     {
       "slug": "terms",
@@ -186,7 +186,7 @@
       "subtitle": "Find the build date and remaining life from the serial number.",
       "quickAnswer": "Most brands hide the build date in the first characters of the serial number. Enter it below to see the age and how much life is left.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-05",
       "scripts": [
         "age"
       ],
@@ -1558,7 +1558,7 @@
       "status": "live",
       "phase": "tools-2026-11-20",
       "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-12-05",
       "title": "Water Heater Model Number Lookup",
       "summary": "Read a water heater's size, fuel, warranty and age from the model and serial number on its label.",
       "metaTitle": "Water Heater Model Number Lookup | Hot Water Math",

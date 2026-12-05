@@ -53,15 +53,9 @@ ob_start();
 		</select>
 	</div>
 </div>
-<details class="disclosure">
-	<summary>Have a photo of the label? Open it here</summary>
-	<div class="field">
-		<label for="ml-photo">Photo of the rating label <span class="hint">It stays on your device; nothing is uploaded.</span></label>
-		<input id="ml-photo" type="file" accept="image/*" data-photo-input>
-	</div>
-	<p class="hint" data-photo-note>Some browsers can read the text in the photo and fill in the numbers for you; on others, read them from the photo and type them above.</p>
-	<img data-photo-preview alt="Your photo of the water heater rating label" width="640" height="480" hidden style="max-width:100%;height:auto">
-</details>
+<?php
+hwm_part( 'label-photo', array( 'prefix' => 'ml', 'options' => (array) ( $hwm_cl['brandOptions'] ?? array() ), 'selected' => (string) ( $hwm_def['brand'] ?? '' ), 'other' => array( 'slug' => 'water-heater-age-calculator', 'text' => 'Add hard water and upkeep in the age calculator' ) ) );
+?>
 <?php
 echo hwm_tool_data_script( 'hwm-ml-data', $hwm_c ); // phpcs:ignore -- JSON encoded with JSON_HEX_TAG.
 $calculator_inputs = (string) ob_get_clean();
@@ -109,7 +103,7 @@ $related = array( 'water-heater-age-calculator', 'rheem-water-heater-age', 'brad
 
 <h2>Where is the model and serial number on a water heater?</h2>
 <p>On a tank water heater, look for a metal or foil label on the side of the jacket, usually just above the gas valve or the upper electrical cover. On a tankless unit it is on the side or the front of the cabinet. Bradford White shows where its plate sits on <?php echo $hwm_ext( $hwm_look['Bradford White'] ?? '', 'its own page' ); // phpcs:ignore ?>, and Navien does the same on <?php echo $hwm_ext( $hwm_look['Navien'] ?? '', 'its warranty page' ); // phpcs:ignore ?>.</p>
-<p>A label that is hard to read through grime or at a bad angle is easier to read from a photo. Take one with the flash off, zoom in, and open it in the lookup above so you can copy the numbers. The photo never leaves your device.</p>
+<p>A label that is hard to read through grime or at a bad angle is easier to read from a photo. Take one close up with the flash off, then press "Read the label from a photo" in the lookup above: your browser reads the brand, model and serial number, and you check them before they fill the lookup. When a model number is one look-alike character away from the brand's pattern (O for 0, for example), the reader fixes it and says so. The photo never leaves your device; <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#label-photo-reader' ); ?>">how the reader works</a>.</p>
 
 <h2>Worked example: is it still under warranty?</h2>
 <p>Take the default numbers: a Rheem with model <?php echo esc_html( (string) ( $hwm_def['model'] ?? '' ) ); ?> and serial <?php echo esc_html( (string) ( $hwm_def['serial'] ?? '' ) ); ?>.</p>

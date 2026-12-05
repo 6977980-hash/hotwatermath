@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "source": "Hot Water Math label photo reader. Text recognition: Tesseract.js 7.0.0 with tesseract.js-core 7.0.0 and the tessdata 4.0.0_best_int English model (all Apache-2.0), self-hosted in assets/vendor/tesseract-7.0.0/ and loaded only after a visitor picks a photo. Brand names are the names printed on rating plates; each maps to the age calculator's brand option (data/serial-formats.json brandOptions) and to the recall lookup's brand list (data/recalls.json). The confusable pairs are the character mix-ups the age calculator already warns about (O and 0, I and 1) plus the common OCR digit/letter swaps.",
+    "sourceUrl": "https://github.com/naptha/tesseract.js",
+    "sourceDate": "2026-12-05",
+    "notes": "downloadMb = the compressed size a visitor downloads on first use (SIMD core 1.46 MB gzip + English model 2.95 MB + scripts 0.04 MB), measured from the vendored files on 2026-12-05. The browser keeps the English model in its own storage (IndexedDB) after the first use."
+  },
+  "engine": {
+    "name": "Tesseract.js",
+    "version": "7.0.0",
+    "coreVersion": "7.0.0",
+    "model": "eng 4.0.0_best_int",
+    "license": "Apache-2.0",
+    "url": "https://github.com/naptha/tesseract.js",
+    "downloadMb": 4.5
+  },
+  "client": {
+    "downloadMb": 4.5,
+    "maxSide": 2000,
+    "confusables": {
+      "O": "0",
+      "0": "O",
+      "D": "0",
+      "Q": "0",
+      "I": "1",
+      "L": "1",
+      "1": "I",
+      "S": "5",
+      "5": "S",
+      "B": "8",
+      "8": "B",
+      "Z": "2",
+      "2": "Z",
+      "G": "6",
+      "6": "G"
+    },
+    "brands": [
+      { "text": ["BRADFORD WHITE", "BRADFORDWHITE", "JETGLAS"], "option": "bradford-white", "recall": "bradford-white", "label": "Bradford White" },
+      { "text": ["A O SMITH", "AO SMITH", "AOSMITH", "GLASCOTE", "PERMAGLAS"], "option": "ao-smith", "recall": "ao-smith", "label": "A. O. Smith" },
+      { "text": ["AMERICAN STANDARD"], "option": "other", "recall": "american-standard", "label": "American Standard" },
+      { "text": ["AMERICAN PROLINE", "PROLINE XE"], "option": "american", "recall": "american-proline", "label": "American ProLine" },
+      { "text": ["AMERICAN WATER HEATER", "AMERICAN WATER HEATERS", "AMERICANWATERHEATER"], "option": "american", "recall": "american", "label": "American Water Heater" },
+      { "text": ["US CRAFTMASTER", "U S CRAFTMASTER", "CRAFTMASTER"], "option": "american", "recall": "us-craftmaster", "label": "U.S. Craftmaster" },
+      { "text": ["PREMIERPLUS", "PREMIER PLUS"], "option": "american", "recall": "premier-plus", "label": "PremierPlus" },
+      { "text": ["WHIRLPOOL"], "option": "whirlpool", "recall": "whirlpool", "label": "Whirlpool" },
+      { "text": ["STATE INDUSTRIES", "STATE WATER HEATERS", "STATE WATER HEATER", "STATE SELECT", "STATE PREMIER", "STATE PROLINE"], "option": "state", "recall": "state", "label": "State" },
+      { "text": ["RELIANCE"], "option": "state", "recall": "reliance", "label": "Reliance" },
+      { "text": ["KENMORE"], "option": "kenmore", "recall": "kenmore", "label": "Kenmore" },
+      { "text": ["RHEEM"], "option": "rheem", "recall": "rheem", "label": "Rheem" },
+      { "text": ["RUUD"], "option": "rheem", "recall": "ruud", "label": "Ruud" },
+      { "text": ["RICHMOND"], "option": "rheem", "recall": "richmond", "label": "Richmond" },
+      { "text": ["GENERAL ELECTRIC", "GE APPLIANCES"], "option": "ge", "recall": "ge", "label": "GE" },
+      { "text": ["HOTPOINT"], "option": "other", "recall": "hotpoint", "label": "Hotpoint" },
+      { "text": ["LOCHINVAR"], "option": "other", "recall": "lochinvar", "label": "Lochinvar" },
+      { "text": ["NAVIEN"], "option": "navien", "recall": "navien", "label": "Navien" },
+      { "text": ["RINNAI"], "option": "rinnai", "recall": "rinnai", "label": "Rinnai" },
+      { "text": ["NORITZ"], "option": "noritz", "recall": "noritz", "label": "Noritz" },
+      { "text": ["TAKAGI"], "option": "takagi", "recall": "takagi", "label": "Takagi" },
+      { "text": ["BOSCH"], "option": "bosch", "recall": "bosch", "label": "Bosch" }
+    ]
+  }
+}

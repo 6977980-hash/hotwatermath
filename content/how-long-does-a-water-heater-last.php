@@ -136,7 +136,7 @@ foreach ( (array) hwm_raw( $hwm_ls, 'costGuideViews' ) as $hwm_g ) {
 <p>The build date is printed in code in the serial number on the rating plate. Pick the brand, type the serial, and the calculator shows the age, how much of its expected life is used and roughly how long it has left.</p>
 <?php
 ob_start();
-hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator' ) );
+hwm_part( 'age-inputs', array( 'file' => 'water-heater-age-calculator', 'photo' => false ) );
 hwm_part( 'calculator', array( 'tool' => 'water-heater-age-calculator', 'inputs' => (string) ob_get_clean(), 'label' => 'Water heater age calculator' ) );
 ?>
 <p>For a brand-by-brand guide to the codes, with every era and worked examples, see the pages for <?php echo hwm_link( 'bradford-white-water-heater-age', 'Bradford White' ); // phpcs:ignore ?>, <?php echo hwm_link( 'ao-smith-water-heater-age', 'A. O. Smith' ); // phpcs:ignore ?>, <?php echo hwm_link( 'rheem-water-heater-age', 'Rheem and Ruud' ); // phpcs:ignore ?> and <?php echo hwm_link( 'state-water-heater-age', 'State' ); // phpcs:ignore ?>, or the full <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?>.</p>
