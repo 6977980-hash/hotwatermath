@@ -34,10 +34,22 @@ export function describe(v, cfg) {
 	const pb = (o) => (o === tank ? '—' : o.payback === 0 ? 'At once' : o.payback === null ? 'Never' : yrs(o.payback));
 	const rows = res.map((o) => ({ option: o.label, installed: usd(o.installed - o.credit), year: usd(o.annualOperating), repl: formatNumber(o.replacements), total: usd(o.total), be: pb(o) }));
 	const where = v.state && m.states[v.state] ? `in ${place.name}` : 'at U.S. average prices';
+	const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+	const why = (o) => {
+		if (!o.payback) return '';
+		if (o.total < tank.total && !o.breakEven) {
+			return o.spent > tank.spent
+				? `It still comes out ahead over ${years} years only because it has more life left at the end (${usd(o.residual)} of value left against ${usd(tank.residual)}); in cash spent so far it is ${usd(o.spent)} against ${usd(tank.spent)}.`
+				: `It still comes out ahead over ${years} years, in cash too (${usd(o.spent)} spent against ${usd(tank.spent)}), because the ${lc(tank.label)} is replaced ${times(tank.replacements)} in that time${o.replacements ? ` and this unit ${times(o.replacements)}` : ''}; simple payback leaves replacements out.`;
+		}
+		if (o.breakEven && o.spent > tank.spent) return `Simple payback leaves replacements out: counting them, the cash spent over ${years} years is ${usd(o.spent)} against ${usd(tank.spent)}.`;
+		return '';
+	};
 	const explain = [
-		`Over ${years} years ${where}, the ${lc(tankless.label)} costs ${usd(tankless.total)} in total against ${usd(tank.total)} for the ${lc(tank.label)}, so it ${be(tankless)}.`,
-		tankless.total < tank.total && !tankless.breakEven && tankless.payback ? `It still comes out ahead over ${years} years only because it has more life left at the end (${usd(tankless.residual)} of value left against ${usd(tank.residual)}); in cash spent so far it is ${usd(tankless.spent)} against ${usd(tank.spent)}.` : '',
+		`Over ${years} years ${where}, the ${lc(tankless.label)} costs ${usd(tankless.total)} in total against ${usd(tank.total)} for the ${lc(tank.label)}, and it ${be(tankless)}.`,
+		why(tankless),
 		`The ${lc(hp.label)} totals ${usd(hp.total)} and ${be(hp)}.`,
+		why(hp),
 		`Hot water use: ${gallons} gallons a day, heated by ${formatNumber(op.rise)} °F.`,
 	].filter(Boolean).join(' ');
 	const formula = [
@@ -53,7 +65,7 @@ export function describe(v, cfg) {
 		statusLabel: `${cheapest.spent > tank.spent ? 'Lowest cost after value left' : `Cheapest over ${years} years`}: ${cheapest.label}`,
 		headline: cheapest.id === tank.id ? `The ${lc(tank.label)} stays cheapest over ${years} years` : cheapest.spent > tank.spent
 				? `${cheapest.label}: ${usd(cheapest.spent - tank.spent)} more out of pocket over ${years} years, but ${usd(tank.total - cheapest.total)} less once the value left in it counts`
-				: `${cheapest.label} costs ${usd(tank.total - cheapest.total)} less over ${years} years, counting the value left in it`,
+				: `${cheapest.label} costs ${usd(tank.total - cheapest.total)} less over ${years} years${cheapest.residual > 0 ? ', counting the value left in it' : tank.residual > 0 ? ', even after counting the value left in the tank' : ''}`,
 		explain,
 		formula,
 		table: { caption: `Cost of ownership over ${years} years`, columns: [{ key: 'option', label: 'Option' }, { key: 'installed', label: 'Installed', num: true }, { key: 'year', label: 'Running cost/yr', num: true }, { key: 'repl', label: 'Replacements', num: true }, { key: 'total', label: `${years}-year total`, num: true }, { key: 'be', label: 'Simple payback', num: true }], rows },

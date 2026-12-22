@@ -165,6 +165,7 @@ foreach ( (array) hwm_raw( $hwm_c, 'figures.byType' ) as $hwm_t ) {
 	<li>The notice limits it to serials such as Q0114 to Q5214: a letter, then the week and the two-digit year. Q2314 is week 23 of 2014, inside the range.</li>
 	<li>Result: a match. The hazard in the CPSC record: "<?php echo esc_html( (string) ( $hwm_rheem['hazard'] ?? '' ) ); ?>"</li>
 	<li>The same model with a serial ending in 17 (built 2017) shows "outside the recalled range": the model is listed, but that unit is not.</li>
+	<li>A serial that is cut short or mistyped does not get that answer. The lookup asks you to check the label and keeps the result at "possible match".</li>
 </ol>
 <?php echo hwm_table( $hwm_c, 'cases' ); // phpcs:ignore ?>
 

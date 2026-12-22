@@ -1031,13 +1031,33 @@ export function serialInRecall(serial, rules) {
 }
 
 /**
+ * Read a serial for one recall: 'in' (inside a serial rule), 'out' (a readable serial of that maker, outside every
+ * rule), 'short' (too short to hold the date code), 'unknown' (not a serial layout we know for that recall, or the
+ * recall has no sourced layout) or null (no rules, or no serial typed). Only 'out' may be shown as outside the range.
+ * @param {string} serial
+ * @param {{serialRules?:Array, serialFormat?:{minLength:number, shapes:Array<{re:string}>}}} recall
+ */
+export function serialStatus(serial, recall) {
+	const inside = serialInRecall(serial, recall.serialRules);
+	if (inside === null) return null;
+	if (inside) return 'in';
+	const s = normalizeCode(serial);
+	const f = recall.serialFormat;
+	if (!f) return 'unknown';
+	if (s.length < f.minLength) return 'short';
+	return f.shapes.some((x) => new RegExp(x.re).test(s)) ? 'out' : 'unknown';
+}
+
+/**
  * Check a brand, model and serial against the recall list (data/recalls.json).
  * Each hit: { recall, level, reason } with level 'match' (model listed and serial inside the range or no range to
- * test), 'possible' (model listed but serial not given or untestable; or a brand-wide or component recall for the
+ * test), 'possible' (model listed but serial not given, incomplete or not recognized; or a brand-wide or component recall for the
  * brand) or 'outside' (model listed, serial outside every range). Recalls of the brand that do not list the model
  * come back in `brandOnly`. Nothing here says a heater is safe: no hit only means no match in this list.
  * allModels recalls match on the brand alone. Brand-wide and component recalls are 'possible' only when the serial is
- * inside their range or input.year (year made) is inside r.builtYears; otherwise they are listed in `brandOnly`.
+ * inside their range or input.year (year made) is inside r.builtYears; otherwise they are listed in `brandOnly`. A
+ * serial we cannot read counts as no serial there. serialIssue ('short' | 'unknown' | '') says a typed serial could
+ * not be read for at least one recall that has serial ranges; each hit carries its own `serial` status.
  * @param {{brand?:string, model?:string, serial?:string, year?:number|null}} input
  * @param {Array<object>} recalls
  */
@@ -1046,20 +1066,27 @@ export function recallCheck(input, recalls) {
 	const model = normalizeCode(input.model);
 	const hits = [];
 	const brandOnly = [];
+	let serialIssue = '';
+	const read = (r) => {
+		const st = serialStatus(input.serial, r);
+		if (st === 'short' || (st === 'unknown' && !serialIssue)) serialIssue = st;
+		return st;
+	};
 	for (const r of recalls) {
 		const listed = (r.models || []).some((m) => normalizeCode(m) === model) || (model && (r.prefixes || []).some((p) => model.startsWith(normalizeCode(p))));
 		const brandHit = brand && (r.brands || []).includes(brand);
 		if (model && listed) {
-			const s = serialInRecall(input.serial, r.serialRules);
-			const level = s === false ? 'outside' : s === true || !(r.serialRules || []).length ? 'match' : 'possible';
-			const reason = s === false ? 'Your model is listed, but your serial is outside the recalled range.' : s === true ? 'Your model is listed and your serial is inside the recalled range.' : (r.serialRules || []).length ? 'Your model is listed; add the serial number to check the recalled range.' : 'Your model is listed in this recall.';
-			hits.push({ recall: r, level, reason });
+			const s = read(r);
+			const level = s === 'out' ? 'outside' : s === 'in' || !(r.serialRules || []).length ? 'match' : 'possible';
+			const reason = s === 'short' ? 'Your model is listed, but the serial you typed is too short to check.' : s === 'unknown' ? 'Your model is listed, but we could not read the serial you typed.' : s === 'out' ? 'Your model is listed, but your serial is outside the recalled range.' : s === 'in' ? 'Your model is listed and your serial is inside the recalled range.' : (r.serialRules || []).length ? 'Your model is listed; add the serial number to check the recalled range.' : 'Your model is listed in this recall.';
+			hits.push({ recall: r, level, reason, serial: s });
 		} else if (brandHit && r.allModels) {
 			hits.push({ recall: r, level: 'match', reason: 'This recall covers every model of your brand sold in the dates below.' });
 		} else if (brandHit && (r.brandWide || r.component)) {
 			// A recall that names no single model: flag it only on evidence (serial inside its range, or year made
 			// inside its years); otherwise list it as a same-brand recall to check.
-			const s = serialInRecall(input.serial, r.serialRules);
+			const st = read(r);
+			const s = st === 'in' ? true : st === 'out' ? false : null;
 			const y = Number(input.year);
 			const yearIn = Number.isInteger(y) && y > 0 && r.builtYears ? y >= r.builtYears[0] && y <= r.builtYears[1] : null;
 			if (s === false || yearIn === false || (s === null && yearIn === null)) brandOnly.push(r);
@@ -1071,7 +1098,7 @@ export function recallCheck(input, recalls) {
 	const rank = { match: 0, possible: 1, outside: 2 };
 	hits.sort((a, b) => rank[a.level] - rank[b.level] || b.recall.date.localeCompare(a.recall.date));
 	brandOnly.sort((a, b) => b.date.localeCompare(a.date));
-	return { hits, brandOnly, top: hits.length ? hits[0].level : 'none' };
+	return { hits, brandOnly, top: hits.length ? hits[0].level : 'none', serialIssue };
 }
 
 /** Add whole months to a date (UTC), keeping the day where the month has it. */
@@ -1090,7 +1117,7 @@ export function addMonths(date, months) {
  * @param {{type:string, installed:Date, water?:string, lastService?:Date|null}} v
  * @param {{types:object, tasks:Array, replacement:object, dueSoonDays:number, lifespans:object}} cfg
  * @param {Date} asOf
- * @returns {Array<{id:string, label:string, everyMonths:number|null, due:Date, status:'overdue'|'soon'|'ok'}>}
+ * @returns {Array<{id:string, label:string, everyMonths:number|null, due:Date, status:'overdue'|'soon'|'ok', basis:'install'|'service'}>}
  */
 export function maintenanceSchedule(v, cfg, asOf) {
 	const fam = cfg.types[v.type]?.family;
@@ -1101,16 +1128,18 @@ export function maintenanceSchedule(v, cfg, asOf) {
 	for (const t of cfg.tasks.filter((x) => x.family === fam)) {
 		const every = v.water === 'hard' && t.hardEveryMonths ? t.hardEveryMonths : t.everyMonths;
 		let due = addMonths(v.installed, t.firstMonths);
+		let basis = 'install';
 		const done = v.lastService instanceof Date && !Number.isNaN(v.lastService.getTime()) && t.id !== 'tpPro' ? v.lastService : null;
 		if (done && done.getTime() >= v.installed.getTime()) {
 			due = addMonths(done, every);
+			basis = 'service';
 		}
-		rows.push({ id: t.id, label: t.label, everyMonths: every, due, status: status(due) });
+		rows.push({ id: t.id, label: t.label, everyMonths: every, due, status: status(due), basis });
 	}
 	const life = cfg.lifespans[v.type];
 	if (life) {
 		const due = addMonths(v.installed, Math.round(life[cfg.replacement.lifespanKey] * 12));
-		rows.push({ id: cfg.replacement.id, label: cfg.replacement.label, everyMonths: null, due, status: status(due) });
+		rows.push({ id: cfg.replacement.id, label: cfg.replacement.label, everyMonths: null, due, status: status(due), basis: 'install' });
 	}
 	return rows.sort((a, b) => a.due - b.due);
 }

@@ -18,6 +18,8 @@ export function describe(v, cfg) {
 		`Result: ${r.hits.filter((h) => h.level === 'match').length} match, ${r.hits.filter((h) => h.level === 'possible').length} possible, ${r.brandOnly.length} other recall(s) of the brand`,
 	].join('\n');
 	const top = r.hits[0];
+	const unread = r.serialIssue === 'short' ? 'The serial you typed is too short to hold the build date.' : 'The serial you typed does not look like a serial we know for this recall.';
+	const recheck = 'Copy the whole serial from the rating label, and watch for O and 0, I and 1.';
 	let status;
 	let statusLabel;
 	let headline;
@@ -28,24 +30,25 @@ export function describe(v, cfg) {
 		headline = `This heater matches a CPSC recall: ${top.recall.product}`;
 		explain = `${top.reason} The hazard: ${top.recall.hazard} What to do: ${top.recall.remedy} Confirm with the company before you act: ${top.recall.contact}`;
 	} else if (top && top.level === 'possible') {
+		const bad = top.serial === 'short' || top.serial === 'unknown';
 		status = 'warn';
-		statusLabel = 'Possible match';
-		headline = `Possible match: ${top.recall.product}`;
-		explain = `${top.reason} ${top.recall.which} Confirm with the company: ${top.recall.contact}`;
+		statusLabel = top.serial === 'short' ? 'Serial incomplete' : bad ? 'Serial not recognized' : 'Possible match';
+		headline = bad ? `Check the serial: your model is in a recall (${top.recall.product})` : `Possible match: ${top.recall.product}`;
+		explain = `${top.reason}${bad ? ` ${recheck} Until it checks out, treat this as a possible match.` : ''} ${top.recall.which} Confirm with the company: ${top.recall.contact}`;
 	} else if (top && top.level === 'outside') {
 		status = 'ok';
 		statusLabel = 'Outside the recalled range';
 		headline = 'Your model is in a recall, but your serial is outside the recalled range';
 		explain = `${top.recall.which} Serial ranges are our reading of the CPSC notice; the company can confirm in a minute: ${top.recall.contact}`;
 	} else {
-		status = 'ok';
-		statusLabel = 'No match';
+		status = r.serialIssue ? 'warn' : 'ok';
+		statusLabel = r.serialIssue ? 'No model match; serial not read' : 'No match';
 		headline = v.model || brandName ? `No match in ${scope}` : 'Pick the brand and type the model number';
 		explain = v.model || brandName
-			? `${r.brandOnly.length ? `${brandName} has ${r.brandOnly.length} recall${r.brandOnly.length > 1 ? 's' : ''} in our list, listed below, but none names this model. ` : ''}No match is not proof of safety: recalls by other agencies, a gas utility or the maker alone are not in the CPSC list. Check the model on the maker's site too, and sign up below to hear about new recalls.`
+			? `${r.serialIssue ? `${unread} ${recheck} Recalls of your brand that go by serial number were not ruled out. ` : ''}${r.brandOnly.length ? `${brandName} has ${r.brandOnly.length} recall${r.brandOnly.length > 1 ? 's' : ''} in our list, listed below, but none names this model. ` : ''}No match is not proof of safety: recalls by other agencies, a gas utility or the maker alone are not in the CPSC list. Check the model on the maker's site too, and sign up below to hear about new recalls.`
 			: 'The model number is on the rating label on the side of the heater, after "Model" or "M/N". The serial number helps for recalls that cover only some build dates.';
 	}
-	return { status, statusLabel, headline, explain, formula, table, result: { top: r.top, hits: r.hits.length, brandOnly: r.brandOnly.length } };
+	return { status, statusLabel, headline, explain, formula, table, result: { top: r.top, serialIssue: r.serialIssue, hits: r.hits.length, brandOnly: r.brandOnly.length } };
 }
 if (typeof document !== 'undefined') {
 	const root = document.querySelector('.calc[data-tool="water-heater-recall-lookup"]');

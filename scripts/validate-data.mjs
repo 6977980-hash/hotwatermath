@@ -12,6 +12,7 @@
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STATE_CODES } from './lib/states.mjs';
@@ -65,6 +66,19 @@ else {
 		if (now !== h) err('data/computed', `stale: ${input} changed after the last build (run npm run build:data)`);
 	}
 	for (const o of m.outputs) if (!existsSync(join(root, `data/computed/${o}.json`))) err('data/computed', `missing output ${o}.json`);
+}
+
+// Content newer than its dateModified (sitemap lastmod, schema) by more than a day: a warning, because some commits
+// change only markup. Set the date in data/pages.json when the visible content changed. Skipped without git history.
+{
+	const day = (s) => Date.parse(`${s}T00:00:00Z`) / 86400000;
+	for (const p of JSON.parse(readFileSync(join(root, 'data/pages.json'), 'utf8')).pages) {
+		const f = `content/${p.contentFile || p.slug}.php`;
+		if (!p.dateModified || !existsSync(join(root, f))) continue;
+		let last = '';
+		try { last = execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { break; }
+		if (last && day(last) - day(p.dateModified) > 1) console.log(`WARN ${f} last changed ${last}, but dateModified is ${p.dateModified}: update it if visible content changed`);
+	}
 }
 
 if (checkUrls) {
