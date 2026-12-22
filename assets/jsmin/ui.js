@@ -61,6 +61,9 @@ export function formatNumber(value, decimals = 0) {
 		? value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
 		: '–';
 }
+export function formatUef(value) {
+	return formatNumber(value, Math.abs(value * 100 - Math.round(value * 100)) < 1e-6 ? 2 : 3);
+}
 export function writeState(values) {
 	const url = new URL(window.location.href);
 	url.search = '';

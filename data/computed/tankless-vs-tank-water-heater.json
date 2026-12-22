@@ -7,8 +7,8 @@
   },
   "default": {
     "status": "ok",
-    "statusLabel": "Cheapest over 10 years: Gas tankless",
-    "headline": "Gas tankless saves $425 over 10 years",
+    "statusLabel": "Lowest cost after value left: Gas tankless",
+    "headline": "Gas tankless: $816 more out of pocket over 10 years, but $425 less once the value left in it counts",
     "explain": "Over 10 years at U.S. average prices, the gas tankless costs $3,475 in total against $3,900 for the gas tank (50 gal), so it would take about 21.8 years to pay back its higher price, longer than 10 years. It still comes out ahead over 10 years only because it has more life left at the end ($1,659 of value left against $417); in cash spent so far it is $5,134 against $4,318. The heat pump (50 gal) totals $4,196 and would take about 16.7 years to pay back its higher price, longer than 10 years. Hot water use: 55 gallons a day, heated by 62 °F.",
     "formula": "Rise = 120 °F setpoint − 58.0 °F incoming water = 62.0 °F\nGas tank (50 gal): running cost $242 energy + $9 upkeep = $251/yr\nGas tankless: running cost $162 energy + $20 upkeep = $182/yr\nHeat pump (50 gal): running cost $138 energy + $9 upkeep = $147/yr\nGas tank (50 gal): $1,809 installed + $251/yr × 10 yr − $417 value left (3 of 13 years of life remain) = $3,900\nGas tankless: $3,318 installed + $182/yr × 10 yr − $1,659 value left (10 of 20 years of life remain) = $3,475\nHeat pump (50 gal): $3,547 installed + $147/yr × 10 yr − $819 value left (3 of 13 years of life remain) = $4,196\nGas tankless payback = ($3,318 − $1,809) ÷ ($251 − $182) = 21.8 years\nHeat pump (50 gal) payback = ($3,547 − $1,809) ÷ ($251 − $147) = 16.7 years\nPayback = extra up-front cost ÷ yearly saving, no interest. Value left = installed price × remaining life ÷ life, so a unit bought near the end is not counted as used up.\nFederal tax credit: $0 (25C ended for installs after 2025).",
     "table": {

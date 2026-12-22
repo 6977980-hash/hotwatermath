@@ -21,6 +21,9 @@ $hwm_elec = (bool) $hwm_t( 'elecFirst' );
 $hwm_reb  = (array) $hwm_t( 'rebate' );
 $hwm_pre  = (array) hwm_raw( $hwm_c, 'calculator' );
 $hwm_ic   = 'installation-costs';
+// States whose law makes an extra part of every job (California: earthquake straps): prices on the page include it.
+$hwm_code    = $hwm_f( 'codeAdd' );
+$hwm_codetxt = '' !== $hwm_code ? ', plus about $' . $hwm_code . ' of code items, because ' . $hwm_name . ' requires earthquake straps (the line also covers a drain pan and relief valve piping)' : '';
 
 $related = array( 'water-heater-installation-cost', 'water-heater-cost-calculator', 'gas-vs-electric-water-heater', 'heat-pump-water-heater-cost', 'tankless-water-heater-size-calculator' );
 
@@ -31,14 +34,14 @@ ob_start();
 ?>
 <h2>How much does it cost to install a water heater in <?php echo $hwm_name; // phpcs:ignore ?>?</h2>
 <?php if ( $hwm_elec ) : ?>
-<p>A 50-gallon electric tank costs about $<?php echo $hwm_f( 'e50.typical' ); // phpcs:ignore ?> installed in <?php echo $hwm_name; // phpcs:ignore ?> ($<?php echo $hwm_f( 'e50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'e50.high' ); // phpcs:ignore ?>), and a 50-gallon gas tank about $<?php echo $hwm_f( 'g50.typical' ); // phpcs:ignore ?> ($<?php echo $hwm_f( 'g50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'g50.high' ); // phpcs:ignore ?>). Both prices are a like-for-like replacement with labor, permit and haul-away of the old tank.</p>
+<p>A 50-gallon electric tank costs about $<?php echo $hwm_f( 'e50.typical' ); // phpcs:ignore ?> installed in <?php echo $hwm_name; // phpcs:ignore ?> ($<?php echo $hwm_f( 'e50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'e50.high' ); // phpcs:ignore ?>), and a 50-gallon gas tank about $<?php echo $hwm_f( 'g50.typical' ); // phpcs:ignore ?> ($<?php echo $hwm_f( 'g50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'g50.high' ); // phpcs:ignore ?>). Both prices are a like-for-like replacement with labor, permit and haul-away of the old tank<?php echo $hwm_codetxt; // phpcs:ignore ?>.</p>
 <?php else : ?>
-<p>A 50-gallon gas tank costs about $<?php echo $hwm_f( 'g50.typical' ); // phpcs:ignore ?> installed in <?php echo $hwm_name; // phpcs:ignore ?> ($<?php echo $hwm_f( 'g50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'g50.high' ); // phpcs:ignore ?>), and a 50-gallon electric tank about $<?php echo $hwm_f( 'e50.typical' ); // phpcs:ignore ?> ($<?php echo $hwm_f( 'e50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'e50.high' ); // phpcs:ignore ?>). Both prices are a like-for-like replacement with labor, permit and haul-away of the old tank.</p>
+<p>A 50-gallon gas tank costs about $<?php echo $hwm_f( 'g50.typical' ); // phpcs:ignore ?> installed in <?php echo $hwm_name; // phpcs:ignore ?> ($<?php echo $hwm_f( 'g50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'g50.high' ); // phpcs:ignore ?>), and a 50-gallon electric tank about $<?php echo $hwm_f( 'e50.typical' ); // phpcs:ignore ?> ($<?php echo $hwm_f( 'e50.low' ); // phpcs:ignore ?> to $<?php echo $hwm_f( 'e50.high' ); // phpcs:ignore ?>). Both prices are a like-for-like replacement with labor, permit and haul-away of the old tank<?php echo $hwm_codetxt; // phpcs:ignore ?>.</p>
 <?php endif; ?>
 <?php if ( 0 === (int) $hwm_t( 'multPct' ) ) : ?>
 <p>That is the same as the U.S. average. <?php echo $hwm_name; // phpcs:ignore ?>'s price level from the Bureau of Economic Analysis is <?php echo $hwm_f( 'rpp' ); // phpcs:ignore ?> for <?php echo $hwm_f( 'rppYear' ); // phpcs:ignore ?>, exactly the national level, so labor and permits are priced at the national ranges. Big metro areas usually run above the state level and rural counties below it.</p>
 <?php else : ?>
-<p>That is $<?php echo $hwm_f( 'g50Diff' ); // phpcs:ignore ?> <?php echo $hwm_f( 'g50DiffSign' ); // phpcs:ignore ?> than the same gas job at U.S. average prices ($<?php echo $hwm_f( 'usG50' ); // phpcs:ignore ?>). The gap comes only from labor, permit and extras: <?php echo $hwm_name; // phpcs:ignore ?>'s price level is <?php echo $hwm_f( 'multVs' ); // phpcs:ignore ?> the national level (Bureau of Economic Analysis, <?php echo $hwm_f( 'rppYear' ); // phpcs:ignore ?>), the <?php echo $hwm_f( 'multRankPhrase' ); // phpcs:ignore ?> of <?php echo $hwm_f( 'statesLabel' ); // phpcs:ignore ?>. The water heater itself sells for the same listing price everywhere.</p>
+<p>That is $<?php echo $hwm_f( 'g50Diff' ); // phpcs:ignore ?> <?php echo $hwm_f( 'g50DiffSign' ); // phpcs:ignore ?> than the same gas job at U.S. average prices ($<?php echo $hwm_f( 'usG50' ); // phpcs:ignore ?>). <?php if ( '' !== $hwm_code ) : ?>About $<?php echo $hwm_code; // phpcs:ignore ?> of the gap is the code items, which the U.S. figure leaves out. The rest comes from labor and permit: <?php else : ?>The gap comes only from labor, permit and extras: <?php endif; ?><?php echo $hwm_name; // phpcs:ignore ?>'s price level is <?php echo $hwm_f( 'multVs' ); // phpcs:ignore ?> the national level (Bureau of Economic Analysis, <?php echo $hwm_f( 'rppYear' ); // phpcs:ignore ?>), the <?php echo $hwm_f( 'multRankPhrase' ); // phpcs:ignore ?> of <?php echo $hwm_f( 'statesLabel' ); // phpcs:ignore ?>. The water heater itself sells for the same listing price everywhere.</p>
 <?php endif; ?>
 <h3>What stands out in <?php echo $hwm_name; // phpcs:ignore ?></h3>
 <ul>
@@ -70,7 +73,7 @@ $hwm_sections['metros'] = (string) ob_get_clean();
 ob_start();
 ?>
 <h2>Where the money goes on a <?php echo $hwm_name; // phpcs:ignore ?> replacement</h2>
-<p>On a typical <?php echo $hwm_elec ? 'electric' : 'gas'; ?> job in <?php echo $hwm_name; // phpcs:ignore ?>, labor is about $<?php echo $hwm_elec ? $hwm_f( 'laborE' ) : $hwm_f( 'laborG' ); // phpcs:ignore ?> and the permit with haul-away about $<?php echo $hwm_f( 'permit' ); // phpcs:ignore ?>. The unit is about <?php echo $hwm_elec ? $hwm_f( 'e50.unitShare' ) : $hwm_f( 'g50.unitShare' ); // phpcs:ignore ?>% of the total, so the unit you pick matters more than where you live.</p>
+<p>On a typical <?php echo $hwm_elec ? 'electric' : 'gas'; ?> job in <?php echo $hwm_name; // phpcs:ignore ?>, labor is about $<?php echo $hwm_elec ? $hwm_f( 'laborE' ) : $hwm_f( 'laborG' ); // phpcs:ignore ?> and the permit with haul-away about $<?php echo $hwm_f( 'permit' ); // phpcs:ignore ?><?php echo '' !== $hwm_code ? ', plus about $' . $hwm_code . ' of code items' : ''; // phpcs:ignore ?>. The unit is about <?php echo $hwm_elec ? $hwm_f( 'e50.unitShare' ) : $hwm_f( 'g50.unitShare' ); // phpcs:ignore ?>% of the total, so the unit you pick matters more than where you live.</p>
 <?php echo hwm_table( $hwm_c, 'itemsMain' ); // phpcs:ignore ?>
 <details>
 	<summary>The same breakdown for a 50-gallon <?php echo $hwm_elec ? 'gas' : 'electric'; ?> tank</summary>
@@ -103,7 +106,7 @@ foreach ( (array) $hwm_t( 'notes' ) as $hwm_n ) :
 <p>Source: <?php echo $hwm_ext( (string) $hwm_n['sourceUrl'], (string) $hwm_n['source'] ); // phpcs:ignore ?>.</p>
 <?php endif; ?>
 <?php if ( 'codeItems' === ( $hwm_n['presetExtra'] ?? '' ) ) : ?>
-<p>With straps and the other code items, a 50-gallon gas replacement in <?php echo $hwm_name; // phpcs:ignore ?> comes to about $<?php echo $hwm_f( 'g50code.typical' ); // phpcs:ignore ?> once an expansion tank is added too.</p>
+<p>Every <?php echo $hwm_name; // phpcs:ignore ?> price on this page already includes the code items, about $<?php echo $hwm_code; // phpcs:ignore ?>. If your home also needs an expansion tank, a 50-gallon gas replacement comes to about $<?php echo $hwm_f( 'g50code.typical' ); // phpcs:ignore ?>.</p>
 <?php endif; ?>
 	<?php
 endforeach;
@@ -229,7 +232,7 @@ foreach ( (array) $hwm_t( 'notes' ) as $hwm_n ) {
 $faq = array(
 	array(
 		'q' => 'How much does it cost to replace a water heater in ' . hwm_value( $hwm_c, 'figures.name' ) . '?',
-		'a' => 'About $' . hwm_value( $hwm_c, 'figures.g50.typical' ) . ' for a 50-gallon gas tank and $' . hwm_value( $hwm_c, 'figures.e50.typical' ) . ' for a 50-gallon electric tank, installed, including labor, permit and haul-away. Typical ranges are $' . hwm_value( $hwm_c, 'figures.g50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.g50.high' ) . ' for gas and $' . hwm_value( $hwm_c, 'figures.e50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.e50.high' ) . ' for electric.',
+		'a' => 'About $' . hwm_value( $hwm_c, 'figures.g50.typical' ) . ' for a 50-gallon gas tank and $' . hwm_value( $hwm_c, 'figures.e50.typical' ) . ' for a 50-gallon electric tank, installed, including labor, permit and haul-away' . $hwm_codetxt . '. Typical ranges are $' . hwm_value( $hwm_c, 'figures.g50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.g50.high' ) . ' for gas and $' . hwm_value( $hwm_c, 'figures.e50.low' ) . ' to $' . hwm_value( $hwm_c, 'figures.e50.high' ) . ' for electric.',
 	),
 	array(
 		'q' => 'How much does it cost to replace a water heater in ' . hwm_value( $hwm_c, 'figures.metroFirst.city' ) . '?',

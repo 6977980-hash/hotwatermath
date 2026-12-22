@@ -97,6 +97,11 @@ export function formatNumber(value, decimals = 0) {
 		: '–';
 }
 
+/** UEF as printed: two decimals, or three when the value has them (0.635), so the shown math can be repeated. */
+export function formatUef(value) {
+	return formatNumber(value, Math.abs(value * 100 - Math.round(value * 100)) < 1e-6 ? 2 : 3);
+}
+
 /** Put the current inputs into the URL query (replaceState; no history spam). */
 export function writeState(values) {
 	const url = new URL(window.location.href);

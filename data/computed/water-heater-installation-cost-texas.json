@@ -311,6 +311,7 @@
     ],
     "heehrMax": "1,750",
     "presetExtras": [],
+    "codeAdd": "",
     "rebPrograms": [
       {
         "sponsor": "Austin Energy",
@@ -558,7 +559,7 @@
         },
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "243",
           "us": "242",
           "own": "4,211"
@@ -572,7 +573,7 @@
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "390",
           "us": "561",
           "own": "5,405"

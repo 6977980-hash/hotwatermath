@@ -313,6 +313,7 @@
     ],
     "heehrMax": "1,750",
     "presetExtras": [],
+    "codeAdd": "",
     "rebPrograms": [
       {
         "sponsor": "Energy Saver North Carolina (NC DEQ, federal HEAR)",
@@ -561,7 +562,7 @@
         },
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "226",
           "us": "242",
           "own": "4,013"
@@ -575,7 +576,7 @@
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "400",
           "us": "561",
           "own": "5,489"

@@ -87,6 +87,10 @@ $related = array( 'water-heater-installation-cost', 'water-heater-cost-calculato
 	</table>
 	<p class="table-source">Source: <?php echo esc_html( (string) $hwm_idx['source'] ); ?> <a href="<?php echo esc_url( $hwm_csv ); ?>">Download as CSV</a>.</p>
 </div>
+<?php foreach ( (array) hwm_raw( 'computed/state-cost-index', 'rows' ) as $hwm_row ) : ?>
+	<?php if ( empty( $hwm_row['codeAdd'] ) ) { continue; } ?>
+<p>All states here are priced like for like. <?php echo esc_html( (string) $hwm_row['name'] ); ?> also requires earthquake straps, so <?php echo hwm_link( (string) $hwm_row['slug'], 'our ' . (string) $hwm_row['name'] . ' page' ); // phpcs:ignore ?> adds about $<?php echo esc_html( (string) $hwm_row['codeAdd'] ); ?> of code items to every price.</p>
+<?php endforeach; ?>
 <p>For an itemized price in one state, with metro areas, month-by-month running costs and rebate status, see the state pages under <?php echo hwm_link( 'water-heater-installation-cost', 'water heater replacement cost' ); // phpcs:ignore ?>.</p>
 
 <h2>Why do running costs matter more than installation prices?</h2>

@@ -50,8 +50,10 @@ export function describe(v, cfg) {
 	].join('\n');
 	return {
 		status: cheapest.id === tank.id ? 'warn' : 'ok',
-		statusLabel: `Cheapest over ${years} years: ${cheapest.label}`,
-		headline: cheapest.id === tank.id ? `The ${lc(tank.label)} stays cheapest over ${years} years` : `${cheapest.label} saves ${usd(tank.total - cheapest.total)} over ${years} years`,
+		statusLabel: `${cheapest.spent > tank.spent ? 'Lowest cost after value left' : `Cheapest over ${years} years`}: ${cheapest.label}`,
+		headline: cheapest.id === tank.id ? `The ${lc(tank.label)} stays cheapest over ${years} years` : cheapest.spent > tank.spent
+				? `${cheapest.label}: ${usd(cheapest.spent - tank.spent)} more out of pocket over ${years} years, but ${usd(tank.total - cheapest.total)} less once the value left in it counts`
+				: `${cheapest.label} costs ${usd(tank.total - cheapest.total)} less over ${years} years, counting the value left in it`,
 		explain,
 		formula,
 		table: { caption: `Cost of ownership over ${years} years`, columns: [{ key: 'option', label: 'Option' }, { key: 'installed', label: 'Installed', num: true }, { key: 'year', label: 'Running cost/yr', num: true }, { key: 'repl', label: 'Replacements', num: true }, { key: 'total', label: `${years}-year total`, num: true }, { key: 'be', label: 'Simple payback', num: true }], rows },

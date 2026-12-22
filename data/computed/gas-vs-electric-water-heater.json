@@ -10,7 +10,7 @@
     "statusLabel": "Cheapest to run: Heat pump (hybrid), 240 V",
     "headline": "Gas tank $242 a year vs electric tank $564",
     "explain": "With U.S. average prices, a gas tank (standard vent) costs $321 a year less to run than an electric tank. The cheapest type to run is a heat pump (hybrid), 240 V at $138 a year ($12 a month). Use: 55 gallons a day heated by 62.0 °F.",
-    "formula": "Rise = 120 °F − 58.0 °F incoming = 62.0 °F\nHeat per year = 55 gal × 365 × 8.34 lb × 62.0 °F = 10,380,381 BTU\nGas: therms = heat ÷ 100,000 ÷ UEF; × $1.481/therm\nElectric: kWh = heat ÷ 3,412 ÷ UEF; × $0.1723/kWh\nGas tank (standard vent) (UEF 0.64): 164 therms → $242/yr\nElectric tank (UEF 0.93): 3,271 kWh → $564/yr\nHeat pump (hybrid), 240 V (UEF 3.80): 801 kWh → $138/yr\nGas tankless (UEF 0.95): 109 therms → $162/yr\nElectric tankless (UEF 0.94): 3,254 kWh → $561/yr",
+    "formula": "Rise = 120 °F − 58.0 °F incoming = 62.0 °F\nHeat per year = 55 gal × 365 × 8.34 lb × 62.0 °F = 10,380,381 BTU\nGas: therms = heat ÷ 100,000 ÷ UEF; × $1.481/therm\nElectric: kWh = heat ÷ 3,412 ÷ UEF; × $0.1723/kWh\nGas tank (standard vent) (UEF 0.635): 164 therms → $242/yr\nElectric tank (UEF 0.93): 3,271 kWh → $564/yr\nHeat pump (hybrid), 240 V (UEF 3.80): 801 kWh → $138/yr\nGas tankless (UEF 0.95): 109 therms → $162/yr\nElectric tankless (UEF 0.935): 3,254 kWh → $561/yr",
     "table": {
       "caption": "Yearly operating cost by type",
       "columns": [
@@ -42,7 +42,7 @@
       "rows": [
         {
           "type": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "use": "164 therms",
           "month": "$20",
           "year": "$242"
@@ -70,7 +70,7 @@
         },
         {
           "type": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "use": "3,254 kWh",
           "month": "$47",
           "year": "$561"
@@ -88,7 +88,7 @@
         "kwhMonth": "",
         "therms": "164",
         "thermsMonth": "13.6",
-        "uef": "0.64"
+        "uef": "0.635"
       },
       "electric_tank": {
         "year": "564",
@@ -124,7 +124,7 @@
         "kwhMonth": "271",
         "therms": "",
         "thermsMonth": "",
-        "uef": "0.94"
+        "uef": "0.935"
       }
     },
     "gasWins": 51,

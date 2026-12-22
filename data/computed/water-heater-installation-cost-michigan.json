@@ -311,6 +311,7 @@
     ],
     "heehrMax": "1,750",
     "presetExtras": [],
+    "codeAdd": "",
     "rebPrograms": [
       {
         "sponsor": "DTE Energy",
@@ -551,7 +552,7 @@
       "rows": [
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "187",
           "us": "242",
           "own": "3,642"
@@ -579,7 +580,7 @@
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "723",
           "us": "561",
           "own": "8,734"
@@ -792,7 +793,7 @@
           "cost": "17"
         }
       ],
-      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.64, EIA 2025 Michigan prices",
+      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.635, EIA 2025 Michigan prices",
       "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html",
       "sourceDate": "2026-11-12"
     },

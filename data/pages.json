@@ -216,7 +216,7 @@
       "subtitle": "Flow, temperature rise and unit size for your home and state.",
       "quickAnswer": "Size for the fixtures you run at once in your coldest month. Two showers at a 70 °F rise need about 3.9 GPM of hot water, about 145,000 BTU/h of gas.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "scripts": [
         "tankless-size"
       ],
@@ -250,7 +250,7 @@
       "subtitle": "A first hour rating calculator for tank size.",
       "quickAnswer": "Size a tank by first hour rating, not gallons. A typical family of four needs about 69 gallons: a 50-gallon gas or 55-gallon electric tank.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "scripts": [
         "tank-size"
       ],
@@ -318,7 +318,7 @@
       "subtitle": "Installed price for your type, size and state.",
       "quickAnswer": "A like-for-like 50-gallon tank costs about $1,809 installed for gas and $1,579 for electric at U.S. average prices. Tankless and heat pump jobs cost more; price yours below.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-22",
       "scripts": [
         "cost-calculator"
       ],
@@ -349,7 +349,7 @@
       "subtitle": "Lifetime cost and break-even, by state.",
       "quickAnswer": "For a typical gas home, tankless does not pay back its higher price within 10 years. In an electric home, a heat pump pays back in about 4 years.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "scripts": [
         "tankless-vs-tank"
       ],
@@ -375,7 +375,7 @@
       "subtitle": "Yearly running cost of five types in your state.",
       "quickAnswer": "At U.S. average prices a gas tank costs about $242 a year to run and an electric tank $564. A heat pump water heater costs least, at $138.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-14",
+      "dateModified": "2026-12-22",
       "scripts": [
         "gas-vs-electric"
       ],
@@ -1091,7 +1091,7 @@
       "status": "live",
       "phase": "6",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "group": "Costs & Sizing",
       "title": "Water Heater Replacement Cost",
       "summary": "What replacing a water heater costs by type, size and state, itemized, and what changes when it is a new installation.",
@@ -1121,15 +1121,15 @@
       "status": "live",
       "phase": "6c",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "group": "Cost by State",
       "title": "Water Heater Installation Cost in California",
       "summary": "What a new water heater costs installed in California, itemized, with California energy prices, incoming water temperature and rebate status.",
       "metaTitle": "Water Heater Install Cost in California | Hot Water Math",
-      "description": "Water heater installation cost in California: $1,907 for a 50-gallon gas tank and $1,661 electric, installed. Itemized, with energy costs and rebates.",
+      "description": "Water heater installation cost in California: $2,073 for a 50-gallon gas tank, $1,827 electric, with required earthquake straps. Itemized.",
       "h1": "Water heater installation cost in California",
       "subtitle": "Installed prices for California, line by line, plus what each type costs to run here.",
-      "quickAnswer": "In California, replacing a 50-gallon water heater costs about $1,907 installed for gas and $1,661 for electric, with labor 11% above the U.S. average. The unit costs the same everywhere; labor and permits do not.",
+      "quickAnswer": "In California, replacing a 50-gallon water heater costs about $2,073 installed for gas and $1,827 for electric. That includes the earthquake straps California requires, and labor 11% above the U.S. average.",
       "scripts": [
         "cost-calculator"
       ],
@@ -1479,7 +1479,7 @@
       "status": "live",
       "phase": "8",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "group": "Cost by State",
       "title": "Water Heater Cost Index by State",
       "summary": "Installed price and 10-year cost of a 50-gallon gas, electric and heat pump water heater in all 50 states and DC, ranked, with a chart and free data.",

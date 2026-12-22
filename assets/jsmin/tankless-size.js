@@ -9,6 +9,7 @@ function limitsFor(cfg) {
 	const { count, ...rest } = cfg.limits || {};
 	return { ...rest, ...(count ? Object.fromEntries(FIXTURE_KEYS.map((k) => [k, { ...count, label: `${cfg.fixtures[k].label} count` }])) : {}) };
 }
+const tooCool = (setpoint, useF) => `Your ${n0(setpoint)} °F setting is below the ${n0(useF)} °F this calculator assumes at the tap, so the water would only reach about ${n0(setpoint)} °F.`;
 function describePou(v, cfg, setpoint, inlet) {
 	const key = cfg.pou.fixtures.includes(v.pouFixture) ? v.pouFixture : cfg.pou.fixtures[0];
 	const fx = cfg.fixtures[key];
@@ -28,7 +29,7 @@ function describePou(v, cfg, setpoint, inlet) {
 		status: p.unit ? (p.unit.kw >= cfg.electricUnits[0].kw ? 'warn' : 'ok') : 'bad',
 		statusLabel: p.unit ? (p.unit.kw >= cfg.electricUnits[0].kw ? 'Needs a whole-house size unit' : 'One point-of-use unit can do it') : 'Too much for one electric unit',
 		headline: `About ${n1(p.kw)} kW for one ${name} at ${n1(gpm)} GPM`,
-		explain: `A point-of-use heater warms the ${name}'s whole flow from ${n0(inlet)} °F straight to about ${n0(use)} °F, a ${n0(p.rise)} °F rise. That takes about ${n1(p.kw)} kW (${n0(amps240)} A at ${cfg.volts} V). ${unitText} The electrician and the unit's manual set the real breaker and wire.`,
+		explain: `${fx.useTempF > setpoint ? `${tooCool(setpoint, fx.useTempF)} ` : ''}A point-of-use heater warms the ${name}'s whole flow from ${n0(inlet)} °F straight to about ${n0(use)} °F, a ${n0(p.rise)} °F rise. That takes about ${n1(p.kw)} kW (${n0(amps240)} A at ${cfg.volts} V). ${unitText} The electrician and the unit's manual set the real breaker and wire.`,
 		formula: [
 			`Rise = ${n0(use)} °F at the tap − ${n1(inlet)} °F incoming = ${n1(p.rise)} °F (no mixing: the unit heats the flow to use temperature)`,
 			`Output = ${n2(gpm)} GPM × ${PHYSICS.lbPerGallon} lb/gal × ${PHYSICS.minutesPerHour} min × ${n1(p.rise)} °F = ${n0(p.outputBtuh)} BTU/h`,
@@ -47,7 +48,8 @@ export function describe(v, cfg) {
 	const setpoint = Number.isFinite(v.setpoint) ? v.setpoint : cfg.setpointF;
 	const inlet = Number.isFinite(v.inlet) ? v.inlet : (cfg.states[v.state]?.coldestMonth ?? cfg.defaultInletF);
 	if (mode === 'pou') return describePou(v, cfg, setpoint, inlet);
-	const eff = Number.isFinite(v.efficiency) ? v.efficiency : cfg.gasEfficiency.condensing;
+	const effOk = Number.isFinite(v.efficiency) && !checkLimits({ efficiency: v.efficiency }, { efficiency: limitsFor(cfg).efficiency }).length;
+	const eff = effOk ? v.efficiency : cfg.gasEfficiency.condensing;
 	const showerGpm = Number.isFinite(v.showerGpm) ? v.showerGpm : null;
 	const fixtures = FIXTURE_KEYS.map((k) => ({
 		key: k,
@@ -86,6 +88,11 @@ export function describe(v, cfg) {
 		explain = `${mixText} ${gasText} Electric instead: about ${n1(s.kw)} kW${s.electricUnit ? '' : `, more than one ${n0(s.largestKw)} kW unit`}.`;
 	}
 	const used = fixtures.filter((f) => f.count > 0);
+	const short = used.filter((f) => f.useTempF > setpoint);
+	if (short.length) {
+		explain = `${tooCool(setpoint, Math.max(...short.map((f) => f.useTempF)))} ${explain}`;
+		if (status === 'ok') { status = 'warn'; label = 'Setting is below shower temperature'; }
+	}
 	const hotPart = (r) => (r.share < 1 ? `${r.count} × ${n2(r.gpm)} × ${formatNumber(r.share, 3)}` : `${r.count} × ${n2(r.gpm)}`);
 	const formula = [
 		`Mixed flow at the fixtures = ${used.map((f) => `${f.count} × ${n2(f.gpm)}`).join(' + ')} = ${n2(s.mixedGpm)} GPM`,

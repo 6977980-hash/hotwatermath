@@ -97,85 +97,85 @@
     "rpp": "110.7",
     "rppYear": 2024,
     "g40": {
-      "low": "1,084",
-      "typical": "1,767",
-      "high": "2,791",
-      "typicalNum": 1767,
+      "low": "1,139",
+      "typical": "1,933",
+      "high": "3,234",
+      "typicalNum": 1933,
       "unit": "759",
-      "install": "1,008",
-      "unitShare": 43
+      "install": "1,174",
+      "unitShare": 39
     },
     "g50": {
-      "low": "1,302",
-      "typical": "1,907",
-      "high": "2,771",
-      "typicalNum": 1907,
+      "low": "1,357",
+      "typical": "2,073",
+      "high": "3,214",
+      "typicalNum": 2073,
       "unit": "899",
-      "install": "1,008",
-      "unitShare": 47
+      "install": "1,174",
+      "unitShare": 43
     },
     "e40": {
-      "low": "957",
-      "typical": "1,526",
-      "high": "2,749",
-      "typicalNum": 1526,
+      "low": "1,012",
+      "typical": "1,692",
+      "high": "3,192",
+      "typicalNum": 1692,
       "unit": "684",
-      "install": "842",
-      "unitShare": 45
+      "install": "1,008",
+      "unitShare": 40
     },
     "e50": {
-      "low": "1,057",
-      "typical": "1,661",
-      "high": "2,979",
-      "typicalNum": 1661,
+      "low": "1,112",
+      "typical": "1,827",
+      "high": "3,422",
+      "typicalNum": 1827,
       "unit": "819",
-      "install": "842",
-      "unitShare": 49
+      "install": "1,008",
+      "unitShare": 45
     },
     "hp50": {
-      "low": "2,378",
-      "typical": "3,071",
-      "high": "4,666",
-      "typicalNum": 3071,
+      "low": "2,433",
+      "typical": "3,237",
+      "high": "5,109",
+      "typicalNum": 3237,
       "unit": "1,787",
-      "install": "1,284",
-      "unitShare": 58
+      "install": "1,450",
+      "unitShare": 55
     },
     "hpGas": {
-      "low": "2,710",
-      "typical": "3,735",
-      "high": "5,994",
-      "typicalNum": 3735,
+      "low": "2,765",
+      "typical": "3,901",
+      "high": "6,437",
+      "typicalNum": 3901,
       "unit": "1,787",
-      "install": "1,948",
-      "unitShare": 48
+      "install": "2,114",
+      "unitShare": 46
     },
     "gTl": {
-      "low": "1,699",
-      "typical": "2,337",
-      "high": "3,918",
-      "typicalNum": 2337,
+      "low": "1,754",
+      "typical": "2,503",
+      "high": "4,361",
+      "typicalNum": 2503,
       "unit": "1,108",
-      "install": "1,229",
-      "unitShare": 47
+      "install": "1,395",
+      "unitShare": 44
     },
     "toTl": {
-      "low": "2,363",
-      "typical": "3,555",
-      "high": "6,132",
-      "typicalNum": 3555,
+      "low": "2,418",
+      "typical": "3,721",
+      "high": "6,575",
+      "typicalNum": 3721,
       "unit": "1,108",
-      "install": "2,447",
-      "unitShare": 31
+      "install": "2,613",
+      "unitShare": 30
     },
     "eTl": {
-      "low": "1,024",
-      "typical": "1,626",
-      "high": "2,660",
-      "typicalNum": 1626,
+      "low": "1,079",
+      "typical": "1,792",
+      "high": "3,103",
+      "typicalNum": 1792,
       "unit": "674",
-      "install": "952",
-      "unitShare": 41
+      "install": "1,118",
+      "unitShare": 38
     },
     "g50code": {
       "low": "1,468",
@@ -186,9 +186,9 @@
       "install": "1,368",
       "unitShare": 40
     },
-    "g50Diff": "98",
+    "g50Diff": "264",
     "g50DiffSign": "more",
-    "e50Diff": "82",
+    "e50Diff": "248",
     "e50DiffSign": "more",
     "usG50": "1,809",
     "usE50": "1,579",
@@ -230,9 +230,9 @@
     "hpPayNum": 2.1,
     "hpLife": 13,
     "years": 10,
-    "ownG": "5,030",
-    "ownE": "10,759",
-    "ownH": "5,297",
+    "ownG": "5,196",
+    "ownE": "10,925",
+    "ownH": "5,463",
     "ownBest": "Gas tank (standard vent)",
     "ownBestId": "gas_tank",
     "inletAnnual": "65.0",
@@ -276,24 +276,24 @@
     "metroFirst": {
       "city": "Los Angeles",
       "name": "Los Angeles-Long Beach-Anaheim, CA",
-      "g50": "1,932",
-      "e50": "1,682",
+      "g50": "2,102",
+      "e50": "1,852",
       "rpp": "113.6"
     },
     "metroLeadCities": "Los Angeles, Riverside, San Francisco",
     "metroCheap": {
       "name": "Bakersfield-Delano, CA",
-      "g50": "1,817",
-      "e50": "1,586",
+      "g50": "1,968",
+      "e50": "1,737",
       "rpp": "100.9"
     },
     "metroDear": {
       "name": "San Francisco-Oakland-Fremont, CA",
-      "g50": "1,951",
-      "e50": "1,698",
+      "g50": "2,124",
+      "e50": "1,871",
       "rpp": "115.6"
     },
-    "metroSpread": "134",
+    "metroSpread": "156",
     "metroSkipped": "",
     "metroYear": 2024,
     "rebate": {
@@ -330,6 +330,7 @@
     "presetExtras": [
       "codeItems"
     ],
+    "codeAdd": "166",
     "rebPrograms": [
       {
         "sponsor": "SMUD (Sacramento Municipal Utility District)",
@@ -350,7 +351,7 @@
     "local": {
       "heading": "What makes a California replacement different",
       "paras": [
-        "Three things set California apart. Gas still heats water in 78% of homes, yet the state's energy code and its utilities both push toward heat pumps, so a gas-to-heat-pump switch is a common quote here and comes to about $3,735 installed. Earthquake straps are a legal must on every replacement, not an optional extra.",
+        "Three things set California apart. Gas still heats water in 78% of homes, yet the state's energy code and its utilities both push toward heat pumps, so a gas-to-heat-pump switch is a common quote here and comes to about $3,901 installed. Earthquake straps are a legal must on every replacement, not an optional extra.",
         "Mild weather helps every type. Incoming water averages 65.0 °F and only falls to about 56.1 °F in February, so a heat pump in a garage rarely meets the cold air that cuts its efficiency, and a tankless unit loses only about 28% of its flow from summer to winter."
       ]
     },
@@ -359,7 +360,7 @@
       "Electricity is expensive in California (31.35 cents per kWh, the 2nd highest), so a standard electric tank costs about $910 a year to run and a heat pump saves about $687 a year against it.",
       "Natural gas costs more here than in most states ($2.15 per therm, the 4th highest), so gas's running-cost advantage is smaller than the national picture suggests.",
       "78% of California homes heat water with natural gas, against 48% nationally, so most replacements here are gas-to-gas with an existing vent and gas line.",
-      "Where you live inside California matters: the same 50-gallon gas job is about $1,951 in the San Francisco-Oakland-Fremont, CA area and $1,817 in the Bakersfield-Delano, CA area.",
+      "Where you live inside California matters: the same 50-gallon gas job is about $2,124 in the San Francisco-Oakland-Fremont, CA area and $1,968 in the Bakersfield-Delano, CA area.",
       "California requires earthquake straps.",
       "California's energy code applies to a replacement too."
     ]
@@ -374,7 +375,7 @@
         },
         {
           "key": "state",
-          "label": "California",
+          "label": "California, with code items",
           "unit": "$",
           "num": true
         },
@@ -388,41 +389,41 @@
       "rows": [
         {
           "label": "40-gallon gas tank",
-          "state": "1,767",
+          "state": "1,933",
           "us": "1,669"
         },
         {
           "label": "50-gallon gas tank",
-          "state": "1,907",
+          "state": "2,073",
           "us": "1,809"
         },
         {
           "label": "40-gallon electric tank",
-          "state": "1,526",
+          "state": "1,692",
           "us": "1,444"
         },
         {
           "label": "50-gallon electric tank",
-          "state": "1,661",
+          "state": "1,827",
           "us": "1,579"
         },
         {
           "label": "50-gallon heat pump (replacing electric)",
-          "state": "3,071",
+          "state": "3,237",
           "us": "2,947"
         },
         {
           "label": "Gas tankless (replacing tankless)",
-          "state": "2,337",
+          "state": "2,503",
           "us": "2,218"
         },
         {
           "label": "Gas tank to gas tankless",
-          "state": "3,555",
+          "state": "3,721",
           "us": "3,318"
         }
       ],
-      "source": "Equipment: Home Depot listings (2026-11-12); labor, permit and extras: our installation cost ranges (2026-11-13), anchored to DOE's 2024 water heater rules; California labor and extras × BEA price factor 1.107",
+      "source": "Equipment: Home Depot listings (2026-11-12); labor, permit and extras: our installation cost ranges (2026-11-13), anchored to DOE's 2024 water heater rules; California labor and extras × BEA price factor 1.107; California prices include code items ($166), the U.S. column does not",
       "sourceUrl": "https://hotwatermath.com/methodology/#water-heater-cost-calculator",
       "sourceDate": "2026-11-13"
     },
@@ -472,10 +473,16 @@
           "high": "554"
         },
         {
+          "item": "Code items: drain pan, seismic straps, relief valve piping",
+          "low": "55",
+          "typical": "166",
+          "high": "443"
+        },
+        {
           "item": "Total",
-          "low": "1,302",
-          "typical": "1,907",
-          "high": "2,771"
+          "low": "1,357",
+          "typical": "2,073",
+          "high": "3,214"
         }
       ],
       "source": "Equipment: Home Depot listings (2026-11-12); labor, permit and extras: our installation cost ranges (2026-11-13), anchored to DOE's 2024 water heater rules",
@@ -528,10 +535,16 @@
           "high": "554"
         },
         {
+          "item": "Code items: drain pan, seismic straps, relief valve piping",
+          "low": "55",
+          "typical": "166",
+          "high": "443"
+        },
+        {
           "item": "Total",
-          "low": "1,057",
-          "typical": "1,661",
-          "high": "2,979"
+          "low": "1,112",
+          "typical": "1,827",
+          "high": "3,422"
         }
       ],
       "source": "Equipment: Home Depot listings (2026-11-12); labor, permit and extras: our installation cost ranges (2026-11-13), anchored to DOE's 2024 water heater rules",
@@ -572,38 +585,38 @@
       "rows": [
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "312",
           "us": "242",
-          "own": "5,030"
+          "own": "5,196"
         },
         {
           "label": "Gas tankless",
           "uef": "0.95",
           "state": "209",
           "us": "162",
-          "own": "4,424"
+          "own": "4,590"
         },
         {
           "label": "Electric tank",
           "uef": "0.93",
           "state": "910",
           "us": "564",
-          "own": "10,759"
+          "own": "10,925"
         },
         {
           "label": "Heat pump (hybrid), 240 V",
           "uef": "3.80",
           "state": "223",
           "us": "138",
-          "own": "5,297"
+          "own": "5,463"
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "905",
           "us": "561",
-          "own": "10,674"
+          "own": "10,840"
         }
       ],
       "source": "EIA 2025 California residential prices ($0.314/kWh, $2.15/therm); California incoming water 65.0 °F; median UEF by type; installed cost from our cost model",
@@ -639,56 +652,56 @@
         {
           "name": "Los Angeles-Long Beach-Anaheim, CA",
           "rpp": "113.6",
-          "g50": "1,932",
-          "e50": "1,682"
+          "g50": "2,102",
+          "e50": "1,852"
         },
         {
           "name": "Riverside-San Bernardino-Ontario, CA",
           "rpp": "106.4",
-          "g50": "1,868",
-          "e50": "1,628"
+          "g50": "2,028",
+          "e50": "1,788"
         },
         {
           "name": "San Francisco-Oakland-Fremont, CA",
           "rpp": "115.6",
-          "g50": "1,951",
-          "e50": "1,698"
+          "g50": "2,124",
+          "e50": "1,871"
         },
         {
           "name": "San Diego-Chula Vista-Carlsbad, CA",
           "rpp": "111.9",
-          "g50": "1,917",
-          "e50": "1,670"
+          "g50": "2,085",
+          "e50": "1,838"
         },
         {
           "name": "Sacramento-Roseville-Folsom, CA",
           "rpp": "106.7",
-          "g50": "1,870",
-          "e50": "1,630"
+          "g50": "2,030",
+          "e50": "1,790"
         },
         {
           "name": "San Jose-Sunnyvale-Santa Clara, CA",
           "rpp": "110.4",
-          "g50": "1,904",
-          "e50": "1,658"
+          "g50": "2,070",
+          "e50": "1,824"
         },
         {
           "name": "Fresno, CA",
           "rpp": "102.2",
-          "g50": "1,829",
-          "e50": "1,596"
+          "g50": "1,982",
+          "e50": "1,749"
         },
         {
           "name": "Bakersfield-Delano, CA",
           "rpp": "100.9",
-          "g50": "1,817",
-          "e50": "1,586"
+          "g50": "1,968",
+          "e50": "1,737"
         },
         {
           "name": "California statewide",
           "rpp": "110.7",
-          "g50": "1,907",
-          "e50": "1,661"
+          "g50": "2,073",
+          "e50": "1,827"
         }
       ],
       "source": "BEA Regional Price Parities by metro area via FRED (RPPALL31080, RPPALL40140, RPPALL41860, RPPALL41740, RPPALL40900, RPPALL41940, RPPALL23420, RPPALL12540); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's",
@@ -813,7 +826,7 @@
           "cost": "29"
         }
       ],
-      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.64, EIA 2025 California prices",
+      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.635, EIA 2025 California prices",
       "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html",
       "sourceDate": "2026-11-12"
     },
