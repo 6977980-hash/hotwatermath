@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "source": "A. O. Smith Residential Gas Water Heater Use & Care Guide (100400765) and Electronic Thermostat Electric Use & Care Guide (2000598248); A. O. Smith 'Water heater leaking' and 'Water heater not working' pages; Watts relief valve warning tag; Bradford White residential electric service manual 238-51544-00D; GE Appliances ECO note",
+    "sourceUrl": "https://assets.hotwater.com/damroot/Original/10017/100400765.pdf",
+    "sourceDate": "2026-12-22",
+    "notes": "Questions and rules for the relief valve leak diagnoser and the reset trip checker (formulas.diagnose: the first rule whose conditions all match wins, so order is priority). Every result restates a manufacturer document named in its 'source'; the quoted sentences are in data/safety.json and data/troubleshooting.json references. Tokens like {tp.codeMaxPsi} are filled from data/safety.json by npm run build:data, so numbers live in one place. No step here goes beyond what the cited manual tells a homeowner to do (CLAUDE.md §8b)."
+  },
+  "tools": {
+    "relief-valve": {
+      "label": "Relief valve leak diagnoser",
+      "prefix": "rv",
+      "questions": [
+        { "id": "flow", "label": "How much water comes out?", "options": [
+          { "value": "drip", "label": "A drip or a small trickle" },
+          { "value": "gush", "label": "A lot of very hot water, or steam" },
+          { "value": "none", "label": "Nothing, even when I lift the test lever" }
+        ] },
+        { "id": "when", "label": "When does it drip?", "options": [
+          { "value": "heating", "label": "While the heater is heating" },
+          { "value": "night", "label": "Overnight or early morning" },
+          { "value": "test", "label": "Since someone lifted the test lever" },
+          { "value": "always", "label": "All the time" }
+        ] },
+        { "id": "psi", "label": "Your water pressure (gauge on an outside faucet)", "options": [
+          { "value": "unknown", "label": "I have not measured it" },
+          { "value": "low", "label": "Under {tp.prvLowPsi} psi" },
+          { "value": "ok", "label": "{tp.prvLowPsi} to {tp.prvHighPsi} psi" },
+          { "value": "high", "label": "Above {tp.prvHighPsi}, up to {tp.codeMaxPsi} psi" },
+          { "value": "over", "label": "Above {tp.codeMaxPsi} psi" }
+        ] },
+        { "id": "exp", "label": "Thermal expansion tank on the cold line?", "options": [
+          { "value": "none", "label": "No, or I don't know" },
+          { "value": "unchecked", "label": "Yes, air charge never set" },
+          { "value": "yes", "label": "Yes, charge set to my pressure" }
+        ] },
+        { "id": "fuel", "label": "Heater type", "options": [
+          { "value": "gas", "label": "Gas" },
+          { "value": "electric", "label": "Electric" }
+        ] }
+      ],
+      "defaults": { "flow": "drip", "when": "heating", "psi": "unknown", "exp": "none", "fuel": "gas" },
+      "rules": [
+        { "id": "gush-electric", "when": { "flow": "gush", "fuel": "electric" }, "status": "bad", "statusLabel": "Overheating", "headline": "Overheating, most likely a shorted heating element", "explain": "A. O. Smith's electric manual says that if the relief valve releases large amounts of very hot water, it is likely due to a shorted heating element, or more rarely a thermostat that has failed or does not sit tight against the tank. Stand clear, switch the heater's breaker off, and leave it off until a qualified person has found the cause.", "source": "A. O. Smith electric Use & Care Guide 2000598248" },
+        { "id": "gush", "when": { "flow": "gush" }, "status": "bad", "statusLabel": "Overheating", "headline": "Overheating: turn the gas supply off and call a qualified person", "explain": "Very hot water or steam pouring out means the tank is overheating, not a pressure drip. A. O. Smith's gas manual says that if the valve is discharging large amounts of very hot water, turn the gas supply valve off and call a qualified person. Stand clear of the pipe outlet.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "blocked", "when": { "flow": "none" }, "status": "bad", "statusLabel": "No protection", "headline": "Blocked valve: turn the heater off and call a plumber", "explain": "If no water flows when the lever is lifted, the valve or its pipe is blocked and the tank has no working protection. Watts' tag says to call a plumber immediately, and A. O. Smith says to turn the water heater off and have a qualified person find the cause. Do not run the heater until it is fixed.", "source": "Watts relief valve tag; A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "over-80", "when": { "psi": "over" }, "status": "bad", "statusLabel": "Pressure too high", "headline": "Your water pressure is above the {tp.codeMaxPsi} psi most codes allow", "explain": "Fix the pressure before anything else; a new valve would drip the same way. A. O. Smith says most codes allow at most {tp.codeMaxPsi} psi incoming and recommends a pressure-reducing valve on the main set to {tp.prvLowPsi} to {tp.prvHighPsi} psi. Adding or adjusting that valve is plumbing work. Most closed systems also need a thermal expansion tank.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "after-test", "when": { "when": "test" }, "status": "warn", "statusLabel": "Debris on the seat", "headline": "Testing likely left scale on the valve seat", "explain": "Lifting the lever can wash scale onto the seat so the valve no longer closes fully. A. O. Smith's troubleshooting suggests operating the valve to flush the debris out. If it still drips afterwards, check your water pressure and expansion tank; if both are fine, the valve may be broken and a qualified person should replace it.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "night-unknown", "when": { "when": "night", "psi": "unknown" }, "status": "warn", "statusLabel": "Check night pressure", "headline": "Likely high water pressure at night: measure it over 24 hours", "explain": "A. O. Smith tells owners to measure the highest pressure over a 24-hour period, because the highest pressures often occur at night. Connect the gauge to an outside faucet. Above {tp.codeMaxPsi} psi is too high; {tp.prvLowPsi} to {tp.prvHighPsi} psi is the target.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "unknown", "when": { "psi": "unknown" }, "status": "warn", "statusLabel": "Measure pressure", "headline": "Most likely pressure or thermal expansion: measure your water pressure first", "explain": "A. O. Smith's manual says a small drip usually means the home's water pressure is too high and/or the home needs a thermal expansion tank. A pressure gauge on an outside faucet tells you which; read the highest value over 24 hours. Then answer the pressure question above for a sharper answer.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "no-exp", "when": { "exp": "none" }, "status": "warn", "statusLabel": "Thermal expansion", "headline": "Most likely thermal expansion: the home needs an expansion tank", "explain": "Heated water grows, and in a closed system it has nowhere to go, so pressure climbs until the valve lets some out, typically while the heater is heating. A. O. Smith says check valves and backflow preventers have made most homes closed systems and recommends a properly sized expansion tank in almost all homes. Its leaking guide adds that turning the thermostat down may stop the drip for now, but the expansion tank is the solution. Size one with the calculator below.", "source": "A. O. Smith gas Use & Care Guide 100400765; A. O. Smith water heater leaking page" },
+        { "id": "exp-unchecked", "when": { "exp": "unchecked" }, "status": "warn", "statusLabel": "Expansion tank charge", "headline": "The expansion tank's air charge probably does not match your pressure", "explain": "A. O. Smith says expansion tanks come precharged with at least {tp.expTankPrechargeMinPsi} psi of air, and the charge must be adjusted to match the home's water pressure, but never above {tp.expTankPrechargeMaxPsi} psi. Have the charge set, and confirm the tank's size with the calculator below.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "high-60-80", "when": { "psi": "high", "exp": "yes" }, "status": "warn", "statusLabel": "Pressure on the high side", "headline": "Pressure is legal but above the {tp.prvLowPsi}–{tp.prvHighPsi} psi A. O. Smith recommends", "explain": "With an expansion tank already working, the next step is lowering the house pressure: A. O. Smith recommends a working pressure no higher than {tp.prvLowPsi} to {tp.prvHighPsi} psi, set on the pressure-reducing valve. If the valve still drips once pressure is in that range, it may be broken.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "worn-valve", "when": { "psi": ["low", "ok"], "exp": "yes" }, "status": "bad", "statusLabel": "Worn valve", "headline": "The relief valve itself is probably worn: have it replaced", "explain": "This is the case A. O. Smith describes: pressure in the {tp.prvLowPsi}–{tp.prvHighPsi} psi range, a properly pressurized expansion tank, debris flushed, and it still drips, so the valve may be broken and a qualified person should replace it. Watts says the valve must never be repaired. The part costs about ${tp.priceLow} to ${tp.priceHigh}; the replacement must match the tank's pressure rating and the heater's input.", "source": "A. O. Smith gas Use & Care Guide 100400765; Watts relief valve tag" }
+      ],
+      "fallback": { "status": "warn", "statusLabel": "Check pressure", "headline": "Check your water pressure and expansion tank", "explain": "A. O. Smith's manual says a small drip usually means the home's water pressure is too high and/or the home needs a thermal expansion tank.", "source": "A. O. Smith gas Use & Care Guide 100400765" }
+    },
+    "reset-trip": {
+      "label": "Reset trip checker",
+      "prefix": "rt",
+      "questions": [
+        { "id": "fuel", "label": "Heater type", "options": [
+          { "value": "electric", "label": "Electric tank" },
+          { "value": "gas", "label": "Gas tank" }
+        ] },
+        { "id": "click", "label": "With the breaker off, did the red button click when you pressed it?", "options": [
+          { "value": "yes", "label": "Yes, it clicked" },
+          { "value": "no", "label": "No click" },
+          { "value": "untried", "label": "I have not pressed it yet" }
+        ] },
+        { "id": "breaker", "label": "Did the circuit breaker trip as well?", "options": [
+          { "value": "no", "label": "No" },
+          { "value": "yes", "label": "Yes, or it trips again when on" }
+        ] },
+        { "id": "again", "label": "After a reset, has it tripped again?", "options": [
+          { "value": "first", "label": "No, this is the first time" },
+          { "value": "repeat", "label": "Yes, it keeps tripping" }
+        ] },
+        { "id": "hot", "label": "Was the water hotter than usual before it tripped?", "options": [
+          { "value": "unsure", "label": "Not sure" },
+          { "value": "yes", "label": "Yes, scalding hot" },
+          { "value": "no", "label": "No, normal" }
+        ] },
+        { "id": "tp", "label": "Has the relief valve released a lot of very hot water?", "options": [
+          { "value": "no", "label": "No" },
+          { "value": "yes", "label": "Yes" }
+        ] }
+      ],
+      "defaults": { "fuel": "electric", "click": "yes", "breaker": "no", "again": "repeat", "hot": "unsure", "tp": "no" },
+      "rules": [
+        { "id": "gas", "when": { "fuel": "gas" }, "status": "warn", "statusLabel": "Gas heater", "headline": "Gas tanks have no red reset button: look for the cause on the control", "explain": "The button by a gas control knob is the igniter. A. O. Smith's gas heaters have a resettable thermal switch in the flammable vapor system that must never be disabled; if it has shut the heater down, a qualified technician should find out why. Electronic gas controls show a status light code that the manual explains. Never relight if you smell gas.", "source": "A. O. Smith gas Use & Care Guide 100400765" },
+        { "id": "tp-gush", "when": { "tp": "yes" }, "status": "bad", "statusLabel": "Shorted element", "headline": "Most likely a shorted heating element: leave the breaker off", "explain": "A. O. Smith's electric manual says very hot water released by the relief valve is likely due to a shorted heating element, and that very high water temperatures also trip the ECO (the reset button). Keep the breaker off and have a qualified person test the elements and thermostats before the heater runs again.", "source": "A. O. Smith electric Use & Care Guide 2000598248" },
+        { "id": "breaker", "when": { "breaker": "yes" }, "status": "bad", "statusLabel": "Short to ground", "headline": "Breaker trips too: a short, most likely a grounded element or wiring", "explain": "Bradford White's service manual says an element shorted to ground will in most cases trip the breaker. A. O. Smith's advice when the breaker trips again is to leave it off and have the wiring, breaker and element checked, not to keep resetting. A meter test from the element's terminals to its flange shows whether it is grounded.", "source": "Bradford White service manual 238-51544-00D; A. O. Smith troubleshooting" },
+        { "id": "no-click", "when": { "click": "no" }, "status": "warn", "statusLabel": "ECO not tripped", "headline": "The reset button had not tripped: the cause is somewhere else", "explain": "A. O. Smith says no click means the ECO was not tripped, and the thermostats should be checked by a qualified person. Check the breaker first: A. O. Smith calls a tripped breaker a very common reason an electric heater stops working. A burned-out upper element is the other usual cause of no hot water.", "source": "A. O. Smith electric Use & Care Guide 2000598248; A. O. Smith 'not working' page" },
+        { "id": "repeat-hot", "when": { "again": "repeat", "hot": "yes" }, "status": "bad", "statusLabel": "Overheating", "headline": "Water overheats, then it trips: a grounded element or a stuck thermostat", "explain": "Bradford White's service manual says a grounded element can keep heating with nothing to stop it but the ECO, and that repeated tripping is usually the result of a grounded element. A. O. Smith adds a thermostat that does not switch off or does not sit tight against the tank. Leave the power off and have the elements tested to ground and the thermostats checked.", "source": "Bradford White service manual 238-51544-00D; A. O. Smith electric Use & Care Guide 2000598248" },
+        { "id": "repeat", "when": { "again": "repeat" }, "status": "bad", "statusLabel": "Keeps tripping", "headline": "It keeps tripping: usually a grounded heating element", "explain": "Bradford White's service manual says repeated actuation of the ECO is usually the result of a grounded element; A. O. Smith names shorted elements and faulty thermostats. Pressing the button again does not fix either. Leave the power off and have a qualified person test both elements for ground and check the thermostats. If you have a meter reading, check it with the element ohm checker.", "source": "Bradford White service manual 238-51544-00D; A. O. Smith 'not working' page" },
+        { "id": "untried", "when": { "click": "untried" }, "status": "warn", "statusLabel": "Try one reset", "headline": "One reset with the breaker off is a reasonable first check", "explain": "A. O. Smith's steps: breaker off, remove the upper access panel, fold back the insulation, press the red button until it clicks, put everything back, breaker on. GE Appliances says only a qualified technician should reset its high-limit control, so follow your own manual. Then answer the questions again.", "source": "A. O. Smith 'not working' page; GE Appliances" },
+        { "id": "first", "when": { "click": "yes", "again": "first" }, "status": "warn", "statusLabel": "First trip", "headline": "A first trip: reset once, then watch for a second", "explain": "A. O. Smith says a tripped ECO can usually be reset, but a qualified person should investigate the cause of the overheating, because in most cases it means a problem with an element or thermostat. If it trips again, stop resetting and leave the power off.", "source": "A. O. Smith electric Use & Care Guide 2000598248" }
+      ],
+      "fallback": { "status": "warn", "statusLabel": "Check the cause", "headline": "The button tripped for a reason: have the elements and thermostats checked", "explain": "A. O. Smith says a tripped ECO in most cases means the tank overheated because of a problem with one of the elements or thermostats.", "source": "A. O. Smith electric Use & Care Guide 2000598248" }
+    }
+  }
+}

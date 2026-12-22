@@ -556,3 +556,31 @@ export function nearestZip(zip, zips) {
 	}
 	return best;
 }
+export function diagnose(answers, rules) {
+	if (!answers || !Array.isArray(rules)) return null;
+	for (const rule of rules) {
+		const ok = Object.entries(rule.when || {}).every(([k, want]) => {
+			const got = answers[k];
+			if (got === undefined || got === null || got === '') return false;
+			return Array.isArray(want) ? want.includes(got) : got === want;
+		});
+		if (ok) return rule;
+	}
+	return null;
+}
+export function elementReading(r, limits) {
+	const expected = elementResistanceOhms(r?.volts, r?.watts);
+	if (expected === null || !limits) return null;
+	const min = round(expected * (1 - limits.tolerance), 2);
+	const max = round(expected * (1 + limits.tolerance), 2);
+	const has = isNum(r.ohms) && r.ohms >= 0;
+	const deviation = has ? round((r.ohms - expected) / expected, 4) : null;
+	let verdict;
+	if (r.ground === 'reading') verdict = 'grounded';
+	else if (r.open) verdict = 'open';
+	else if (!has) verdict = 'none';
+	else if (r.ohms >= min && r.ohms <= max) verdict = 'good';
+	else if (r.ohms < min) verdict = r.ohms < limits.low ? 'short' : 'low';
+	else verdict = r.ohms > limits.high ? 'broken' : 'high';
+	return { expected, min, max, deviation, verdict };
+}

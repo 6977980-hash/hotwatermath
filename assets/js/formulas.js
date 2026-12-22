@@ -1196,3 +1196,50 @@ export function nearestZip(zip, zips) {
 	}
 	return best;
 }
+
+/**
+ * Symptom diagnoser (relief valve leak diagnoser, reset trip checker, 2026-12-22): the first rule whose every
+ * condition matches wins. rule.when = { questionId: value | [values] }; a question left unanswered never matches.
+ * Rules are data (data/diagnosers.json); this only picks one, so the order in the data file is the priority.
+ * @param {object} answers { questionId: value }
+ * @param {Array<{id:string, when?:object}>} rules
+ * @returns {object|null} the matching rule
+ */
+export function diagnose(answers, rules) {
+	if (!answers || !Array.isArray(rules)) return null;
+	for (const rule of rules) {
+		const ok = Object.entries(rule.when || {}).every(([k, want]) => {
+			const got = answers[k];
+			if (got === undefined || got === null || got === '') return false;
+			return Array.isArray(want) ? want.includes(got) : got === want;
+		});
+		if (ok) return rule;
+	}
+	return null;
+}
+
+/**
+ * Heating element meter reading (element ohm checker, 2026-12-22). Expected cold resistance = volts² ÷ watts
+ * (elementResistanceOhms). Bradford White's service manual passes a reading within ± tolerance of that value
+ * (6%); A. O. Smith's manual checks a wider 5–25 ohm band. A reading between the two is "borderline".
+ * @param {{volts:number, watts:number, ohms:(number|null), open?:boolean, ground?:('none'|'reading'|'untested')}} r
+ * @param {{tolerance:number, low:number, high:number}} limits
+ * @returns {{expected:number, min:number, max:number, deviation:(number|null), verdict:string}|null}
+ *   verdict: grounded | open | short | low | good | high | broken | none (no reading entered)
+ */
+export function elementReading(r, limits) {
+	const expected = elementResistanceOhms(r?.volts, r?.watts);
+	if (expected === null || !limits) return null;
+	const min = round(expected * (1 - limits.tolerance), 2);
+	const max = round(expected * (1 + limits.tolerance), 2);
+	const has = isNum(r.ohms) && r.ohms >= 0;
+	const deviation = has ? round((r.ohms - expected) / expected, 4) : null;
+	let verdict;
+	if (r.ground === 'reading') verdict = 'grounded';
+	else if (r.open) verdict = 'open';
+	else if (!has) verdict = 'none';
+	else if (r.ohms >= min && r.ohms <= max) verdict = 'good';
+	else if (r.ohms < min) verdict = r.ohms < limits.low ? 'short' : 'low';
+	else verdict = r.ohms > limits.high ? 'broken' : 'high';
+	return { expected, min, max, deviation, verdict };
+}

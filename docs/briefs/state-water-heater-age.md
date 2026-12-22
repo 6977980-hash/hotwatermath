@@ -29,3 +29,6 @@
 **Sources verified:** CPSC 2018 recall (State listed; digits = year and week); CPSC 2008 recall (State models listed; serial ranges given for A. O. Smith rows only, page wording reflects that); Energy Trust PDF (C05 = March 2005; 0904… example; current 11-character layout; brand list); building-center State page (styles, AF04A093001 = June 2004, M07A009387 example); statewaterheaters.com/support/ (QR code shows model, serial, warranty status) and warranty-verification page. Opened 2026-11-13.
 
 **Uncertain:** Energy Trust labels 0904… as April 2009, which contradicts its own year-week rule; we follow the rule (noted in data).
+
+## Update 2026-12-22 (GSC push)
+Added the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.

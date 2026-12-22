@@ -101,6 +101,11 @@ hwm_part(
 <p>Navien says: "<?php echo esc_html( (string) $hwm_lab['text'] ); ?>" (<?php echo $hwm_ext( (string) $hwm_lab['sourceUrl'], 'Navien warranty page' ); // phpcs:ignore ?>). The CPSC adds that it is also printed on the product packaging, which helps if the unit is boxed in or the label has faded.</p>
 <p>Navien has no public age lookup that we found. Its technical support line asks for the serial, and the warranty needs proof of purchase and the installation date, so keep both with the serial.</p>
 
+<h2>How old is my Navien water heater? Age by serial number</h2>
+<p>Skip the first five characters of the serial: characters 6 and 7 are the build year. Find them in the table to see the unit's age and how much of a typical tankless unit's life it has used.</p>
+<?php echo hwm_table( $hwm_c, 'ageByYear' ); // phpcs:ignore -- escaped in the part. ?>
+<p>The next character is the month and the two after it are the day. The table assumes a mid-year build. Older hyphenated tags print the full date instead. See what a repair is worth at that age with the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?>.</p>
+
 <h2>How long does a Navien tankless water heater last?</h2>
 <p>Navien says its tankless water heaters "typically last <?php echo esc_html( $hwm_life['low'] . ' to ' . $hwm_life['high'] ); ?> years or more with proper installation, good water quality, and routine maintenance" (<?php echo $hwm_ext( (string) $hwm_life['sourceUrl'], 'Navien' ); // phpcs:ignore ?>). DOE uses <?php echo $hwm_l( 'types.gas_tankless.typical' ); // phpcs:ignore ?> years for gas tankless units, and the calculator uses that figure.</p>
 <div class="table-wrap" role="region" aria-label="Navien warranty" tabindex="0">
@@ -123,6 +128,8 @@ hwm_part(
 	<li><strong>Treating the month character as a number.</strong> X, Y and Z are months 10, 11 and 12, so <code>18X</code> is October 2018, not a typo.</li>
 	<li><strong>Confusing the serial with the model.</strong> NPE-240A2 is a model; the serial is the long code between the two barcodes.</li>
 </ul>
+
+<?php hwm_part( 'brand-age-links', array( 'current' => 'navien-water-heater-age' ) ); ?>
 
 <h2>Limitations</h2>
 <p>The Y and Z months and the older hyphenated layout come from third-party decoders, not Navien or the CPSC. The calculator reports the month, not the day. Expected tankless life is a DOE figure; Navien's own range is wider. Our adjustments for hardness and descaling are editorial assumptions explained on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#water-heater-age-calculator' ); ?>">our methodology page</a>.</p>

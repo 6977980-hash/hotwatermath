@@ -48,3 +48,9 @@ Values come from Ohm's law in formulas.js and the manufacturer manual; the calcu
 | Rheem repair vs replace | rheem.com/…/water-heater-lifespan-when-to-repair-vs-replace/ | 50% rule (in data/decision-rules.json) | in data |
 
 **Uncertain / honest notes:** the manual is A. O. Smith's electronic-thermostat model sold at Lowe's; standard two-element tanks follow the same element procedure in A. O. Smith's guidance, but the reader is told their own manual wins.
+
+## Update 2026-12-22 (element ohm checker)
+**Added:** ohm checker (volts² ÷ watts, Bradford White ±6%, A. O. Smith 5–25 ohms, terminal-to-flange ground test), tolerance section, ground-test FAQ. No meter walkthrough beyond what the quoted manual says (§8b).
+**SERP opened again:** Hunker (formula, measuring) and engineerfix (formula, steps, interpreting); neither gives a manufacturer tolerance or a checker.
+**Sources opened 2026-12-22:** Bradford White service manual 238-51544-00D ("12.8 ohms (±6%) for a 240 volt, 4500 watt element"; "Any reading indicates a grounded element"), A. O. Smith electric manual (5–25 ohms). Price listings not reopened.
+**Uncertain:** the two makers disagree between ±6% and 5–25 ohms; the tool says "borderline" there and names both.

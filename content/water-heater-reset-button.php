@@ -1,7 +1,7 @@
 <?php
 /**
  * /water-heater-reset-button/ (STRATEGY §2 item 25, Phase 6b batch 2): the electric high-limit switch (ECO), with
- * the repair-or-replace tool embedded. Steps restate A. O. Smith's troubleshooting page and electric Use & Care Guide;
+ * the reset trip checker (2026-12-22, parts/diagnoser-inputs.php) and the repair-or-replace tool embedded. Steps restate A. O. Smith's troubleshooting page and electric Use & Care Guide;
  * GE Appliances' stricter rule is shown next to it. No wiring or gas repair steps (CLAUDE.md §8b).
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -84,6 +84,15 @@ hwm_part( 'safety-notice', array( 'gas' => true, 'power' => true, 'scald' => tru
 <?php echo hwm_table( $hwm_f, 'resetCauses' ); // phpcs:ignore -- escaped in the part. ?>
 <p>One more sign to watch: A. O. Smith says that if the relief valve on the side of the tank releases a lot of very hot water, the likely cause is a shorted heating element. Turn the power off at the breaker until it is fixed. A small drip from the relief valve is a different problem, usually water pressure; see <?php echo hwm_link( 'water-heater-leaking', 'water heater leaking' ); // phpcs:ignore ?>.</p>
 <p>Some websites blame power surges or outages for a tripped button. We found no manufacturer guidance that says so, so we leave it out of the table.</p>
+<p>Bradford White's service manual, written for technicians, names the most likely culprit when the button trips again and again: "Repeated actuation of the ECO is usually the result of a grounded element." An element shorted to the tank will in most cases trip the breaker, but sometimes it does not draw enough current for that, so it keeps heating with nothing to stop it but the reset switch. The same manual says a surface thermostat must sit flush against the tank, which matches A. O. Smith's warning about a loose thermostat.</p>
+
+<h2>Reset trip checker: why is yours tripping?</h2>
+<p>Answer six questions about what happened. The checker puts the dangerous signs first (very hot water from the relief valve, a breaker that trips too) and names the likely cause from A. O. Smith's and Bradford White's manuals. If someone has already measured the elements, check the readings with our <a href="<?php echo esc_url( hwm_url( 'water-heater-element-replacement' ) . '#ohm-checker' ); ?>">element ohm checker</a>.</p>
+<?php
+ob_start();
+hwm_part( 'diagnoser-inputs', array( 'tool' => 'reset-trip' ) );
+hwm_part( 'calculator', array( 'tool' => 'reset-trip-checker', 'id' => 'trip-checker', 'anchor' => 'diagnosers', 'inputs' => (string) ob_get_clean(), 'label' => 'Reset trip checker', 'default' => (array) hwm_raw( 'computed/diagnosers', 'tools.reset-trip.default' ) ) );
+?>
 
 <h2>Reset button or circuit breaker?</h2>
 <p>They protect against different things. Check the breaker first, because A. O. Smith calls a tripped breaker a very common reason an electric water heater stops working.</p>
@@ -131,7 +140,7 @@ hwm_part( 'calculator', array( 'tool' => 'repair-or-replace-water-heater', 'inpu
 $faq = array(
 	array(
 		'q' => 'Why does my water heater reset button keep tripping?',
-		'a' => 'Because the water keeps overheating. A. O. Smith says the usual causes are a shorted or grounded heating element, a thermostat that does not switch off, or a thermostat that is not tight against the tank. Pressing the button again does not fix any of them; have the elements and thermostats checked.',
+		'a' => 'Because the water keeps overheating. Bradford White\'s service manual says repeated tripping is usually a grounded heating element; A. O. Smith adds a thermostat that does not switch off or is not tight against the tank. Pressing the button again fixes none of them; have the elements and thermostats checked.',
 	),
 	array(
 		'q' => 'Where is the reset button on an electric water heater?',
@@ -155,8 +164,9 @@ $faq = array(
 	),
 );
 $sources = array(
-	array( 'publisher' => 'A. O. Smith', 'title' => 'Water heater not working? Common problems and fixes (reset button steps)', 'url' => $hwm_r( 'aos-not-working' ), 'accessed' => '2026-11-13' ),
-	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248): Energy Cut Off troubleshooting', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-11-13' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Water heater not working? Common problems and fixes (reset button steps)', 'url' => $hwm_r( 'aos-not-working' ), 'accessed' => '2026-12-22' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248): Energy Cut Off troubleshooting', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-12-22' ),
+	array( 'publisher' => 'Bradford White', 'title' => 'Residential Electric Water Heaters Service Manual (238-51544-00D): grounded element, thermostat mounting', 'url' => (string) hwm_raw( 'safety', 'references.bw-service-manual.sourceUrl' ), 'accessed' => '2026-12-22' ),
 	array( 'publisher' => 'GE Appliances', 'title' => 'Water Heater - Energy Cut Off Control (ECO)', 'url' => $hwm_r( 'ge-eco' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Gas Water Heater Use & Care Guide (100400765): lighting label, thermal switch, troubleshooting', 'url' => $hwm_r( 'aos-manual' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'Rheem Manufacturing', 'title' => 'Water heater lifespan: when to repair vs. replace', 'url' => $hwm_r( 'rheem-lifespan' ), 'accessed' => '2026-11-13' ),

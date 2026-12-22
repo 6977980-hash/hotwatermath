@@ -51,3 +51,9 @@ The calculator answers the most common root cause (thermal expansion) and every 
 | The Home Depot search | homedepot.com/s/temperature%20pressure%20relief%20valve%20water%20heater | $14.50 Rheem 3¼ in, $23.97 Cash Acme, $27.79 Rheem 4¼ in, $33.99 Rheem long shank | listing prices |
 
 **Uncertain / honest notes:** the Watts spec sheet is hosted by a distributor (Watts' own site returns 403 to scripts); its text matches the Watts product page in search results. The Star Tribune column could not be opened (429).
+
+## Update 2026-12-22 (recovery after the December core update)
+GSC: 2,600 impressions (2–11 Dec, position ~77) → 0 from 13 Dec; page still indexed, last crawled 14 Nov. Diagnosis: broad intent, not specific enough.
+**Added:** leak diagnoser (5 questions, 11 rules), gauge-reading table, "leak at night" and "turning down the thermostat" sections, night FAQ (replaces the test-interval FAQ, which has its own H2).
+**SERP opened again:** Lennox (causes, expansion, sediment, find-a-pro), Hunker, AppliancePartsPros; Angi returned 403 and was not read. None has an interactive tool, the 24-hour/night pressure point or a gauge-reading table.
+**Sources opened 2026-12-22:** A. O. Smith gas manual 100400765 (drip = pressure or expansion; 24-hour maximum, highest often at night; 50–60 psi and still drips = valve may be broken; 12 psi precharge), A. O. Smith electric manual 2000598248 (large amounts of very hot water = shorted element), hotwater.com leaking page ("turning down the thermostat could stop the leak"; expansion tank is the solution). The Watts tag, Watts spec sheet, CPSC and price listings were not reopened; their figures are unchanged since 2026-11-13.

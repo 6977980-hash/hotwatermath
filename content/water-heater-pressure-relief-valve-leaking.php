@@ -2,7 +2,8 @@
 /**
  * /water-heater-pressure-relief-valve-leaking/ (STRATEGY §2 item 24, Phase 6d, CLAUDE.md §8b): the T&P relief valve.
  * Facts restate A. O. Smith's gas and electric Use & Care Guides and Watts' warning tag and spec sheet (data/safety.json).
- * The expansion tank calculator is embedded through parts/expansion-tank-inputs.php. No valve repair or replacement
+ * The leak diagnoser (2026-12-22, parts/diagnoser-inputs.php, data/diagnosers.json) and the expansion tank calculator
+ * (parts/expansion-tank-inputs.php) are embedded. No valve repair or replacement
  * steps: Watts says repair or alteration is prohibited, and A. O. Smith sends replacement to a qualified person.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,6 +25,15 @@ hwm_part( 'safety-notice', array( 'gas' => true, 'power' => true, 'scald' => tru
 	<dd>The brass safety valve on the top or upper side of a tank water heater, with a pipe running down toward the floor. It opens if the water gets too hot or the pressure too high. Watts' standard valves open at <?php echo $hwm_s( 'tp.tempReliefF' ); // phpcs:ignore ?> °F, or at a set pressure of <?php echo $hwm_s( 'tp.setPsiOptions' ); // phpcs:ignore ?> psi, and are certified to <?php echo $hwm_s( 'tp.standard' ); // phpcs:ignore ?>. A. O. Smith says the valve's pressure setting must not exceed the working pressure on the heater's rating plate.</dd>
 </dl>
 <p>Never cap or plug the valve or its pipe to stop a leak. A. O. Smith warns that an explosion could occur if the valve or discharge pipe is blocked, and that the heater must not run without a working relief valve.</p>
+
+<h2>Find the cause: relief valve leak diagnoser</h2>
+<p>Answer five questions about what you see. The diagnoser checks the dangerous cases first (overheating, a blocked valve), then pressure, then thermal expansion, and only blames the valve itself when the others are ruled out. Every result restates a manufacturer document and names it.</p>
+<?php
+ob_start();
+hwm_part( 'diagnoser-inputs', array( 'tool' => 'relief-valve' ) );
+hwm_part( 'calculator', array( 'tool' => 'relief-valve-diagnoser', 'id' => 'leak-diagnoser', 'anchor' => 'diagnosers', 'inputs' => (string) ob_get_clean(), 'label' => 'Relief valve leak diagnoser', 'default' => (array) hwm_raw( 'computed/diagnosers', 'tools.relief-valve.default' ) ) );
+?>
+<p>The diagnoser does not replace a look at the valve by a qualified person. Its rules, in the order they are checked, are on the <?php echo hwm_link( 'methodology', 'methodology page' ); // phpcs:ignore ?>.</p>
 
 <h2>Drip or gush: what the leak is telling you</h2>
 <p>How much water comes out, and when, tells you most of what you need. Find your case in the table, then read the section on pressure below.</p>
@@ -64,6 +74,31 @@ hwm_part( 'safety-notice', array( 'gas' => true, 'power' => true, 'scald' => tru
 </figure>
 <p>To find your pressure, A. O. Smith's manual shows a water pressure gauge; the common kind threads onto an outdoor hose faucet. A reading above <?php echo $hwm_s( 'tp.codeMaxPsi' ); // phpcs:ignore ?> psi is the first thing to fix. A. O. Smith adds that many utilities have raised supply pressure over the years, and some homes now see more than <?php echo $hwm_s( 'tp.someHomesPsi' ); // phpcs:ignore ?> psi. Adjusting or adding a pressure-reducing valve on the main is plumbing work; A. O. Smith lists it among the code upgrades to make when a heater is installed.</p>
 
+<h3>What your pressure gauge reading means</h3>
+<div class="table-wrap" role="region" aria-label="Water pressure readings and what they mean for a relief valve" tabindex="0">
+<table>
+	<caption>Your highest pressure reading over 24 hours, and what it means for the relief valve</caption>
+	<thead>
+		<tr><th scope="col">Gauge reading</th><th scope="col">What it means</th><th scope="col">Next step</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Under <?php echo $hwm_s( 'tp.prvLowPsi' ); // phpcs:ignore ?> psi</td><td>Below the range A. O. Smith recommends, so high supply pressure is an unlikely cause</td><td>Check the expansion tank, then the valve</td></tr>
+		<tr><td><?php echo $hwm_s( 'tp.prvLowPsi' ); // phpcs:ignore ?>–<?php echo $hwm_s( 'tp.prvHighPsi' ); // phpcs:ignore ?> psi</td><td>The range A. O. Smith recommends</td><td>With a working expansion tank and a flushed seat, a drip means a worn valve</td></tr>
+		<tr><td>Above <?php echo $hwm_s( 'tp.prvHighPsi' ); // phpcs:ignore ?>, up to <?php echo $hwm_s( 'tp.codeMaxPsi' ); // phpcs:ignore ?> psi</td><td>Allowed by most codes, but higher than A. O. Smith recommends</td><td>Lower the pressure-reducing valve setting; add or recharge an expansion tank</td></tr>
+		<tr><td>Above <?php echo $hwm_s( 'tp.codeMaxPsi' ); // phpcs:ignore ?> psi</td><td>Above what most codes allow</td><td>Fix the pressure first; a new valve would drip too</td></tr>
+		<tr><td>Needle jumps up while the heater runs</td><td>Thermal expansion in a closed system</td><td>A sized expansion tank with its air charge set to your pressure</td></tr>
+	</tbody>
+</table>
+</div>
+<p class="table-source">Source: A. O. Smith gas Use &amp; Care Guide 100400765 (water pressure, expansion tank and T&amp;P troubleshooting), checked <?php echo esc_html( (string) hwm_raw( 'diagnosers', 'meta.sourceDate' ) ); ?>.</p>
+
+<h2>Why does my relief valve leak at night?</h2>
+<p>Often because your water pressure is highest at night. A. O. Smith's manual tells owners to measure "the maximum water pressure experienced throughout a 24-hour period", noting that the highest pressures often occur at night. A reading taken at noon can look fine while the valve drips at 3 a.m.</p>
+<p>Two things make night leaks worse. Whenever the heater reheats, thermal expansion pushes pressure up from that higher starting point. And an expansion tank whose air charge does not match your pressure absorbs less of it. A gauge with a second, "maximum" needle that stays at the highest reading answers the question in one day. If it reads above <?php echo $hwm_s( 'tp.codeMaxPsi' ); // phpcs:ignore ?> psi, fix the pressure before anything else.</p>
+
+<h2>Will turning down the thermostat stop a relief valve drip?</h2>
+<p>Sometimes, but only for now. A. O. Smith's leaking guide says that if the valve leaks because of high pressure, turning down the thermostat could stop the leak, and that a properly sized and charged expansion tank is the solution. Cooler water expands less, so the pressure peak is lower. Do not go below a safe setting to chase a drip: our <?php echo hwm_link( 'water-heater-temperature-setting', 'temperature setting guide' ); // phpcs:ignore ?> explains the trade-off with bacteria.</p>
+
 <h2>Thermal expansion: the drip that comes after a hot shower</h2>
 <p>Water grows when it is heated, and in a closed system it has nowhere to go. A <?php echo $hwm_v( 'heater' ); // phpcs:ignore ?>-gallon tank heated from 40 °F to 120 °F grows about <?php echo $hwm_v( 'exp120' ); // phpcs:ignore ?>% (<?php echo $hwm_v( 'exp120Gal' ); // phpcs:ignore ?> gallon), and about <?php echo $hwm_v( 'exp140' ); // phpcs:ignore ?>% at 140 °F. A. O. Smith explains why that is now the norm: federal law requires backflow preventers and check valves that stop water from flowing back into the public system, often hidden inside the water meter, so most plumbing systems are now "closed". With no room to expand, pressure climbs until the relief valve lets some water out.</p>
 <p>A thermal expansion tank gives it somewhere to go. A. O. Smith recommends a pressurized, properly sized expansion tank in almost all homes, with its air charge set to match the home's water pressure and never above <?php echo $hwm_s( 'tp.expTankPrechargeMaxPsi' ); // phpcs:ignore ?> psi. New tanks come pre-charged to about <?php echo $hwm_s( 'tp.expTankPrechargeMinPsi' ); // phpcs:ignore ?> psi, so an expansion tank that was never adjusted can be the reason a relief valve still drips. Size one here:</p>
@@ -89,7 +124,7 @@ hwm_part( 'calculator', array( 'tool' => 'water-heater-expansion-tank-size', 'in
 <p>The part is cheap. Water heater T&amp;P valves at The Home Depot listed for $<?php echo $hwm_s( 'tp.priceLow' ); // phpcs:ignore ?> to $<?php echo $hwm_s( 'tp.priceHigh' ); // phpcs:ignore ?> on <?php echo esc_html( (string) hwm_raw( $hwm_f, 'references.hd-tp-valves.checked' ) ); ?>, depending on brand and shank length. Most of the bill is the visit and the labor, which varies by area; we do not publish a labor figure for this job because we found no source we trust for it. The fix you need may also be a pressure-reducing valve or an expansion tank rather than a valve. If you get a quote and the heater is old, the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?> tells you whether the repair is worth it.</p>
 
 <h3>Is an old water heater worth a new valve?</h3>
-<p>Check its age first. The serial number on the rating plate gives the build date: decode it on our <?php echo hwm_link( 'ao-smith-water-heater-age', 'A. O. Smith' ); // phpcs:ignore ?>, <?php echo hwm_link( 'state-water-heater-age', 'State' ); // phpcs:ignore ?>, <?php echo hwm_link( 'bradford-white-water-heater-age', 'Bradford White' ); // phpcs:ignore ?> or <?php echo hwm_link( 'rheem-water-heater-age', 'Rheem' ); // phpcs:ignore ?> age pages, or with the <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?> for other brands. A tank near the end of its expected life (see <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?>) may not be worth a service call, and the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?> weighs the quote against that age.</p>
+<p>Check its age first. The serial number on the rating plate gives the build date: decode it on our <?php echo hwm_link( 'ao-smith-water-heater-age', 'A. O. Smith' ); // phpcs:ignore ?>, <?php echo hwm_link( 'state-water-heater-age', 'State' ); // phpcs:ignore ?>, <?php echo hwm_link( 'bradford-white-water-heater-age', 'Bradford White' ); // phpcs:ignore ?>, <?php echo hwm_link( 'whirlpool-water-heater-age', 'Whirlpool' ); // phpcs:ignore ?> or <?php echo hwm_link( 'rheem-water-heater-age', 'Rheem' ); // phpcs:ignore ?> age pages, or with the <?php echo hwm_link( 'water-heater-age-calculator', 'water heater age calculator' ); // phpcs:ignore ?> for other brands. A tank near the end of its expected life (see <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?>) may not be worth a service call, and the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?> weighs the quote against that age.</p>
 
 <h2>Relief valve discharge pipe rules</h2>
 <p>A leak you can see is a good thing: the pipe is meant to show you. A. O. Smith's manual and Watts' tag set out how it must run:</p>
@@ -138,8 +173,8 @@ $faq = array(
 		'a' => 'A drip is a warning, not an emergency, but do not ignore it or plug it. A lot of very hot water pouring out means the tank is overheating: turn the gas control or breaker off and call a qualified person, as A. O. Smith advises. Never cap the valve or its pipe.',
 	),
 	array(
-		'q' => 'How often should I test my water heater relief valve?',
-		'a' => 'At least once a year, by lifting the test lever as the label on the valve describes. A. O. Smith and Watts both say so. Watts also asks for an inspection by a licensed plumbing contractor at least every ' . hwm_value( 'safety', 'tp.inspectEveryYears' ) . ' years. If no water flows during a test, turn the heater off and call a plumber.',
+		'q' => 'Why does my water heater relief valve leak at night?',
+		'a' => 'Often because water pressure is highest at night. A. O. Smith tells owners to measure the highest pressure over 24 hours for that reason. A heater reheating after evening use adds thermal expansion. Above ' . hwm_value( 'safety', 'tp.codeMaxPsi' ) . ' psi is too high; an expansion tank and a pressure-reducing valve are the usual fixes.',
 	),
 	array(
 		'q' => 'At what pressure does a water heater relief valve open?',
@@ -163,8 +198,9 @@ $faq = array(
 	),
 );
 $sources = array(
-	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Gas Water Heater Use & Care Guide (100400765): relief valve, water pressure, expansion tank, troubleshooting', 'url' => $hwm_r( 'aos-gas-manual' ), 'accessed' => '2026-11-13' ),
-	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248)', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-11-13' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Gas Water Heater Use & Care Guide (100400765): relief valve, water pressure, expansion tank, troubleshooting', 'url' => $hwm_r( 'aos-gas-manual' ), 'accessed' => '2026-12-22' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248)', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-12-22' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Water heater leaking: causes and fixes (adjusting the T&P valve)', 'url' => (string) hwm_raw( 'troubleshooting', 'references.aos-leak-guide.sourceUrl' ), 'accessed' => '2026-12-22' ),
 	array( 'publisher' => 'Watts Regulator Co.', 'title' => 'Temperature and pressure relief valve warning tag', 'url' => $hwm_r( 'watts-tag' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'Watts', 'title' => 'Series 1L, 1XL, 10L, 100XL temperature and pressure relief valves: specification sheet', 'url' => $hwm_r( 'watts-spec' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'U.S. Consumer Product Safety Commission', 'title' => 'Avoiding Tap Water Scalds (Publication 5098)', 'url' => $hwm_r( 'cpsc-scald' ), 'accessed' => '2026-11-13' ),

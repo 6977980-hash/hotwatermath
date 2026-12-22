@@ -78,7 +78,7 @@
       "subtitle": "Formulas, data sources, cross-checks against manufacturer sizing guides, update schedule and limitations.",
       "quickAnswer": "Every calculator uses published physics and sourced data files, never guesses. This page lists each formula, each source, and how our results compare with manufacturer sizing guides.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05"
+      "dateModified": "2026-12-22"
     },
     {
       "slug": "editorial-policy",
@@ -518,7 +518,7 @@
         "bradford white date code"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -544,7 +544,7 @@
         "a.o. smith serial number date"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -570,7 +570,7 @@
         "how old is my rheem water heater"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -596,7 +596,7 @@
         "state industries serial number"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -623,7 +623,7 @@
         "whirlpool water heater warranty"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -650,7 +650,7 @@
         "how old is my american water heater"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -695,7 +695,7 @@
         "navien serial number date code"
       ],
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "scripts": [
         "age"
       ],
@@ -829,7 +829,7 @@
       "phase": "6b",
       "group": "Troubleshooting & Care",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "title": "Water Heater Reset Button",
       "problemLabel": "Reset button keeps tripping",
       "summary": "Where the reset button is, how to press it safely, and why it keeps tripping.",
@@ -839,6 +839,7 @@
       "subtitle": "What the red button on an electric water heater does, how to press it safely, and what repeated tripping means.",
       "quickAnswer": "The reset button is a red safety switch behind the upper panel of an electric water heater that cuts power when the water overheats. Press it only with the breaker off; if it trips again, a part has failed.",
       "scripts": [
+        "diagnoser",
         "repair-replace"
       ],
       "keywords": [
@@ -971,7 +972,7 @@
       "phase": "6d",
       "group": "Troubleshooting & Care",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-22",
       "title": "Water Heater Pressure Relief Valve Leaking",
       "problemLabel": "Relief valve leaking",
       "summary": "Why the temperature and pressure relief valve drips or gushes, the pressure numbers that matter, and when the valve needs replacing.",
@@ -981,6 +982,7 @@
       "subtitle": "Why the T&P valve drips or gushes, the pressure numbers to check, and when the valve itself has failed.",
       "quickAnswer": "A small drip usually means your water pressure is too high or the home needs a thermal expansion tank. Hot water pouring out means the tank is overheating: turn the heater off and call a qualified person.",
       "scripts": [
+        "diagnoser",
         "expansion-tank"
       ],
       "keywords": [
@@ -1000,7 +1002,7 @@
       "phase": "6d",
       "group": "Troubleshooting & Care",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-22",
       "title": "Water Heater Element Replacement",
       "problemLabel": "Heating element failed",
       "summary": "Signs of a bad heating element, what a good one reads in ohms, what parts cost, and the manufacturer's replacement steps.",
@@ -1010,6 +1012,7 @@
       "subtitle": "Which element failed, what a good one reads, what parts cost, and what the manual says to do.",
       "quickAnswer": "A failed lower element leaves you with some hot water that runs out fast; a failed upper element usually means none. Elements cost about $9 to $60, and the tank must be full before power goes back on.",
       "scripts": [
+        "element-check",
         "repair-replace"
       ],
       "keywords": [

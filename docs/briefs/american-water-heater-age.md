@@ -31,3 +31,6 @@ Decoder preset to American with named sources and a test table; the three-compan
 **Sources verified (opened 2026-11-13):** CPSC 2018 recall (American listed; digits = year and week; data plate next to the gas control valve/thermostat); Energy Trust PDF (American row, 9746 example, brand list incl. Ace, Tru-Test, Master Plumber; "currently only manufactures American, American ProLine, PremierPlus, U.S. Craftmaster and Whirlpool"); ACHR News 2006; americanwaterheater.com sitemap (G61-50T40, G62-40T34, E6N-30L "6-year warranty"; G101-50T40, G102-40T34, E10N-40L "10-year warranty"); InspectApedia (opened with a browser fetch; 9950123040 = 1999 week 50; older sequential serials; American Appliance A + year/week); building-center American (Johnson City TN plate note, A. O. Smith April 2006) and American Standard (J21-…, 21-character heat pump serial, separate company).
 
 **Uncertain:** American Appliance code rests on InspectApedia moderator guesses; labelled third party and uncertain. American runs no public age lookup that we found.
+
+## Update 2026-12-22 (GSC push)
+Added "age by serial number" table (where the year digits sit, computed from the page's own decoder pattern; a test checks it against the decoder) and the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.

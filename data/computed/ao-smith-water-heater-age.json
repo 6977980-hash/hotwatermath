@@ -683,7 +683,7 @@
   ],
   "tables": {
     "ageByYear": {
-      "caption": "A. O. Smith serial start, build year and age (as of November 2026, mid-year build assumed)",
+      "caption": "A. O. Smith serial year code, build year and age (as of November 2026, mid-year build assumed)",
       "columns": [
         {
           "key": "start",

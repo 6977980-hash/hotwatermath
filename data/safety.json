@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "A. O. Smith Residential Gas Water Heater Use & Care Guide (100400765) and Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248); U.S. CPSC Publication 5098; CDC Legionella control guidance; DOE FEMP; Watts relief valve warning tag and Series 100XL specification sheet; The Home Depot listing prices; ICC 2021 IFGC Chapter 4 and 2021 IRC Part VIII (restating the NEC); Rheem gas piping brochure, GG Series manual and RETEX spec sheet; Rinnai TB-111 and professional FAQ; Stiebel Eltron Tempra specifications; A. O. Smith Signature 100 manual and pilot light guide",
+    "source": "A. O. Smith Residential Gas Water Heater Use & Care Guide (100400765) and Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248); U.S. CPSC Publication 5098; CDC Legionella control guidance; DOE FEMP; Watts relief valve warning tag and Series 100XL specification sheet; The Home Depot listing prices; ICC 2021 IFGC Chapter 4 and 2021 IRC Part VIII (restating the NEC); Rheem gas piping brochure, GG Series manual and RETEX spec sheet; Rinnai TB-111 and professional FAQ; Stiebel Eltron Tempra specifications; A. O. Smith Signature 100 manual and pilot light guide; Bradford White residential electric service manual 238-51544-00D",
     "sourceUrl": "https://assets.hotwater.com/damroot/Original/10017/100400765.pdf",
     "sourceDate": "2026-11-13",
     "notes": "Facts used by the Phase 6d safety pages: water heater temperature setting, the temperature and pressure (T&P) relief valve, heating element replacement, gas line size for a tankless water heater, tankless electrical requirements and a pilot light that will not stay lit. Code text (IFGC, IRC) is copyrighted: only the rows and sentences a page needs are quoted, with section or table number and edition. Every figure is quoted from the reference named in its record; every reference was opened on its 'checked' date and the quoted text was read in the document itself. Parts prices are retailer listing prices on that date and change often. Nothing here is our own measurement or advice of our own."
@@ -365,6 +365,19 @@
         "Gas Control Thermostat (NG): $159.99",
         "Natural Gas Control Replacement Kit: $388.37"
       ]
+    },
+    "bw-service-manual": {
+      "publisher": "Bradford White",
+      "title": "Residential Electric Water Heaters Service Manual (238-51544-00D, rev. 5/22), for qualified service providers",
+      "sourceUrl": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents4/Bradford_White_238-51544-00_Current_Service_Manual_doc.pdf",
+      "checked": "2026-12-22",
+      "quotes": [
+        "Reading should be 12.8 ohms (±6%) for a 240 volt, 4500 watt element: [formula: Ohms = Volts² / Watts] A reading outside the range using the formula beyond (±6%), indicates a bad element and the element must be replaced.",
+        "[one meter probe on a screw] terminal of heating element and the other on the element flange (see figure 5). There should be no reading on the ohm meter. Any reading indicates a grounded element and the element must be replaced. Repeat this step for the other screw terminal.",
+        "An element with a short circuit to ground will in most cases cause the circuit breaker in the service panel to open or shut off. In some cases, there may not be enough current draw for the circuit breaker to open. This will allow the heating element to be in continuous operation resulting in over heated water, limited only by the ECO or Energy Cut Out. Repeated actuation of the ECO is usually the result of a grounded element.",
+        "It is important that the entire back surface of the thermostat is in full contact or flush with the tank. Improperly mounted thermostat will lead to improper water heater operation.",
+        "SERVICE MANUAL (To be performed ONLY by qualified service providers)"
+      ]
     }
   },
   "temp": {
@@ -447,7 +460,9 @@
         "watts": 2000
       }
     ],
-    "ratingsSource": "Element ratings sold for residential water heaters (The Home Depot listings, 2026-11-13); the right one for your heater is the voltage and wattage on its data plate (A. O. Smith)"
+    "ratingsSource": "Element ratings sold for residential water heaters (The Home Depot listings, 2026-11-13); the right one for your heater is the voltage and wattage on its data plate (A. O. Smith)",
+    "bwTolerance": 0.06,
+    "bwTolerancePct": 6
   },
   "tables": {
     "scald": {

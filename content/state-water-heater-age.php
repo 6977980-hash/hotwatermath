@@ -115,6 +115,8 @@ hwm_part(
 <p>We could not find a lifespan figure that State publishes for its own tanks. Its parent company, A. O. Smith, says traditional tanks last <?php echo esc_html( $hwm_mv['tankLow'] . ' to ' . $hwm_mv['tankHigh'] ); ?> years, and Department of Energy survey data gives a typical storage tank <?php echo $hwm_l( 'types.gas_tank.typical' ); // phpcs:ignore ?> years, with most lasting <?php echo $hwm_l( 'types.gas_tank.low' ); // phpcs:ignore ?> to <?php echo $hwm_l( 'types.gas_tank.high' ); // phpcs:ignore ?>. The calculator uses the DOE figures.</p>
 <p>Water quality moves that number more than the brand does. See <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?> for what shortens a tank's life and what you can do about it.</p>
 
+<?php hwm_part( 'brand-age-links', array( 'current' => 'state-water-heater-age' ) ); ?>
+
 <h2>Limitations</h2>
 <p>The two pre-<?php echo esc_html( $hwm_from ); ?> layouts come from independent decoders, not from State, and a serial that fits neither may belong to a format we have not confirmed. Week codes give a month that can be off by one near a boundary. State's commercial products may follow other rules. Expected life is a DOE average, and our adjustments for water and maintenance are editorial assumptions described on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#water-heater-age-calculator' ); ?>">our methodology page</a>.</p>
 <?php hwm_part( 'heater-care-links', array( 'brand' => 'state', 'brandLabel' => 'State' ) ); ?>

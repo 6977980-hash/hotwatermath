@@ -34,3 +34,6 @@ Decoder built from the CPSC rule with the recall ranges as test cases, both layo
 
 ## Rinnai (not built)
 Searched "rinnai serial number lookup manufacture date" (2026-11-13): no Rinnai or government source for the date code; third-party guides contradict each other (YYMM digits vs letter year/month from 2009). Per CLAUDE §0.5 and the Phase 2 decision, no Rinnai page until a primary source is found.
+
+## Update 2026-12-22 (GSC push)
+Added "age by serial number" table (where the year digits sit, computed from the page's own decoder pattern; a test checks it against the decoder) and the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.
