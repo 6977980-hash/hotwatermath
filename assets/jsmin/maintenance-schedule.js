@@ -13,7 +13,7 @@ export function toSchedule(v) {
 export function describe(v, cfg, asOf) {
 	const bad = checkLimits({ installYear: v.installYear, lastYear: v.lastYear }, cfg.limits);
 	if (!bad.length && Number.isInteger(v.installYear) && v.installYear > asOf.getUTCFullYear()) bad.push({ name: 'installYear', label: 'Year installed', message: 'Year installed is in the future.' });
-	const ym = (y, m) => y * 12 + (m || 1) - 1;
+	const ym = (y, m) => Number(y) * 12 + (Number(m) || 1) - 1;
 	const now = ym(asOf.getUTCFullYear(), asOf.getUTCMonth() + 1);
 	if (!bad.length && ym(v.installYear, v.installMonth) > now) bad.push({ name: 'installMonth', label: 'Month installed', message: 'The install month is in the future.' });
 	if (!bad.length && Number.isInteger(v.lastYear) && ym(v.lastYear, v.lastMonth) > now) bad.push({ name: 'lastYear', label: 'Last service date', message: `The last service (${month(toSchedule(v).lastService)}) is in the future. Enter the last one already done, or leave the year blank.` });

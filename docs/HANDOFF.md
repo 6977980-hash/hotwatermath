@@ -4,7 +4,7 @@
 
 ## Current State
 
-**Last completed work (2026-12-22, third):** Phase 2 post-fix audit fixes (owner OK), style 0.25.2. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-phase2-postfix/verification.md`.
+**Last completed work (2026-12-22, third):** Phase 2 post-fix audit fixes (owner OK), style 0.25.3. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-phase2-postfix/verification.md`.
 - Recall lookup: `serialFormat` per recall in `data/recalls.json`; `formulas.serialStatus` gives in / out / short / unknown. Only a readable serial can be "outside the range"; short or unreadable ones stay a possible match. New serial-limited recalls need a sourced `serialFormat` (none = never "outside").
 - Maintenance schedule: install and last service are checked by month and year; formula lines use each row's `basis`.
 - Tankless vs tank: the wording follows cash spent and value left; no change to the figures. Tests at 13, 14, 20, 21 years.
@@ -95,3 +95,4 @@
 - 2026-12-22 — GSC audit #4 site work — relief valve leak diagnoser, reset trip checker, element ohm checker (on existing pages), age-by-serial tables and sibling links on brand age pages (style 0.25.0).
 - 2026-12-22 — Audit cross-check fixes — California prices include required code items, tankless electric mode and low-setting fixes, cash-first ownership headline, exact FHR and UEF digits, home card groups (style 0.25.1).
 - 2026-12-22 — Phase 2 post-fix audit fixes — recall serial status (in/out/short/unknown), month-level maintenance dates, ownership wording by cash and value left, two input notes, stale dateModified corrected (style 0.25.2).
+- 2026-12-22 — Live fix — maintenance schedule rejected valid dates for a few minutes after 0.25.2: form month selects are text, so `y * 12 + m` joined them. Fixed, tests now pass months as text (style 0.25.3).

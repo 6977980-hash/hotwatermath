@@ -148,7 +148,10 @@ test('maintenance: dates are checked by month and year', () => {
 	assert.match(ms1(2023, 4, 2027, 3).explain, /March 2027\) is in the future/);
 	assert.match(ms1(2026, 12, 2026, 3).explain, /March 2026\) is before the install \(December 2026\)/);
 	assert.equal(describeMs({ type: 'gas_tank', installYear: 2026, installMonth: 11, water: 'normal', lastYear: null, lastMonth: 1 }, ms, new Date(Date.UTC(2026, 9, 5))).status, 'bad');
-	for (const v of [[2026, 3, 2026, 3], [2023, 4, 2026, 12], [2026, 12, null, 1]]) assert.notEqual(ms1(...v).result, null, String(v));
+	// The browser passes the month selects as text; both forms must work.
+	for (const v of [[2026, 3, 2026, 3], [2023, 4, 2026, 12], [2026, 12, null, 1], [2023, '4', 2026, '3'], [2026, '12', null, '1'], [2025, '10', 2025, '11']]) assert.notEqual(ms1(...v).result, null, String(v));
+	assert.equal(ms1(2023, '4', 2027, '3').result, null);
+	assert.equal(ms1(2025, '10', 2025, '9').result, null);
 });
 
 test('maintenance: the formula names the date each task was counted from', () => {
