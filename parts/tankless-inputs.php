@@ -98,7 +98,7 @@ uasort( $hwm_states, static fn( $a, $b ) => strcmp( (string) $a['name'], (string
 		<input id="tk-setpoint" name="setpoint" type="text" inputmode="decimal" value="<?php echo esc_attr( $hwm_set ); ?>" autocomplete="off">
 	</div>
 	<div class="field" data-field="efficiency">
-		<label for="tk-efficiency">Gas efficiency (UEF) <span class="hint">Assumed <?php echo esc_html( hwm_value( $hwm_c, 'client.gasEfficiency.condensing', 2 ) ); ?> (condensing, ENERGY STAR median). Non-condensing units can be as low as <?php echo esc_html( hwm_value( $hwm_c, 'client.gasEfficiency.nonCondensing', 2 ) ); ?>.</span></label>
+		<label for="tk-efficiency">Gas efficiency (UEF) <span class="hint">Assumed <?php echo esc_html( hwm_value( $hwm_c, 'client.gasEfficiency.condensing', 2 ) ); ?> (condensing, ENERGY STAR median). Non-condensing units can be as low as <?php echo esc_html( hwm_value( $hwm_c, 'client.gasEfficiency.nonCondensing', 2 ) ); ?>. We use UEF as a close stand-in for full-flow efficiency; check the maker's GPM chart before you buy.</span></label>
 		<input id="tk-efficiency" name="efficiency" type="text" inputmode="decimal" value="<?php echo esc_attr( hwm_value( $hwm_c, 'defaultInputs.efficiency' ) ); ?>" autocomplete="off">
 	</div>
 </details>

@@ -227,7 +227,7 @@ function hwm_handle_signup(): void {
 			'installMonth' => hwm_post_int( 'installMonth', 1, 12 ) ?? 1,
 			'water'        => hwm_post( 'water', hwm_list_options( 'water' ) ),
 		);
-		if ( '' === $profile['type'] || null === $profile['installYear'] || '' === $profile['water'] ) {
+		if ( '' === $profile['type'] || null === $profile['installYear'] || '' === $profile['water'] || ( $profile['installYear'] === $year && $profile['installMonth'] > (int) gmdate( 'n' ) ) ) {
 			hwm_form_reply( false, 'invalid', hwm_list_messages()['invalid'] );
 		}
 	}

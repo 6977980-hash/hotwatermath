@@ -96,3 +96,66 @@ test('maintenance describe(): future install year and last service before instal
 	assert.equal(ok.status, 'ok');
 	assert.match(ok.headline, /^Next: /);
 });
+
+/* ---------- 2026-12-22: unreadable serials, month-level dates, ownership wording ---------- */
+
+test('recall: only a readable serial can be outside the range; short and unknown ones stay possible', () => {
+	const rheem = (serial) => describeRl({ brand: 'rheem', model: 'XE50T12EC55U0', serial, madeYear: null }, rl);
+	for (const s of ['Q231412345', 'A051512345']) assert.equal(rheem(s).statusLabel, 'Recall match', s);
+	for (const s of ['Q231612345', 'Q2517A12345', 'Q531512345']) assert.equal(rheem(s).statusLabel, 'Outside the recalled range', s);
+	for (const s of ['Q', 'Q23', 'Q-231', 'abc']) assert.equal(rheem(s).statusLabel, 'Serial incomplete', s);
+	for (const s of ['INVALID', '12345', 'Q9914', 'Q5314123', 'Q0014123', '0231612345']) assert.equal(rheem(s).statusLabel, 'Serial not recognized', s);
+	assert.equal(rheem('').statusLabel, 'Possible match');
+	assert.equal(rheem('INVALID').status, 'warn');
+	assert.match(rheem('INVALID').headline, /^Check the serial: your model is in a recall/);
+});
+
+test('recall: every other serial-limited recall treats INVALID as unreadable, never as outside', () => {
+	for (const r of recalls.filter((x) => x.serialRules.length)) {
+		assert.notEqual(F.serialStatus('INVALID', r), 'out', r.id);
+		assert.equal(F.serialStatus('', r), null, r.id);
+		for (const x of r.serialRules.filter((y) => y.from)) assert.equal(F.serialStatus(`${x.from}A12345`, r), 'in', r.id);
+		if (r.serialFormat) for (const x of r.serialFormat.shapes) assert.ok(new RegExp(x.re), r.id);
+	}
+	const st = (id, s) => F.serialStatus(s, recalls.find((x) => x.id === id));
+	assert.equal(st('19030', '1810A123456'), 'out');
+	assert.equal(st('19030', '1810123456789'), 'out');
+	assert.equal(st('19030', '1860A123456'), 'unknown'); // week 60
+	assert.equal(st('08241', 'L06A071460'), 'out');
+	assert.equal(st('08241', 'ML07A071460'), 'unknown'); // reads November 2007 behind a factory letter
+	assert.equal(st('06002', 'MG04A123456'), 'unknown'); // reads July 2004, inside the build span
+	assert.equal(st('06002', '0427123456'), 'unknown'); // reads 2004, inside the build span
+	assert.equal(st('06002', 'H06A123456'), 'out');
+	assert.equal(st('03156', '0304507826'), 'out');
+	assert.equal(st('03156', '030450'), 'short');
+	assert.equal(st('02553', 'ZA1234567'), 'out');
+	assert.equal(st('15107', 'B712345'), 'unknown'); // no sourced Giant layout: never outside
+});
+
+test('recall: an unreadable serial does not hide a brand-wide recall that fits the year made', () => {
+	const v = { brand: 'ao-smith', model: 'GCR-50', madeYear: 2014 };
+	assert.equal(describeRl({ ...v, serial: 'INVALID' }, rl).statusLabel, 'Possible match');
+	assert.equal(describeRl({ ...v, serial: '1701A00000' }, rl).statusLabel, 'No match');
+	const n = describeRl({ ...v, madeYear: null, serial: 'INVALID' }, rl);
+	assert.equal(n.status, 'warn');
+	assert.match(n.explain, /were not ruled out/);
+	assert.equal(describeRl({ ...v, madeYear: null, serial: '' }, rl).status, 'ok');
+});
+
+test('maintenance: dates are checked by month and year', () => {
+	const asOf = new Date(Date.UTC(2026, 11, 22));
+	const ms1 = (iy, im, ly, lm) => describeMs({ type: 'gas_tank', installYear: iy, installMonth: im, water: 'normal', lastYear: ly, lastMonth: lm }, ms, asOf);
+	assert.match(ms1(2023, 4, 2027, 3).explain, /March 2027\) is in the future/);
+	assert.match(ms1(2026, 12, 2026, 3).explain, /March 2026\) is before the install \(December 2026\)/);
+	assert.equal(describeMs({ type: 'gas_tank', installYear: 2026, installMonth: 11, water: 'normal', lastYear: null, lastMonth: 1 }, ms, new Date(Date.UTC(2026, 9, 5))).status, 'bad');
+	for (const v of [[2026, 3, 2026, 3], [2023, 4, 2026, 12], [2026, 12, null, 1]]) assert.notEqual(ms1(...v).result, null, String(v));
+});
+
+test('maintenance: the formula names the date each task was counted from', () => {
+	const r = describeMs({ type: 'gas_tank', installYear: 2023, installMonth: 4, water: 'normal', lastYear: 2026, lastMonth: 3 }, ms, new Date(Date.UTC(2026, 11, 22)));
+	const line = (id) => r.formula.split('\n').find((l) => l.startsWith(`${ms.tasks.find((t) => t.id === id).label}:`));
+	assert.match(line('flush'), /last service \+ 12 months = March 2027/);
+	assert.match(line('tpPro'), /install \+ 60 months = April 2028/);
+	const rows = F.maintenanceSchedule({ type: 'gas_tank', installed: new Date(Date.UTC(2026, 11, 15)), lastService: new Date(Date.UTC(2026, 2, 15)) }, ms, new Date(Date.UTC(2026, 11, 22)));
+	assert.ok(rows.every((x) => x.basis === 'install'));
+});

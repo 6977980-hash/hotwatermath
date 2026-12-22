@@ -4,7 +4,15 @@
 
 ## Current State
 
-**Last completed work (2026-12-22, second):** fixes from the cross-checked ChatGPT audit (owner OK), style 0.25.1. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-chatgpt-crosscheck/crosscheck.md`.
+**Last completed work (2026-12-22, third):** Phase 2 post-fix audit fixes (owner OK), style 0.25.2. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-phase2-postfix/verification.md`.
+- Recall lookup: `serialFormat` per recall in `data/recalls.json`; `formulas.serialStatus` gives in / out / short / unknown. Only a readable serial can be "outside the range"; short or unreadable ones stay a possible match. New serial-limited recalls need a sourced `serialFormat` (none = never "outside").
+- Maintenance schedule: install and last service are checked by month and year; formula lines use each row's `basis`.
+- Tankless vs tank: the wording follows cash spent and value left; no change to the figures. Tests at 13, 14, 20, 21 years.
+- One-line notes under the expansion tank maximum pressure and the tankless UEF inputs. `dateModified` corrected on 7 older pages; `validate-data` warns when content is newer than its date.
+- Not done (optional): separate service dates per task (finding 7). Open question: recall 16177 A0515/A1015–A1615 serials apply to the M models only; we also match them on T models (over-warns).
+- Verified before deploy: `npm test` 147/147, `validate-data` OK (2 expected date warnings: flush and anode pages, markup-only change).
+
+**Earlier the same day (second):** fixes from the cross-checked ChatGPT audit (owner OK), style 0.25.1. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-chatgpt-crosscheck/crosscheck.md`.
 - California page: every price includes the code items its law requires (`presetExtra` in `data/state-pages.json`; computed `figures.codeAdd`). The 50-state tables stay like for like, with a note; the cost calculator reminds California users to tick code items (`client.required`).
 - Tankless tool: hidden gas efficiency no longer breaks the electric mode comparison; warning when the setting is below the shower temperature. Family-of-4 table shows hot GPM per state.
 - Tankless vs tank headline leads with cash spent, then the total after value left.
@@ -86,3 +94,4 @@
 - 2026-12-06 — ZIP water map live — owner OK; /water-hardness-by-zip-code/ flipped to live, maintenance schedule now links to it from the ZIP result (style 0.24.4).
 - 2026-12-22 — GSC audit #4 site work — relief valve leak diagnoser, reset trip checker, element ohm checker (on existing pages), age-by-serial tables and sibling links on brand age pages (style 0.25.0).
 - 2026-12-22 — Audit cross-check fixes — California prices include required code items, tankless electric mode and low-setting fixes, cash-first ownership headline, exact FHR and UEF digits, home card groups (style 0.25.1).
+- 2026-12-22 — Phase 2 post-fix audit fixes — recall serial status (in/out/short/unknown), month-level maintenance dates, ownership wording by cash and value left, two input notes, stale dateModified corrected (style 0.25.2).

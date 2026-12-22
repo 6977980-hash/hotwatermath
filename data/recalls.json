@@ -3,7 +3,7 @@
     "source": "U.S. Consumer Product Safety Commission (CPSC) recall database, SaferProducts.gov Recall REST web service",
     "sourceUrl": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
     "sourceDate": "2026-11-21",
-    "notes": "Residential water heater recalls (and recalled water heater gas controls) announced by CPSC from 2001 to the date above, picked from the full CPSC recall list by searching every record for \"water heater\" or \"tankless\" and dropping boilers, pool and spa heaters, kettles, immersion heaters and general warnings. title, date, url, units, hazard, remedy and contact are copied verbatim from the CPSC record; brands, type, product, models, prefixes, brandWide, component, which and serialRules are our reading of the notice text (the CPSC record has no structured model field for these). scripts/fetch-recalls.mjs re-reads the CPSC service, fails when a verbatim field changed, and lists new water heater recalls to add. Recalls before 2001 are left out: any heater from then is past every typical lifespan in data/lifespans.json. builtYears (brand-wide and component recalls only) is the span of build or sale years the notice gives; a heater made outside it is not matched. allModels: the notice covers every model of the brand. meta.excluded lists CPSC records that mention a water heater but are not residential water heater recalls (boilers, pool and spa heaters, camping showers, diving gear, commercial relief valves, immersion heaters, junction boxes, showerhead heaters, warnings); fetch-recalls does not list them again.",
+    "notes": "Residential water heater recalls (and recalled water heater gas controls) announced by CPSC from 2001 to the date above, picked from the full CPSC recall list by searching every record for \"water heater\" or \"tankless\" and dropping boilers, pool and spa heaters, kettles, immersion heaters and general warnings. title, date, url, units, hazard, remedy and contact are copied verbatim from the CPSC record; brands, type, product, models, prefixes, brandWide, component, which and serialRules are our reading of the notice text (the CPSC record has no structured model field for these). scripts/fetch-recalls.mjs re-reads the CPSC service, fails when a verbatim field changed, and lists new water heater recalls to add. Recalls before 2001 are left out: any heater from then is past every typical lifespan in data/lifespans.json. builtYears (brand-wide and component recalls only) is the span of build or sale years the notice gives; a heater made outside it is not matched. allModels: the notice covers every model of the brand. meta.excluded lists CPSC records that mention a water heater but are not residential water heater recalls (boilers, pool and spa heaters, camping showers, diving gear, commercial relief valves, immersion heaters, junction boxes, showerhead heaters, warnings); fetch-recalls does not list them again. serialFormat: what a readable serial looks like for that recall. Only a serial with one of these shapes can be called outside the range; a shorter one is incomplete and any other is not recognized, and both stay a possible match. A recall with serialRules but no serialFormat (15107, Giant) never gives an outside result, because we have no source for the maker's serial layout.",
     "excluded": [
       "27013",
       "26777",
@@ -190,6 +190,21 @@
           "note": "build date July 9 to October 14, 2018 in the serial"
         }
       ],
+      "serialFormat": {
+        "minLength": 8,
+        "shapes": [
+          {
+            "re": "^\\d{4}[A-Z0-9]?\\d{2}[1-9XYZ](0[1-9]|[12]\\d|3[01])",
+            "note": "4 digits, sometimes one more character, then year (2 digits), month (1 to 9, X, Y, Z) and day"
+          },
+          {
+            "re": "^\\d{4}20[01]\\d(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])",
+            "note": "older tag: 4 digits, then the full date"
+          }
+        ],
+        "source": "CPSC recall 19057 (date code 18709 to 18X14); Navien layouts in data/serial-formats.json",
+        "sourceUrl": "https://www.cpsc.gov/Recalls/2019/Navien-Recalls-Tankless-Water-Heaters-and-Boilers-Due-to-Risk-of-Carbon-Monoxide-Poisoning"
+      },
       "units": "About 3,400",
       "hazard": "A kit installed on the tankless water heaters and boilers to convert them from natural gas to propane can cause the unit to produce excessive amounts of carbon monoxide, posing a risk of carbon monoxide poisoning to consumers.",
       "remedy": "Consumers should immediately stop using the recalled water heaters and boilers that are using propane gas and contact Navien for a free replacement conversion kit. Consumers who continue use of the water heaters and boilers while awaiting repair, should have a working carbon monoxide alarm installed outside of sleeping areas in the home.",
@@ -220,6 +235,17 @@
           "note": "first four digits 1805 to 1809"
         }
       ],
+      "serialFormat": {
+        "minLength": 5,
+        "shapes": [
+          {
+            "re": "^\\d{2}(0[1-9]|[1-4]\\d|5[0-3])([A-Z]|\\d{9})",
+            "note": "year and week (4 digits), then a letter or nine digits"
+          }
+        ],
+        "source": "Serial layouts in data/serial-formats.json (A. O. Smith SAP notice, Energy Trust of Oregon, CPSC notices)",
+        "sourceUrl": "https://insider.energytrust.org/wp-content/uploads/CPF_Serial_Water_Heater.pdf"
+      },
       "units": "About 190",
       "hazard": "The water heater's flame arrestor can fail to work properly, posing a fire hazard.",
       "remedy": "Consumers should immediately turn off and stop using the recalled water heaters and contact A. O. Smith to arrange for a free repair.",
@@ -253,6 +279,25 @@
           "note": "first four digits 1115 to 1631"
         }
       ],
+      "serialFormat": {
+        "minLength": 5,
+        "shapes": [
+          {
+            "re": "^\\d{2}(0[1-9]|[1-4]\\d|5[0-3])([A-Z]|\\d{6})",
+            "note": "year and week (4 digits), then a letter or more digits"
+          },
+          {
+            "re": "^[A-HJ-M]\\d{2}",
+            "note": "before 2008: month letter, then 2-digit year"
+          },
+          {
+            "re": "^[A-Z][A-HJ-M]\\d{2}",
+            "note": "before 2008: factory letter, month letter, 2-digit year"
+          }
+        ],
+        "source": "Serial layouts in data/serial-formats.json (A. O. Smith SAP notice, Energy Trust of Oregon, CPSC notices)",
+        "sourceUrl": "https://insider.energytrust.org/wp-content/uploads/CPF_Serial_Water_Heater.pdf"
+      },
       "units": "About 616,000",
       "hazard": "The water heater's gas burner screen develops tears. The water heater's burner can then create excess radiant heat, posing a fire hazard if the water heater is installed directly on a wood or other combustible floor.",
       "remedy": "Consumers should immediately turn off and stop using the recalled water heaters and contact A. O. Smith to determine if a free repair is necessary.",
@@ -292,6 +337,17 @@
           "note": "A0515 or A1015 to A1615"
         }
       ],
+      "serialFormat": {
+        "minLength": 5,
+        "shapes": [
+          {
+            "re": "^[A-Z]((0[1-9]|[1-4]\\d|5[0-2])\\d{2}|53(?!14)\\d{2})",
+            "note": "letter, week (01 to 53), 2-digit year; week 53 of 2014 is not accepted as outside"
+          }
+        ],
+        "source": "Rheem/Ruud official age lookup (data/serial-formats.json); CPSC recall 16177",
+        "sourceUrl": "https://www.ruud.com/how-old-is-my-water-heater/"
+      },
       "units": "About 54,000",
       "hazard": "The control panel on the water heaters can overheat, posing fire and burn hazards.",
       "remedy": "Consumers should immediately turn off and stop using the recalled water heaters. Consumers should contact Rheem to request a free repair by a Rheem field technician.",
@@ -464,6 +520,25 @@
           "note": "serial starts L07A or M07A"
         }
       ],
+      "serialFormat": {
+        "minLength": 4,
+        "shapes": [
+          {
+            "re": "^(0[89]|[1-9]\\d)(0[1-9]|[1-4]\\d|5[0-3])([A-Z]|\\d{6})",
+            "note": "since 2008: year and week (4 digits), then a letter or more digits"
+          },
+          {
+            "re": "^[A-HJ-M]\\d{2}",
+            "note": "before 2008: month letter, then 2-digit year"
+          },
+          {
+            "re": "^[A-Z](?![LM]07)[A-HJ-M]\\d{2}",
+            "note": "factory letter, month letter, 2-digit year; not accepted as outside when it reads L07 or M07"
+          }
+        ],
+        "source": "Serial layouts in data/serial-formats.json (A. O. Smith SAP notice, Energy Trust of Oregon, CPSC notices)",
+        "sourceUrl": "https://insider.energytrust.org/wp-content/uploads/CPF_Serial_Water_Heater.pdf"
+      },
       "units": "About 1,500",
       "hazard": "The water heater's flue gas temperatures can exceed safe limits and produce excessive temperatures in the venting unit, posing a fire hazard. Also, the water heater's exhaust can leak into the surrounding room, posing a carbon monoxide hazard.",
       "remedy": "Consumers should immediately stop using the recalled water heater and contact A.O. Smith to arrange for a free repair.",
@@ -632,6 +707,25 @@
           "note": "built January 2004 to July 2005"
         }
       ],
+      "serialFormat": {
+        "minLength": 3,
+        "shapes": [
+          {
+            "re": "^(0[89]|[1-9]\\d)(0[1-9]|[1-4]\\d|5[0-3])([A-Z]|\\d{6})",
+            "note": "since 2008: year and week (4 digits), then a letter or more digits"
+          },
+          {
+            "re": "^[A-HJ-M]\\d{2}",
+            "note": "before 2008: month letter, then 2-digit year"
+          },
+          {
+            "re": "^[A-Z](?![A-HJ-M]04|[A-G]05)[A-HJ-M]\\d{2}",
+            "note": "factory letter, month letter, 2-digit year; not accepted as outside when it reads January 2004 to July 2005"
+          }
+        ],
+        "source": "Serial layouts in data/serial-formats.json (A. O. Smith SAP notice, Energy Trust of Oregon, CPSC notices)",
+        "sourceUrl": "https://insider.energytrust.org/wp-content/uploads/CPF_Serial_Water_Heater.pdf"
+      },
       "units": "About 5,000",
       "hazard": "The water heaters can accumulate soot on the burners, posing a fire hazard.",
       "remedy": "Contact A. O. Smith to arrange for installation of free repair.",
@@ -725,6 +819,17 @@
           "note": "serial 0202694162 to 0304507825"
         }
       ],
+      "serialFormat": {
+        "minLength": 10,
+        "shapes": [
+          {
+            "re": "^\\d{10}$",
+            "note": "10 digits, as printed in the notice"
+          }
+        ],
+        "source": "CPSC recall 03156",
+        "sourceUrl": "https://www.cpsc.gov/Recalls/2003/CPSC-Firms-Announce-Recall-of-GSW-Water-Heaters-With-SIT-Temperature-Controls-"
+      },
       "units": "13,000 (In addition, 140,000 units were sold in Canada)",
       "hazard": "A potential burn hazard from ignition flashback or an increase in tank water temperature.",
       "remedy": "When installing a GSW water heater with a SIT AC4 gas control valve in the identified group, or re-lighting the pilot light, the following instructions must be complied with: 1 - Make sure that the water heater contains cool water prior to lighting the pilot by opening a hot water faucet near your water heater and allowing the water to run for five minutes. Close the faucet. 2 - Turn the gas/temperature control knob clockwise to the maximum (VERY HOT) setting, and then slowly turn the knob back counterclockwise to the PILOT position, indicated by the yellow button. Listen for the main valve to close- this would be a popping or snapping sound. This sound is different from the clicking sound that the knob makes as you turn it. 3 - If you hear the popping sound then the valve is working properly. You should then read and follow the \"Installation and Operating Instructions\". If you do not hear the popping sound then do not attempt to light the pilot and replace the valve. 4 - If the unit has been stored or is being installed in a cold environment and the main valve does not close before the knob is turned back to the PILOT position, the gas control valve must be warmed up to a temperature above 32 degrees F or 0 degrees C. Once warmed up, repeat the procedure above. If the gas control valve does not close (popping sound), replace the valve. If the water is too hot or if the temperature and pressure valve opens, turn down the temperature using the temperature control. If the water remains too hot or the temperature and pressure relief valve continues to open, then replace the valve.",
@@ -760,6 +865,17 @@
           "note": "serial starts YD or YE"
         }
       ],
+      "serialFormat": {
+        "minLength": 3,
+        "shapes": [
+          {
+            "re": "^[A-HJ-NPSTW-Z][A-HJ-M]\\d",
+            "note": "year letter, month letter, then digits"
+          }
+        ],
+        "source": "Bradford White serial letters (data/serial-formats.json); CPSC recall 02553",
+        "sourceUrl": "https://www.bradfordwhite.com/my-water-heater/"
+      },
       "units": "1,220",
       "hazard": "The water heater may have been fitted with incorrectly made flue gas baffles. These baffles may affect fuel combustion, resulting in excessive carbon monoxide emissions, which can cause serious injuries and death.",
       "remedy": "Consumers who purchased one of these water heaters should immediately contact their installing contractor or call Bradford White Technical Support. Bradford White will confirm the status of the product. If involved, Bradford White will arrange for inspection (and replacement if necessary) of the flue baffle at no cost to the consumer.",
@@ -830,6 +946,17 @@
           "note": "serial starts 0124 to 0127"
         }
       ],
+      "serialFormat": {
+        "minLength": 5,
+        "shapes": [
+          {
+            "re": "^\\d{2}(0[1-9]|[1-4]\\d|5[0-3])([A-Z]|\\d{6})",
+            "note": "year and week (4 digits), then a letter or more digits"
+          }
+        ],
+        "source": "Serial layouts in data/serial-formats.json (A. O. Smith SAP notice, Energy Trust of Oregon, CPSC notices)",
+        "sourceUrl": "https://insider.energytrust.org/wp-content/uploads/CPF_Serial_Water_Heater.pdf"
+      },
       "units": "About 16,000",
       "hazard": "The burners could produce excess carbon monoxide (CO), posing a risk of CO poisoning to consumers.",
       "remedy": "Consumers should contact the American Water Heater Co. immediately, to arrange for a free repair.",

@@ -29,7 +29,12 @@ export function toSchedule(v) {
 export function describe(v, cfg, asOf) {
 	const bad = checkLimits({ installYear: v.installYear, lastYear: v.lastYear }, cfg.limits);
 	if (!bad.length && Number.isInteger(v.installYear) && v.installYear > asOf.getUTCFullYear()) bad.push({ name: 'installYear', label: 'Year installed', message: 'Year installed is in the future.' });
-	if (!bad.length && Number.isInteger(v.lastYear) && v.lastYear < v.installYear) bad.push({ name: 'lastYear', label: 'Last service year', message: 'The last service is before the install year; leave it blank if you are not sure.' });
+	// Month and year together: nothing may lie after the current month, and a service cannot come before the install.
+	const ym = (y, m) => y * 12 + (m || 1) - 1;
+	const now = ym(asOf.getUTCFullYear(), asOf.getUTCMonth() + 1);
+	if (!bad.length && ym(v.installYear, v.installMonth) > now) bad.push({ name: 'installMonth', label: 'Month installed', message: 'The install month is in the future.' });
+	if (!bad.length && Number.isInteger(v.lastYear) && ym(v.lastYear, v.lastMonth) > now) bad.push({ name: 'lastYear', label: 'Last service date', message: `The last service (${month(toSchedule(v).lastService)}) is in the future. Enter the last one already done, or leave the year blank.` });
+	if (!bad.length && Number.isInteger(v.lastYear) && ym(v.lastYear, v.lastMonth) < ym(v.installYear, v.installMonth)) bad.push({ name: 'lastYear', label: 'Last service date', message: `The last service (${month(toSchedule(v).lastService)}) is before the install (${month(toSchedule(v).installed)}). Check the month and year, or leave the year blank if you are not sure.` });
 	if (bad.length) return { ...invalidResult(bad), result: null };
 	const s = toSchedule(v);
 	const rows = maintenanceSchedule(s, cfg, asOf);
@@ -47,7 +52,7 @@ export function describe(v, cfg, asOf) {
 	const notes = [
 		hard ? 'On hard water A. O. Smith says to flush twice a year, so the flush comes every 6 months.' : '',
 		soft ? task('anode').softenedNote : '',
-		s.lastService ? 'Dates count from your last service (the 5-year professional valve check counts from install).' : 'With no last service date, each task counts from the install date; a task that was never done shows as overdue.',
+		rows.some((r) => r.basis === 'service') ? 'Dates count from your last service (the 5-year professional valve check counts from install).' : 'With no last service date, each task counts from the install date; a task that was never done shows as overdue.',
 	].filter(Boolean).join(' ');
 	const headline = overdue.length
 		? `${overdue.length} task${overdue.length > 1 ? 's are' : ' is'} overdue: ${overdue.map((r) => lc(r.label)).slice(0, 2).join(' and ')}${overdue.length > 2 ? ', and more' : ''}`
@@ -58,7 +63,7 @@ export function describe(v, cfg, asOf) {
 		...rows.map((r) => {
 			const t = task(r.id);
 			if (r.id === cfg.replacement.id) return `${r.label}: install + ${cfg.lifespans[v.type][cfg.replacement.lifespanKey]} years (low end of the DOE lifespan range) = ${month(r.due)}`;
-			const from = s.lastService && r.id !== 'tpPro' ? `last service + ${r.everyMonths} months` : `install + ${t.firstMonths} months`;
+			const from = r.basis === 'service' ? `last service + ${r.everyMonths} months` : `install + ${t.firstMonths} months`;
 			return `${r.label}: ${from} = ${month(r.due)} (${t.publisher || 'maker'}: every ${r.everyMonths} months)`;
 		}),
 	].join('\n');

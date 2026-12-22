@@ -24,7 +24,7 @@ $hwm_d  = (array) ( $hwm_cl['defaults'] ?? array() );
 		<input id="et-supply" name="supply" type="text" inputmode="decimal" maxlength="3" value="<?php echo esc_attr( (string) ( $hwm_d['supplyPsi'] ?? '' ) ); ?>" autocomplete="off">
 	</div>
 	<div class="field">
-		<label for="et-max">Maximum pressure (psi) <span class="hint">The relief valve setting; assumed.</span></label>
+		<label for="et-max">Maximum pressure (psi) <span class="hint">Design limit, assumed: your relief valve's rating, not your house pressure. Keep the supply at <?php echo esc_html( hwm_value( 'computed/water-heater-expansion-tank-size', 'figures.maxSupply' ) ); ?> psi or less.</span></label>
 		<input id="et-max" name="max" type="text" inputmode="decimal" maxlength="3" value="<?php echo esc_attr( (string) ( $hwm_d['maxPsi'] ?? '' ) ); ?>" autocomplete="off">
 	</div>
 </div>

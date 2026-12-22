@@ -465,6 +465,34 @@ test('operating cost: 55 gal/day, 120 − 58 = 62 °F rise, electric tank UEF 0.
 	near(el.year, 3271 * opCfg.model.us.usdPerKwh, 0.01);
 });
 
+test('tankless vs tank wording follows cash spent and value left at 13, 14, 20 and 21 years', () => {
+	const at = (years) => describeTco({ fuel: 'gas', household: 'typical', state: 'US', years }, tcoCfg);
+	const want = { 13: [5679, 5070, 1161, 0], 14: [5861, 7130, 995, 1670], 20: [6950, 8636, 0, 835], 21: [10450, 8886, 3152, 696] };
+	for (const [y, [spent, tankSpent, left, tankLeft]] of Object.entries(want)) {
+		const r = at(Number(y));
+		const [tank, tl] = r.result;
+		for (const [got, exp] of [[tl.spent, spent], [tank.spent, tankSpent], [tl.residual, left], [tank.residual, tankLeft]]) near(got, exp, 1);
+		const onlyValue = spent > tankSpent;
+		assert.equal(/only because it has more life left/.test(r.explain), onlyValue, `${y} years`);
+		assert.equal(/in cash too .* is replaced once in that time/.test(r.explain), !onlyValue, `${y} years`);
+	}
+	assert.match(at(20).headline, /even after counting the value left in the tank$/);
+});
+
+test('ownership wording never contradicts its own figures (all fuels, states and years)', () => {
+	for (const fuel of ['gas', 'propane', 'electric']) for (const state of Object.keys(tcoCfg.model.states)) for (let years = 1; years <= 30; years++) {
+		const r = describeTco({ fuel, household: 'typical', state, years }, tcoCfg);
+		if (!r.result) continue;
+		const [tank, ...others] = r.result;
+		const id = `${fuel} ${state} ${years}`;
+		const only = (r.explain.match(/only because it has more life left/g) || []).length;
+		const ahead = others.filter((o) => o.payback && !o.breakEven && o.total < tank.total);
+		assert.equal(only, ahead.filter((o) => o.spent > tank.spent).length, id);
+		for (const o of ahead.filter((x) => x.spent <= tank.spent)) assert.ok(tank.replacements > 0 && tank.replacements >= o.replacements, id);
+		assert.ok(!/NaN|undefined|0 times/.test(r.explain + r.headline), id);
+	}
+});
+
 test('consistency across pages: same household → same installed and running cost on cost, TCO and operating pages', () => {
 	const tco = describeTco({ fuel: 'gas', household: 'typical', state: 'TX', years: 10 }, tcoCfg);
 	const op = describeOp({ household: 'typical', state: 'TX' }, opCfg);
