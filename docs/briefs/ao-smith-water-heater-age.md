@@ -29,3 +29,6 @@ Also: storables, faucetfam, pages.dev clones, Palo Alto guide (403 for us).
 **Sources verified:** CPSC 2018 recall (brands list; "first four digits represent the year and week of production"; 1115–1631; made Apr 8 2011–Aug 1 2016; data plate next to gas control valve/thermostat); CPSC 2008 recall (L07A071460–L07A144966, M07A009387–M07A072884; sold Nov 2007–Jan 2008; notice does not explain the code, page says so); Energy Trust PDF (0805A = 2008 week 5; *H06 = Aug 2006; "A through N … excludes I"); hotwater.com lifespan page; hotwater.com/support.html (QR shows model, serial, warranty status); warranty-verification page. Opened 2026-11-13.
 
 **Uncertain:** Energy Trust writes the month letters as "A through N" excluding I, which gives 13 letters; the CPSC ranges confirm L = November and M = December, so N is treated as unreadable (stated on the page).
+
+## Update 2026-12-22 (GSC push)
+Added the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.

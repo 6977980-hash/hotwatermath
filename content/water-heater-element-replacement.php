@@ -37,6 +37,19 @@ hwm_part( 'safety-notice', array( 'gas' => false, 'power' => true, 'scald' => tr
 <p>Some guides say a good element reads zero ohms. That is wrong: zero ohms across the terminals is a dead short, which is what trips breakers and reset buttons. A good element reads close to the number in the table for its rating.</p>
 <p>A. O. Smith's troubleshooting adds two rules worth knowing. A grounded element, where current leaks to the tank, is something it tells you to have a qualified person test for. And if both elements test good, the next suspect is a thermostat. The meter test itself means working inside the access panels; this page gives the values, not a walkthrough, so the person doing it can check their reading.</p>
 
+<h3>How close to the table does a good element have to be?</h3>
+<p>Within <?php echo $hwm_s( 'element.bwTolerancePct' ); // phpcs:ignore ?>% of it, by Bradford White's rule. Its residential service manual, written for qualified service providers, says a 4,500-watt, 240-volt element should read <?php echo $hwm_v( 'ohms4500' ); // phpcs:ignore ?> ohms (±<?php echo $hwm_s( 'element.bwTolerancePct' ); // phpcs:ignore ?>%), which is <?php echo esc_html( (string) hwm_raw( $hwm_c, 'examples.band' ) ); ?> ohms, and that a reading outside that range means the element must be replaced. A. O. Smith's <?php echo $hwm_s( 'element.ohmsLow' ); // phpcs:ignore ?>–<?php echo $hwm_s( 'element.ohmsHigh' ); // phpcs:ignore ?> ohm check is a quick screen that catches open and shorted elements, so a reading can pass A. O. Smith's check and still fail Bradford White's.</p>
+<p>The same manual gives the second test that catches the element behind most repeat reset-button trips: from each screw terminal to the element's metal flange "there should be no reading on the ohm meter. Any reading indicates a grounded element and the element must be replaced."</p>
+
+<h2>Element ohm checker: is your reading good?</h2>
+<p>Enter the element's rating and the readings you or your technician took with the power off and the wires removed. The checker compares them with volts² ÷ watts, Bradford White's ±<?php echo $hwm_s( 'element.bwTolerancePct' ); // phpcs:ignore ?>% band, A. O. Smith's range and the ground test, and tells you which rule a reading fails.</p>
+<?php
+ob_start();
+hwm_part( 'element-check-inputs' );
+hwm_part( 'calculator', array( 'tool' => 'element-ohm-checker', 'id' => 'ohm-checker', 'anchor' => 'element-ohm-checker', 'inputs' => (string) ob_get_clean(), 'label' => 'Element ohm checker', 'default' => (array) hwm_raw( $hwm_c, 'default' ) ) );
+?>
+<p>If both elements pass, A. O. Smith's next suspect is a thermostat. If the reset button keeps tripping, the <?php echo hwm_link( 'water-heater-reset-button', 'reset trip checker' ); // phpcs:ignore ?> walks through the other causes.</p>
+
 <h2>Which replacement element do you need?</h2>
 <p>The one that matches your heater's data plate. A. O. Smith's manual says to check the data plate "for the correct wattage and voltage" before you buy. The full-size electric tanks in our sizing data run on 240 volts, most with 4,500-watt elements; retailers also sell 120-volt elements for small heaters. The current column above shows how much the rating changes what the circuit carries, which is why the data plate, not the store shelf, decides.</p>
 <p>Listings with the same rating still differ in sheath metal (copper, stainless steel, titanium), shape (straight or fold-back) and watt density. If you are unsure, take the old element or the heater's model number with you.</p>
@@ -108,7 +121,11 @@ $faq = array(
 	),
 	array(
 		'q' => 'What should a 4500 watt water heater element read?',
-		'a' => 'About ' . hwm_value( 'computed/water-heater-element-replacement', 'figures.ohms4500' ) . ' ohms at 240 volts, from Ohm\'s law (240 × 240 ÷ 4,500). A. O. Smith\'s manual accepts ' . hwm_value( 'safety', 'element.ohmsLow' ) . ' to ' . hwm_value( 'safety', 'element.ohmsHigh' ) . ' ohms for its element circuits. Near zero means a short; no reading means the element is burned out.',
+		'a' => 'About ' . hwm_value( 'computed/water-heater-element-replacement', 'figures.ohms4500' ) . ' ohms at 240 volts, from Ohm\'s law (240 × 240 ÷ 4,500). Bradford White\'s service manual passes a reading within ' . hwm_value( 'safety', 'element.bwTolerancePct' ) . '% of that; A. O. Smith\'s manual checks a wider ' . hwm_value( 'safety', 'element.ohmsLow' ) . ' to ' . hwm_value( 'safety', 'element.ohmsHigh' ) . ' ohms. Near zero means a short; no reading means the element is burned out.',
+	),
+	array(
+		'q' => 'How do you test a water heater element for a ground?',
+		'a' => 'With the power off and the wires removed, a meter set to ohms goes from each screw terminal to the element\'s metal flange. Bradford White\'s service manual says there should be no reading at all; any reading means a grounded element that must be replaced. A grounded element is the usual cause of a reset button that keeps tripping.',
 	),
 	array(
 		'q' => 'Which element goes bad first, upper or lower?',
@@ -128,7 +145,8 @@ $faq = array(
 	),
 );
 $sources = array(
-	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248): replacing the heating element, diagnostic codes, troubleshooting', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-11-13' ),
+	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Electronic Thermostat Electric Water Heater Use & Care Guide (2000598248): replacing the heating element, diagnostic codes, troubleshooting', 'url' => $hwm_r( 'aos-electric-manual' ), 'accessed' => '2026-12-22' ),
+	array( 'publisher' => 'Bradford White', 'title' => 'Residential Electric Water Heaters Service Manual (238-51544-00D): heating element resistance (±6%) and grounded element tests', 'url' => $hwm_r( 'bw-service-manual' ), 'accessed' => '2026-12-22' ),
 	array( 'publisher' => 'A. O. Smith', 'title' => 'Residential Gas Water Heater Use & Care Guide (100400765): flood rule, relief valve', 'url' => $hwm_r( 'aos-gas-manual' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'U.S. Consumer Product Safety Commission', 'title' => 'Avoiding Tap Water Scalds (Publication 5098)', 'url' => $hwm_r( 'cpsc-scald' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'The Home Depot', 'title' => '4500-watt water heater heating elements (listing prices)', 'url' => $hwm_r( 'hd-elements' ), 'accessed' => '2026-11-13' ),

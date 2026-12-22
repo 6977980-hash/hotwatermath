@@ -31,12 +31,12 @@ $hwm_xcheck = static function ( string $what ): void {
 	<?php
 };
 /** Filled manufacturer cross-check table from data/computed/<tool>.json → crossChecks. */
-$hwm_xfilled = static function ( string $tool, string $what ): void {
+$hwm_xfilled = static function ( string $tool, string $what, string $run = '' ): void {
 	$rows = (array) hwm_raw( 'computed/' . $tool, 'crossChecks' );
 	?>
 	<div class="table-wrap" role="region" aria-label="Manufacturer cross-check: <?php echo esc_attr( $what ); ?>" tabindex="0">
 	<table>
-		<caption>Manufacturer cross-check: <?php echo esc_html( $what ); ?> (run <?php echo esc_html( hwm_date( (string) hwm_site( 'dateVerified.' . $tool ) ) ); ?>)</caption>
+		<caption>Manufacturer cross-check: <?php echo esc_html( $what ); ?> (run <?php echo esc_html( hwm_date( '' !== $run ? $run : (string) hwm_site( 'dateVerified.' . $tool ) ) ); ?>)</caption>
 		<thead><tr><th scope="col">Test case (inputs)</th><th scope="col">Our result</th><th scope="col">Manufacturer or official result</th><th scope="col">Difference and why</th><th scope="col">Source</th></tr></thead>
 		<tbody>
 			<?php foreach ( $rows as $row ) : ?>
@@ -93,6 +93,8 @@ $hwm_dr   = 'decision-rules';
 				<li><a href="#water-heater-maintenance-schedule">Water heater maintenance schedule and reminders</a></li>
 				<li><a href="#water-hardness-by-zip-code">Water hardness and incoming water temperature by ZIP code</a></li>
 				<li><a href="#hot-water-runs-out-fast">Winter vs summer shower table (hot water runs out fast)</a></li>
+				<li><a href="#diagnosers">Relief valve leak diagnoser and reset trip checker</a></li>
+				<li><a href="#element-ohm-checker">Element ohm checker</a></li>
 				<li><a href="#safety-pages">Safety pages: tank setting, relief valve, heating element, gas line and electrical tables</a></li>
 				<li><a href="#state-cost-pages">State cost pages (installation cost by state)</a></li>
 				<li><a href="#cost-index">Water heater cost index by state</a></li>
@@ -399,6 +401,20 @@ $hwm_dr   = 'decision-rules';
 		<li><strong>Longer to reheat</strong> = winter temperature rise ÷ summer temperature rise − 1, because the heat needed per gallon is proportional to the rise.</li>
 	</ol>
 	<p>Inlet temperatures are the coldest and warmest monthly estimates described above under the tankless calculator. <strong>Limitations.</strong> Pipe heat losses, standby losses and shower habits are not modelled; real draws are a little higher.</p>
+</section>
+
+<section id="diagnosers">
+	<h3>Relief valve leak diagnoser and reset trip checker</h3>
+	<p>Both tools (on <?php echo hwm_link( 'water-heater-pressure-relief-valve-leaking', 'relief valve leaking' ); // phpcs:ignore ?> and <?php echo hwm_link( 'water-heater-reset-button', 'water heater reset button' ); // phpcs:ignore ?>) match your answers against a fixed list of rules. The rules are checked from top to bottom and the first one that fits wins, so the dangerous cases come first. Each rule restates the manual named next to it; the order is ours.</p>
+	<?php echo hwm_table( 'computed/diagnosers', 'relief-valve' ); // phpcs:ignore -- escaped in the part. ?>
+	<?php echo hwm_table( 'computed/diagnosers', 'reset-trip' ); // phpcs:ignore -- escaped in the part. ?>
+	<p><strong>Limitations.</strong> A result is the likeliest cause for those answers, not an inspection. Two faults can happen at once.</p>
+</section>
+
+<section id="element-ohm-checker">
+	<h3>Element ohm checker</h3>
+	<p>On <?php echo hwm_link( 'water-heater-element-replacement', 'water heater element replacement' ); // phpcs:ignore ?>. Expected resistance = volts² ÷ watts. A reading within ±<?php echo esc_html( hwm_value( 'safety', 'element.bwTolerancePct' ) ); ?>% passes (Bradford White). Outside that band but within <?php echo esc_html( hwm_value( 'safety', 'element.ohmsLow' ) ); ?> to <?php echo esc_html( hwm_value( 'safety', 'element.ohmsHigh' ) ); ?> ohms (A. O. Smith) is borderline; outside both fails. Any reading from a terminal to the metal flange fails, whatever the resistance.</p>
+	<?php $hwm_xfilled( 'water-heater-element-replacement', 'service manual test values', (string) hwm_raw( 'safety', 'references.bw-service-manual.checked' ) ); ?>
 </section>
 
 <section id="safety-pages">

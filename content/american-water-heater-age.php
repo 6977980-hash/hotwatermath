@@ -122,8 +122,15 @@ hwm_part(
 <p>It is on the rating plate, the printed label on the side of the tank, on the line marked "Serial No." For the gas models in the 2018 recall, the CPSC says the data plate is next to the gas control valve or thermostat. The Building Intelligence Center notes that the plate usually shows a Johnson City, Tennessee address even on units built in Canada (<?php echo $hwm_ext( $hwm_bca, 'Building Intelligence Center' ); // phpcs:ignore ?>), so do not take the address as the factory.</p>
 <p>American does not run a public age lookup that we could find. If you need the build date confirmed for a warranty claim, the warranty office asks for the model, serial, purchase date and install date.</p>
 
+<h2>How old is my American water heater? Age by serial number</h2>
+<p>The first two digits of an American serial are the build year. Find them in the table to see the heater's age now and how much of a typical tank's life it has used.</p>
+<?php echo hwm_table( $hwm_c, 'ageByYear' ); // phpcs:ignore -- escaped in the part. ?>
+<p>The next two digits are the week, so 27 or higher means the second half of the year; the table assumes mid-year. See what a repair is worth at that age with the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?>.</p>
+
 <h2>How long does an American water heater last?</h2>
 <p>American does not publish its own lifespan figure that we found. Its parent, A. O. Smith, says traditional tanks last <?php echo esc_html( $hwm_mv['tankLow'] . ' to ' . $hwm_mv['tankHigh'] ); ?> years, and DOE survey data gives a typical storage tank <?php echo $hwm_l( 'types.gas_tank.typical' ); // phpcs:ignore ?> years (most <?php echo $hwm_l( 'types.gas_tank.low' ); // phpcs:ignore ?> to <?php echo $hwm_l( 'types.gas_tank.high' ); // phpcs:ignore ?>). The calculator uses the DOE figures and adjusts for your water and upkeep; <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?> explains each factor.</p>
+
+<?php hwm_part( 'brand-age-links', array( 'current' => 'american-water-heater-age' ) ); ?>
 
 <h2>Limitations</h2>
 <p>The <?php echo esc_html( (string) $hwm_old['year'] ); ?> example comes from a third-party site, and the notes on American Standard and American Appliance come from third-party decoders. A week code gives the month, which can be off by one at a boundary. Commercial American models may follow other rules. Expected life is a DOE average, and our adjustments are editorial assumptions described on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#water-heater-age-calculator' ); ?>">our methodology page</a>.</p>

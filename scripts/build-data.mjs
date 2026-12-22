@@ -29,6 +29,8 @@ import { describe as describeQc } from '../assets/js/quote-checker.js';
 import { describe as describeRl } from '../assets/js/recall-lookup.js';
 import { describe as describeMs } from '../assets/js/maintenance-schedule.js';
 import { describe as describeWm, twoShowers as twoShowersWm } from '../assets/js/water-map.js';
+import { describe as describeDiag } from '../assets/js/diagnoser.js';
+import { describe as describeEc } from '../assets/js/element-check.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data/computed');
@@ -97,6 +99,9 @@ export const INPUTS = [
 	'data/water-hardness.json',
 	'assets/js/water-map.js',
 	'assets/js/zip-water.js',
+	'data/diagnosers.json',
+	'assets/js/diagnoser.js',
+	'assets/js/element-check.js',
 ];
 
 const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
@@ -626,22 +631,26 @@ const madeLabel = (m) => (m.month ? `${MONTHS[m.month - 1]} ${m.year}` : `${m.ye
 		}
 		if (b.lookupMisses) o.lookupMisses = b.lookupMisses;
 		// "How old is it now?" table (GSC push 2026-12-05): build year → serial start → age today → share of a tank's typical life.
-		// Only for brands whose current code puts the year at the very start of the serial.
+		// Every brand: where the two year digits (Bradford White: the year letter) sit in the current serial layout.
+		const yy = (from) => (yr) => (yr >= from ? String(yr % 100).padStart(2, '0') : null);
+		const yearAt = { 'bradford-white': 'First letter', rheem: 'Characters 4 and 5', navien: 'Characters 6 and 7' }[brandId] || 'First two digits';
 		const yearStart = brandId === 'bradford-white'
 			? (yr) => { const yf = code.patterns[0].fields.year; const c = [...yf.cycleStarts].reverse().find((st) => yr >= st); return c === undefined || yr - c >= yf.letters.length ? null : yf.letters[yr - c]; }
-			: ['ao-smith', 'state'].includes(brandId) ? (yr) => (yr >= 2008 ? String(yr % 100).padStart(2, '0') : null) : null;
-		if (yearStart) {
-			const tank = ls.types.gas_tank;
+			: yy(brandId === 'navien' ? code.patterns[0].validFromYear : 2008);
+		{
+			const tankless = b.defaultType === 'gas_tankless' || brandId === 'navien';
+			const tank = tankless ? ls.types.gas_tankless : ls.types.gas_tank;
 			const rows = [];
 			for (let yr = refYear - 1; yr >= 2008; yr--) {
+				if (yearStart(yr) === null) continue;
 				const est = F.ageEstimate({ year: yr, month: 7 }, asOf, tank, [], adj.minimumLifeYears, ls.statusBands);
 				rows.push({ start: yearStart(yr), year: String(yr), age: fmt(Math.floor(est.age)), used: `${pct(est.usedFraction)}%`, status: statusLabel[est.status] });
 			}
 			o.tables = { ...(o.tables || {}), ageByYear: table(
-				`${code.label} serial start, build year and age (as of ${MONTHS[asOf.getUTCMonth()]} ${refYear}, mid-year build assumed)`,
-				[{ key: 'start', label: brandId === 'bradford-white' ? 'First letter' : 'First two digits' }, { key: 'year', label: 'Built' }, { key: 'age', label: 'Age (years)', num: true }, { key: 'used', label: `Share of a ${tank.typical}-year tank life`, num: true }, { key: 'status', label: 'What it means' }],
+				`${b.code ? (b.name || 'Whirlpool') : code.label} serial year code, build year and age (as of ${MONTHS[asOf.getUTCMonth()]} ${refYear}, mid-year build assumed)`,
+				[{ key: 'start', label: yearAt }, { key: 'year', label: 'Built' }, { key: 'age', label: 'Age (years)', num: true }, { key: 'used', label: `Share of a ${tank.typical}-year ${tankless ? 'tankless' : 'tank'} life`, num: true }, { key: 'status', label: 'What it means' }],
 				rows,
-				{ source: `Serial code: ${code.label} pattern on this page; typical tank life ${tank.typical} years (${tank.low} to ${tank.high}) from U.S. Department of Energy figures; bands: our age calculator`, sourceUrl: ls.meta.sourceUrl, sourceDate: ls.meta.sourceDate },
+				{ source: `Serial code: ${code.label} pattern on this page; typical ${tankless ? 'tankless' : 'tank'} life ${tank.typical} years (${tank.low} to ${tank.high}) from U.S. Department of Energy figures; bands: our age calculator`, sourceUrl: ls.meta.sourceUrl, sourceDate: ls.meta.sourceDate },
 			) };
 		}
 		out[b.slug] = o;
@@ -1904,6 +1913,27 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	out['water-heater-element-replacement'] = {
 		meta: { ...derived('data/safety.json (element ratings)'), notes: 'Resistance = volts² ÷ watts, formulas.elementResistanceOhms; current = watts ÷ volts, formulas.electricAmps. These are the cold readings of a good element at its rated voltage; A. O. Smith\'s own pass range is wider (5–25 ohms) to cover tolerance and other ratings.' },
 		figures: { ohms4500: fmt(e4500.ohms, 1), amps4500: fmt(e4500.amps, 1), minOhms: fmt(Math.min(...elRows.map((x) => x.ohms)), 1), maxOhms: fmt(Math.max(...elRows.map((x) => x.ohms)), 1) },
+		...(() => {
+			// Element ohm checker (2026-12-22): Bradford White's ±6% band around volts² ÷ watts, A. O. Smith's 5–25 ohm check.
+			const client = { limits: limitsOf('element-ohm-checker'), check: { tolerance: el.bwTolerance, low: el.ohmsLow, high: el.ohmsHigh }, tolerancePct: el.bwTolerancePct, ratings: el.ratings };
+			const defaultInputs = { ec_watts: 4500, ec_volts: '240', ec_ohms: '', ec_open: false, ec_ground: 'untested' };
+			const d0 = describeEc(defaultInputs, client);
+			const ex = (o) => describeEc({ ...defaultInputs, ...o }, client);
+			const bwRef = sf.references['bw-service-manual'];
+			const aosRef = sf.references['aos-electric-manual'];
+			const crossChecks = [
+				{ label: '4,500 W, 240 V element, expected reading', ours: `${fmt(e4500.ohms, 1)} ohms`, published: 'Bradford White: "Reading should be 12.8 ohms (±6%) for a 240 volt, 4500 watt element"', match: fmt(e4500.ohms, 1) === '12.8', why: 'Same formula, volts² ÷ watts.', source: bwRef.title, sourceUrl: bwRef.sourceUrl },
+				{ label: '4,500 W, 240 V element reading 14.0 ohms', ours: ex({ ec_ohms: 14 }).statusLabel, published: 'Bradford White: outside ±6% "indicates a bad element"; A. O. Smith: 5–25 ohms passes', match: ex({ ec_ohms: 14 }).verdict === 'high', why: 'The two manuals disagree on this reading, so we say borderline and name both rules.', source: `${bwRef.publisher}; ${aosRef.publisher}`, sourceUrl: bwRef.sourceUrl },
+				{ label: 'Any reading from a terminal to the element flange', ours: ex({ ec_ohms: 12.8, ec_ground: 'reading' }).statusLabel, published: 'Bradford White: "Any reading indicates a grounded element and the element must be replaced"', match: ex({ ec_ohms: 12.8, ec_ground: 'reading' }).verdict === 'grounded', why: 'Same rule.', source: bwRef.title, sourceUrl: bwRef.sourceUrl },
+			];
+			return {
+				client,
+				defaultInputs,
+				default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, sources: `Bradford White service manual (±${el.bwTolerancePct}%, ground test), A. O. Smith Use &amp; Care Guide (${el.ohmsLow}–${el.ohmsHigh} ohms). <a href="/methodology/#element-ohm-checker">Rules and cross-check</a>.` },
+				crossChecks,
+				examples: { good: ex({ ec_ohms: 12.6, ec_ground: 'none' }).statusLabel, band: `${fmt(F.elementReading({ volts: 240, watts: 4500, ohms: null }, client.check).min, 1)}–${fmt(F.elementReading({ volts: 240, watts: 4500, ohms: null }, client.check).max, 1)}` },
+			};
+		})(),
 		tables: {
 			ohms: table('What a good heating element should read (cold, power off)', [{ key: 'rating', label: 'Element rating' }, { key: 'ohms', label: 'Resistance', unit: 'Ω', num: true }, { key: 'amps', label: 'Current when on', unit: 'A', num: true }], elRows.map((x) => ({ rating: `${fmt(x.watts)} W, ${x.volts} V`, ohms: fmt(x.ohms, 1), amps: fmt(x.amps, 1) })), { source: `Ohm's law: resistance = volts² ÷ watts, current = watts ÷ volts (formulas.elementResistanceOhms, electricAmps). ${el.ratingsSource}. A. O. Smith's pass range: ${el.ohmsLow}–${el.ohmsHigh} ohms.`, sourceUrl: 'https://hotwatermath.com/methodology/#safety-pages', sourceDate: sf.meta.sourceDate }),
 		},
@@ -2622,6 +2652,48 @@ const dateLong = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US
 				{ field: 'Note (optional, never published)', why: 'Helps us spot mistakes and spam' },
 			], { source: f.meta.source, sourceUrl: f.meta.sourceUrl, sourceDate: f.meta.sourceDate }),
 		},
+	};
+}
+
+/* ---------- Symptom diagnosers (2026-12-22): relief valve leak diagnoser, reset trip checker ---------- */
+{
+	const sf = d.safety;
+	const dg = d.diagnosers;
+	const get = (path) => path.split('.').reduce((a, k) => (a == null ? a : a[k]), sf);
+	const fill = (s) => String(s).replace(/\{([a-zA-Z0-9.]+)\}/g, (m, path) => {
+		const v = get(path);
+		if (v === undefined || v === null || typeof v === 'object') throw new Error(`diagnosers.json: unknown token ${m}`);
+		return typeof v === 'number' ? fmt(v, Number.isInteger(v) ? 0 : 2) : String(v);
+	});
+	const deep = (x) => (typeof x === 'string' ? fill(x) : Array.isArray(x) ? x.map(deep) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'when' || k === 'value' || k === 'id' ? v : deep(v)])) : x);
+	const tools = {};
+	for (const [id, raw] of Object.entries(dg.tools)) {
+		const c = deep(raw);
+		const qIds = new Set(c.questions.map((q) => q.id));
+		for (const rl of c.rules) for (const [k, want] of Object.entries(rl.when)) {
+			if (!qIds.has(k)) throw new Error(`diagnosers.json ${id}/${rl.id}: unknown question ${k}`);
+			const vals = c.questions.find((q) => q.id === k).options.map((o) => o.value);
+			for (const w of [].concat(want)) if (!vals.includes(w)) throw new Error(`diagnosers.json ${id}/${rl.id}: ${k} has no option ${w}`);
+		}
+		const client = { tool: id, label: c.label, prefix: c.prefix, questions: c.questions, rules: c.rules, fallback: c.fallback };
+		const d0 = describeDiag(c.defaults, client);
+		// Every rule must be reachable: some combination of answers picks it.
+		const combos = c.questions.reduce((acc, q) => acc.flatMap((a) => q.options.map((o) => ({ ...a, [q.id]: o.value }))), [{}]);
+		const hits = new Map();
+		for (const a of combos) { const r = describeDiag(a, client).rule; hits.set(r, (hits.get(r) || 0) + 1); }
+		for (const rl of c.rules) if (!hits.has(rl.id)) throw new Error(`diagnosers.json ${id}: rule ${rl.id} can never be reached`);
+		tools[id] = {
+			client,
+			defaults: c.defaults,
+			default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, sources: `<span class="result__sources-text">${d0.sourcesText}</span> <a href="/methodology/#diagnosers">How the diagnoser decides</a>.` },
+			rulesTable: c.rules.map((rl) => ({ when: Object.entries(rl.when).map(([k, w]) => `${c.questions.find((q) => q.id === k).label.replace(/\?$/, '')}: ${[].concat(w).map((x) => c.questions.find((q) => q.id === k).options.find((o) => o.value === x).label.toLowerCase()).join(' or ')}`).join('; '), result: rl.headline, source: rl.source })),
+			combos: combos.length,
+		};
+	}
+	out.diagnosers = {
+		meta: { ...derived('data/diagnosers.json and data/safety.json'), notes: 'Client data, default results and rule tables for the relief valve leak diagnoser and the reset trip checker. formulas.diagnose: first matching rule wins. Build fails if a rule names an unknown answer or can never be reached.' },
+		tools,
+		tables: Object.fromEntries(Object.entries(tools).map(([id, x]) => [id, table(`${dg.tools[id].label}: every rule, in the order it is checked`, [{ key: 'when', label: 'When you answer' }, { key: 'result', label: 'Result' }, { key: 'source', label: 'Source' }], x.rulesTable, { source: dg.meta.source, sourceUrl: dg.meta.sourceUrl, sourceDate: dg.meta.sourceDate })])),
 	};
 }
 

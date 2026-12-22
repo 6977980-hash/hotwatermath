@@ -8,7 +8,9 @@
  *   "headline": "...", "explain": "...", "formula": "...", "sources": "..." } }
  *
  * Args: tool (slug), inputs (HTML string), label, default (optional: an article's preset default result,
- *   same shape, from its own computed file; the tool's default is used when it is missing).
+ *   same shape, from its own computed file; the tool's default is used when it is missing),
+ *   id (optional section id, default "calculator"; a second tool on one page needs its own), anchor (optional
+ *   methodology anchor for a tool that has no registry page, such as a diagnoser).
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,10 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 $hwm_tool    = (string) ( $args['tool'] ?? '' );
 $hwm_default = ! empty( $args['default'] ) ? (array) $args['default'] : (array) ( hwm_raw( 'computed/' . $hwm_tool, 'default' ) ?? array() );
 $hwm_state   = in_array( $hwm_default['status'] ?? '', array( 'ok', 'warn', 'bad' ), true ) ? ' result--' . $hwm_default['status'] : '';
-$hwm_anchor  = (string) ( hwm_page( $hwm_tool )['methodAnchor'] ?? $hwm_tool );
+$hwm_anchor  = (string) ( $args['anchor'] ?? ( hwm_page( $hwm_tool )['methodAnchor'] ?? $hwm_tool ) );
+$hwm_sec_id  = (string) ( $args['id'] ?? 'calculator' );
 $hwm_allowed = array( 'strong' => array(), 'em' => array(), 'a' => array( 'href' => true ), 'br' => array(), 'span' => array( 'class' => true ) );
 ?>
-<section class="calc" id="calculator" data-tool="<?php echo esc_attr( $hwm_tool ); ?>" aria-label="<?php echo esc_attr( (string) ( $args['label'] ?? 'Calculator' ) ); ?>">
+<section class="calc" id="<?php echo esc_attr( $hwm_sec_id ); ?>" data-tool="<?php echo esc_attr( $hwm_tool ); ?>" aria-label="<?php echo esc_attr( (string) ( $args['label'] ?? 'Calculator' ) ); ?>">
 	<form class="calc__inputs" novalidate onsubmit="return false">
 		<?php echo $args['inputs'] ?? ''; // phpcs:ignore -- markup from our own content file. ?>
 	</form>

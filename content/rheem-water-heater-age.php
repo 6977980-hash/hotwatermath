@@ -83,6 +83,11 @@ hwm_part(
 <p>On a Rheem tank, the serial is on the rating plate, a label on the outer jacket above the gas control or the element covers; look for "Serial No." Some Rheem plates also print a manufacture date outright (InspectApedia shows tags marked "MFG. DATE"), which settles the question without decoding.</p>
 <p>For tankless and heat pump models we could not find a Rheem page that says where the label is, and third-party guides disagree, so check the installation manual for your model. Rheem's own lookup pages say only that the serial number is all you need.</p>
 
+<h2>How old is my Rheem water heater? Age by serial number</h2>
+<p>On a current Rheem or Ruud serial, skip the plant letter and the two week digits: characters 4 and 5 are the build year. Find them in the table to see the heater's age and how much of a typical tank's life it has used.</p>
+<?php echo hwm_table( $hwm_c, 'ageByYear' ); // phpcs:ignore -- escaped in the part. ?>
+<p>Older tags with one letter and then the month also have the year at characters 4 and 5. Tags that start with two or more letters, such as RH, push the year further along, so use the calculator for those. The table assumes a mid-year build. See what a repair is worth at that age with the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?>.</p>
+
 <h2>How long does a Rheem water heater last?</h2>
 <p>Rheem says its tank water heaters typically last <?php echo esc_html( $hwm_mv['tankLow'] . ' to ' . $hwm_mv['tankHigh'] ); ?> years and tankless units <?php echo esc_html( $hwm_mv['tanklessLow'] . ' to ' . $hwm_mv['tanklessHigh'] ); ?> years or more with proper care (<?php echo $hwm_ext( (string) $hwm_mv['sourceUrl'], 'Rheem' ); // phpcs:ignore ?>). DOE survey data puts the typical storage tank a little higher, at <?php echo $hwm_l( 'types.gas_tank.typical' ); // phpcs:ignore ?> years.</p>
 <p>Rheem's maintenance advice is specific enough to act on:</p>
@@ -100,6 +105,8 @@ hwm_part(
 	<li><strong>Dropping the prefix letters.</strong> On older tags the letters in front tell you which layout applies. Type the whole serial, spaces removed.</li>
 	<li><strong>Giving up when the lookup fails.</strong> A "not coming up" answer does not mean the serial is wrong; the layout still dates it.</li>
 </ul>
+
+<?php hwm_part( 'brand-age-links', array( 'current' => 'rheem-water-heater-age' ) ); ?>
 
 <h2>Limitations</h2>
 <p>Week-based serials give a week, so the month can be off by one at a boundary. The prefixed older layouts come from a third-party decoder, and the official lookup does not confirm them. Rheem tankless and commercial units may use other codes. Expected life is a DOE average across many homes; our hardness, flushing and anode adjustments are editorial assumptions explained on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#water-heater-age-calculator' ); ?>">our methodology page</a>.</p>

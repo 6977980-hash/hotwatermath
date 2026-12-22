@@ -28,3 +28,6 @@
 **Sources verified:** Ruud lookup endpoint answers recorded 2026-11-13 (M302112345 → 07/27/2021, Q151512345 → 04/09/2015, Q431912345 → 10/18/2019, Q052412345 → 01/25/2024, M101812345 → 03/07/2018; misses listed above); rheem.com/how-old-is-my-equipment/ (200); Rheem lifespan article (Mar 25, 2026; all figures quoted); Energy Trust PDF (0794****** / 0794F***** = July 1994; brand list); InspectApedia Rheem page (R 0804B10488 style; RH 0806B17262 = Aug 2006; opened with a browser-style fetch, scripted check answers 409).
 
 **Uncertain:** the older prefixed layouts come from a third-party decoder and are labelled as such; Rheem tankless label location not stated by Rheem, so the page says to check the manual.
+
+## Update 2026-12-22 (GSC push)
+Added "age by serial number" table (where the year digits sit, computed from the page's own decoder pattern; a test checks it against the decoder) and the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.

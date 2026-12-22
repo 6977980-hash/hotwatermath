@@ -11,6 +11,104 @@
     "minOhms": "7.2",
     "maxOhms": "16.5"
   },
+  "client": {
+    "limits": {
+      "ec_watts": {
+        "label": "Element wattage",
+        "min": 500,
+        "max": 6000,
+        "unit": "W",
+        "note": "Read it from the heater's data plate or the element; home elements run from about 1,000 to 5,500 W."
+      },
+      "ec_ohms": {
+        "label": "Meter reading",
+        "min": 0,
+        "max": 2000,
+        "unit": "ohms",
+        "optional": true
+      }
+    },
+    "check": {
+      "tolerance": 0.06,
+      "low": 5,
+      "high": 25
+    },
+    "tolerancePct": 6,
+    "ratings": [
+      {
+        "volts": 240,
+        "watts": 3500
+      },
+      {
+        "volts": 240,
+        "watts": 3800
+      },
+      {
+        "volts": 240,
+        "watts": 4500
+      },
+      {
+        "volts": 240,
+        "watts": 5500
+      },
+      {
+        "volts": 120,
+        "watts": 1500
+      },
+      {
+        "volts": 120,
+        "watts": 2000
+      }
+    ]
+  },
+  "defaultInputs": {
+    "ec_watts": 4500,
+    "ec_volts": "240",
+    "ec_ohms": "",
+    "ec_open": false,
+    "ec_ground": "untested"
+  },
+  "default": {
+    "status": "warn",
+    "statusLabel": "Add a reading",
+    "headline": "A good 4,500 W, 240 V element reads about 12.8 ohms",
+    "explain": "Enter the meter reading across the two screw terminals, measured cold with the power off and the wires removed. Bradford White passes 12.0–13.6 ohms (±6%).",
+    "formula": "Expected resistance = volts² ÷ watts = 240² ÷ 4,500 = 12.8 ohms\nBradford White pass band (±6%) = 12.0–13.6 ohms\nA. O. Smith element circuit check = 5–25 ohms\nYour reading: not entered\nGround test (terminal to flange): not done",
+    "sources": "Bradford White service manual (±6%, ground test), A. O. Smith Use &amp; Care Guide (5–25 ohms). <a href=\"/methodology/#element-ohm-checker\">Rules and cross-check</a>."
+  },
+  "crossChecks": [
+    {
+      "label": "4,500 W, 240 V element, expected reading",
+      "ours": "12.8 ohms",
+      "published": "Bradford White: \"Reading should be 12.8 ohms (±6%) for a 240 volt, 4500 watt element\"",
+      "match": true,
+      "why": "Same formula, volts² ÷ watts.",
+      "source": "Residential Electric Water Heaters Service Manual (238-51544-00D, rev. 5/22), for qualified service providers",
+      "sourceUrl": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents4/Bradford_White_238-51544-00_Current_Service_Manual_doc.pdf"
+    },
+    {
+      "label": "4,500 W, 240 V element reading 14.0 ohms",
+      "ours": "Borderline",
+      "published": "Bradford White: outside ±6% \"indicates a bad element\"; A. O. Smith: 5–25 ohms passes",
+      "match": true,
+      "why": "The two manuals disagree on this reading, so we say borderline and name both rules.",
+      "source": "Bradford White; A. O. Smith",
+      "sourceUrl": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents4/Bradford_White_238-51544-00_Current_Service_Manual_doc.pdf"
+    },
+    {
+      "label": "Any reading from a terminal to the element flange",
+      "ours": "Grounded",
+      "published": "Bradford White: \"Any reading indicates a grounded element and the element must be replaced\"",
+      "match": true,
+      "why": "Same rule.",
+      "source": "Residential Electric Water Heaters Service Manual (238-51544-00D, rev. 5/22), for qualified service providers",
+      "sourceUrl": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents4/Bradford_White_238-51544-00_Current_Service_Manual_doc.pdf"
+    }
+  ],
+  "examples": {
+    "good": "Good",
+    "band": "12.0–13.6"
+  },
   "tables": {
     "ohms": {
       "caption": "What a good heating element should read (cold, power off)",

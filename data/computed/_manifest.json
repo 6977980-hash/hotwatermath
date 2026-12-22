@@ -73,11 +73,12 @@
     "water-heater-quote-checker",
     "water-heater-recall-lookup",
     "water-heater-maintenance-schedule",
-    "water-heater-failure-database"
+    "water-heater-failure-database",
+    "diagnosers"
   ],
   "inputs": {
-    "assets/js/formulas.js": "5f32250c4248c0e4",
-    "scripts/build-data.mjs": "8dc3f192000fd31d",
+    "assets/js/formulas.js": "b045886502c86cd3",
+    "scripts/build-data.mjs": "9b90f1305e6fa721",
     "data/site.json": "39bbbf46c910e1f7",
     "data/energy-prices.json": "b4e98398b34dad8f",
     "data/groundwater-temp-by-state.json": "e48d3fb12fd9de96",
@@ -102,7 +103,7 @@
     "assets/js/repair-replace.js": "7d49fbbea50a8ec7",
     "data/household-size-guides.json": "7bfdcaed71e35006",
     "data/installation-costs.json": "b53cea72e723cf98",
-    "data/pages.json": "de438f161240a58f",
+    "data/pages.json": "4abd30aa0d55be6e",
     "assets/js/cost-model.js": "d5e158ebb5b24ad4",
     "assets/js/cost-calculator.js": "5e0d11a582147e8f",
     "assets/js/tankless-vs-tank.js": "202bbcc76c53cb92",
@@ -115,9 +116,9 @@
     "data/troubleshooting.json": "885f576226c17209",
     "data/state-pages.json": "4399ff70a0bc4c07",
     "data/metro-price-parities.json": "c8c3b5ba3b9749a2",
-    "data/safety.json": "3d6ef81ce8f447b0",
+    "data/safety.json": "51c73d98e8ad1c0c",
     "data/datasets.json": "1853a3f5d9ccbb57",
-    "data/input-limits.json": "915a3f9a24e01d09",
+    "data/input-limits.json": "2603019e6464a9ea",
     "data/propane-prices.json": "f6160a0007d51a0b",
     "data/hpwh-rebates.json": "ab9d0b63cb1baae7",
     "data/solar-water-heating.json": "c658cff8b144fa83",
@@ -136,6 +137,9 @@
     "data/zip-county.json": "92d991d245836dc9",
     "data/water-hardness.json": "c3d9ffa264d93887",
     "assets/js/water-map.js": "2dc57bc3be8a0771",
-    "assets/js/zip-water.js": "a910bdc437b09a6c"
+    "assets/js/zip-water.js": "a910bdc437b09a6c",
+    "data/diagnosers.json": "7d06b922df1d225e",
+    "assets/js/diagnoser.js": "4c76ee62be4fe2b9",
+    "assets/js/element-check.js": "83cd4483f7739c01"
   }
 }

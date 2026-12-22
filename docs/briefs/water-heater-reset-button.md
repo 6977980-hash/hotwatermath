@@ -44,3 +44,9 @@ Not a calculator query; differentiators are manufacturer-sourced steps, the disa
 | Rheem repair vs replace | rheem.com/…/water-heater-lifespan-when-to-repair-vs-replace/ | 50% rule (in data) | in data |
 
 **Uncertain / honest notes:** the electric manual we quote is A. O. Smith's electronic-thermostat model; the ECO behaviour matches its standard-tank troubleshooting page.
+
+## Update 2026-12-22 (reset trip checker)
+GSC: 0 → 225 impressions, position 33; "what trips the reset button on a hot water heater" position 1. H1, title, quick answer and existing H2s left as they were.
+**Added:** reset trip checker (6 questions, 8 rules) and Bradford White's "Repeated actuation of the ECO is usually the result of a grounded element."
+**SERP opened again:** Lennox and Hunker (location, steps, keeps tripping); neither has a checker or quotes a service manual.
+**Sources opened 2026-12-22:** Bradford White service manual 238-51544-00D (rev. 5/22; for qualified service providers), A. O. Smith electric manual, A. O. Smith not-working page. GE and Rheem not reopened.

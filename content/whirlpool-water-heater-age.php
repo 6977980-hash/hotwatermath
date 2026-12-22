@@ -132,9 +132,16 @@ hwm_part(
 	<li><strong>Assuming every Whirlpool-branded unit is the same.</strong> The code above fits the tanks American builds. A label with a different layout should be dated from the year printed on it.</li>
 </ul>
 
+<h2>How old is my Whirlpool water heater? Age by serial number</h2>
+<p>The first two digits of a Whirlpool serial are the build year. Find them in the table to see the heater's age now and how much of a typical tank's life it has used.</p>
+<?php echo hwm_table( $hwm_c, 'ageByYear' ); // phpcs:ignore -- escaped in the part. ?>
+<p>The next two digits are the week, so 27 or higher means the second half of the year; the table assumes mid-year. See what a repair is worth at that age with the <?php echo hwm_link( 'repair-or-replace-water-heater', 'repair or replace calculator' ); // phpcs:ignore ?>.</p>
+
 <h2>How long does a Whirlpool water heater last?</h2>
 <p>Whirlpool does not publish its own lifespan figure that we could find. A. O. Smith, the parent of the company that builds Whirlpool tanks, says traditional tanks last <?php echo esc_html( $hwm_mv['tankLow'] . ' to ' . $hwm_mv['tankHigh'] ); ?> years. Department of Energy survey data puts a typical storage tank at <?php echo $hwm_l( 'types.gas_tank.typical' ); // phpcs:ignore ?> years, with most lasting <?php echo $hwm_l( 'types.gas_tank.low' ); // phpcs:ignore ?> to <?php echo $hwm_l( 'types.gas_tank.high' ); // phpcs:ignore ?>, and the calculator uses the DOE figures.</p>
 <p>Warranty length is a weak guide on its own: a longer warranty means longer cover, not a promise of longer life, and water hardness and flushing still decide most of the result. See <?php echo hwm_link( 'how-long-does-a-water-heater-last', 'how long a water heater lasts' ); // phpcs:ignore ?> for what shortens a tank's life.</p>
+
+<?php hwm_part( 'brand-age-links', array( 'current' => 'whirlpool-water-heater-age' ) ); ?>
 
 <h2>Limitations</h2>
 <p>The Whirlpool examples come from a third-party decoder; the code itself rests on the CPSC recall, which covers several brands at once. A week code gives the month, which can be off by one at a boundary. Whirlpool's own lookup only reads serials in its records. Expected life is a DOE average, and our hardness, flushing and anode adjustments are editorial assumptions explained on <a href="<?php echo esc_url( hwm_url( 'methodology' ) . '#water-heater-age-calculator' ); ?>">our methodology page</a>.</p>

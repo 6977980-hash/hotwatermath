@@ -35,3 +35,6 @@ Named sources under the result, methodology link, test-case table, earlier-cycle
 **Sources verified:** bradfordwhite.com/my-water-heater/ (letter tables A=2004/2024 … Z=2023/2043, months A–M no I, "first two characters … year and month"); bradfordwhite.com/faq ("can last 10 years or more", warranty coverage and transfer; length shown by Warranty Check); warrantycenter.bradfordwhite.com (200); cpsc.gov 2002 recall (serials "YD" through YE 1395234, sold April–May 2002); Energy Trust PDF (A = 1964, 1984, 2004; Jetglas listed). All opened 2026-11-13.
 
 **Uncertain:** where exactly the plate sits is shown only in an image on Bradford White's site; our text says "outer jacket" and points to their guide.
+
+## Update 2026-12-22 (GSC push)
+Added the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.

@@ -45,3 +45,6 @@ Named sources next to the result (CPSC recall, Whirlpool's own warranty PDF and 
 **Not linked:** waterheaterrecall.com (TLS certificate failed from our checker); the CPSC notice is linked instead.
 
 **Uncertain:** whether every Whirlpool-branded water heater ever sold was American-made; the page says to use the label year if the serial does not fit.
+
+## Update 2026-12-22 (GSC push)
+Added "age by serial number" table (where the year digits sit, computed from the page's own decoder pattern; a test checks it against the decoder) and the "Serial number examples from other brands" table linking all sibling brand pages. No new outside facts, so no new sources.
