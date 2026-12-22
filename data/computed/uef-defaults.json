@@ -65,7 +65,7 @@
       "rows": [
         {
           "label": "Gas tank (standard vent)",
-          "typical": "0.64",
+          "typical": "0.635",
           "range": "0.58–0.66"
         },
         {
@@ -90,8 +90,8 @@
         },
         {
           "label": "Electric tankless",
-          "typical": "0.94",
-          "range": "0.93–0.94"
+          "typical": "0.935",
+          "range": "0.93–0.935"
         }
       ],
       "source": "Rheem spec sheets, ENERGY STAR certified list and criteria, 10 CFR 430.32(d)",

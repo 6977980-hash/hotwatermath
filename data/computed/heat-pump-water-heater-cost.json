@@ -171,7 +171,7 @@
         "fromGas": "4,138",
         "fromGasRange": "3,185–6,298",
         "fromElNum": 3538,
-        "fhr": "87"
+        "fhr": "86.5"
       }
     },
     "life": 13,
@@ -608,7 +608,7 @@
         },
         {
           "size": "80 gallons",
-          "fhr": "87",
+          "fhr": "86.5",
           "unit": "2,378",
           "fromEl": "3,538",
           "fromGas": "4,138"

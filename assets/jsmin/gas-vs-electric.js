@@ -1,6 +1,6 @@
 import { PHYSICS, annualHeatBtu } from './formulas.js';
 import { placeFor, gallonsFor, operatingCosts } from './cost-model.js';
-import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatCurrency, formatNumber, checkLimits, invalidResult } from './ui.js';
+import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatCurrency, formatNumber, checkLimits, invalidResult, formatUef } from './ui.js';
 const usd = (v) => formatCurrency(v);
 const an = (s) => (/^[aeiou]/i.test(s) ? `an ${s}` : `a ${s}`);
 const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -25,7 +25,7 @@ export function describe(v, cfg) {
 	const where = v.state && m.states[v.state] ? `${place.name}` : 'U.S. average';
 	const cheaperTank = gas.year <= el.year ? gas : el;
 	const otherTank = cheaperTank === gas ? el : gas;
-	const rows = op.rows.map((r) => ({ type: r.label, uef: formatNumber(r.uef, 2), use: energy(r.use), month: usd(r.month), year: usd(r.year) }));
+	const rows = op.rows.map((r) => ({ type: r.label, uef: formatUef(r.uef), use: energy(r.use), month: usd(r.month), year: usd(r.year) }));
 	return {
 		status: cheaperTank === gas ? 'ok' : 'warn',
 		statusLabel: `Cheapest to run: ${sorted[0].label}`,
@@ -38,7 +38,7 @@ export function describe(v, cfg) {
 				? `Propane: gallons = heat ÷ ${formatNumber(m.propane.btuPerGallon)} BTU per gallon (EIA) ÷ UEF; × $${prices.usdPerGallonPropane}/gal`
 				: `Gas: therms = heat ÷ ${formatNumber(PHYSICS.btuPerTherm)} ÷ UEF; × $${prices.usdPerTherm}/therm`,
 			`Electric: kWh = heat ÷ ${formatNumber(PHYSICS.btuPerKwh)} ÷ UEF; × $${prices.usdPerKwh}/kWh`,
-			...op.rows.map((r) => `${r.label} (UEF ${formatNumber(r.uef, 2)}): ${energy(r.use)} → ${usd(r.year)}/yr`),
+			...op.rows.map((r) => `${r.label} (UEF ${formatUef(r.uef)}): ${energy(r.use)} → ${usd(r.year)}/yr`),
 		].join('\n'),
 		table: { caption: 'Yearly operating cost by type', columns: [{ key: 'type', label: 'Type' }, { key: 'uef', label: 'UEF', num: true }, { key: 'use', label: 'Energy/yr', num: true }, { key: 'month', label: 'Per month', num: true }, { key: 'year', label: 'Per year', num: true }], rows },
 		rows: op.rows,

@@ -88,15 +88,15 @@ $hwm_rule = (array) hwm_raw( $hwm_tr, 'rules' );
 <p class="notice notice--warn">When the rise is above <?php echo esc_html( (string) ( $hwm_rule['coldClimateRiseF'] ?? '' ) ); ?> °F and the flow is above <?php echo esc_html( (string) ( $hwm_rule['coldClimateGpm'] ?? '' ) ); ?> GPM, the calculator warns that a single electric unit is rarely enough. That threshold is our own rule of thumb; the size chart above shows why.</p>
 
 <h2>What size tankless water heater for a family of 4?</h2>
-<p>A family of four usually wants two showers and a bathroom faucet at once, about <?php echo esc_html( (string) hwm_value( $hwm_c, 'climate.0.gpm' ) ); ?> GPM. The size that covers it depends on your state, because the temperature rise changes with the climate.</p>
+<p>A family of four usually wants two showers and a bathroom faucet at once, about <?php echo esc_html( (string) hwm_value( $hwm_c, 'climate.0.mixedGpm' ) ); ?> GPM at the fixtures. The size that covers it depends on your state: colder incoming water needs a bigger rise and a larger share of hot water in the mix.</p>
 <?php $hwm_climate = (array) hwm_raw( $hwm_c, 'climate' ); ?>
 <div class="table-wrap" role="region" aria-label="Family of four by climate" tabindex="0">
 	<table>
-		<caption>Two showers and a bathroom faucet (<?php echo esc_html( (string) hwm_value( $hwm_c, 'climate.0.gpm' ) ); ?> GPM) by state</caption>
-		<thead><tr><th scope="col">State</th><th scope="col" class="num">Coldest-month water (°F)</th><th scope="col" class="num">Rise (°F)</th><th scope="col" class="num">Gas input (BTU/h)</th><th scope="col" class="num">Gas units</th><th scope="col" class="num">Electric (kW)</th></tr></thead>
+		<caption>Two showers and a bathroom faucet (<?php echo esc_html( (string) hwm_value( $hwm_c, 'climate.0.mixedGpm' ) ); ?> GPM at the fixtures) by state</caption>
+		<thead><tr><th scope="col">State</th><th scope="col" class="num">Coldest-month water (°F)</th><th scope="col" class="num">Rise (°F)</th><th scope="col" class="num">Hot water (GPM)</th><th scope="col" class="num">Gas input (BTU/h)</th><th scope="col" class="num">Gas units</th><th scope="col" class="num">Electric (kW)</th></tr></thead>
 		<tbody>
 			<?php foreach ( $hwm_climate as $hwm_r ) : ?>
-				<tr><th scope="row"><?php echo esc_html( (string) $hwm_r['name'] ); ?></th><td class="num"><?php echo esc_html( (string) $hwm_r['inlet'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['rise'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['gasInput'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['gasUnits'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['kw'] ); ?></td></tr>
+				<tr><th scope="row"><?php echo esc_html( (string) $hwm_r['name'] ); ?></th><td class="num"><?php echo esc_html( (string) $hwm_r['inlet'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['rise'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['gpm'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['gasInput'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['gasUnits'] ); ?></td><td class="num"><?php echo esc_html( (string) $hwm_r['kw'] ); ?></td></tr>
 			<?php endforeach; ?>
 		</tbody>
 	</table>

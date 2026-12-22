@@ -16,6 +16,8 @@ export function describe(v, cfg) {
 		`Installation adds about ${usd(est.typical - est.unit.typical)} for labor${extrasSum.length ? ` and ${extrasSum.length} extra${extrasSum.length > 1 ? 's' : ''}` : ''} in ${where} (price factor ${formatNumber(est.multiplier, 2)}).`,
 		extras.includes('permit') ? '' : 'No permit or haul-away is included; most places require a permit to replace a water heater.',
 	].filter(Boolean).join(' ');
+	const req = cfg.required?.[v.state];
+	const reqText = req && !extras.includes(req.extra) ? ` ${req.why}: tick "Code items" to add about ${usd(m.extras[req.extra].typical * est.multiplier)}.` : '';
 	const formula = [
 		`Unit (typical) = ${usd(est.unit.typical)}`,
 		`Labor = ${usd(m.labor[type].typical)} × ${formatNumber(est.multiplier, 3)} = ${usd(labor.typical)}`,
@@ -26,7 +28,7 @@ export function describe(v, cfg) {
 	return {
 		statusLabel: 'Installed estimate',
 		headline: `About ${usd(est.typical)} installed`,
-		explain: `${explain} Range: ${usd(est.low)} to ${usd(est.high)}.`,
+		explain: `${explain} Range: ${usd(est.low)} to ${usd(est.high)}.${reqText}`,
 		formula,
 		table: { caption: 'Itemized estimate', columns: [{ key: 'item', label: 'Item' }, { key: 'low', label: 'Low', num: true }, { key: 'typical', label: 'Typical', num: true }, { key: 'high', label: 'High', num: true }], rows, total: { item: 'Total', low: usd(est.low), typical: usd(est.typical), high: usd(est.high) } },
 		estimate: est,

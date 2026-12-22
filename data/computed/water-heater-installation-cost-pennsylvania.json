@@ -311,6 +311,7 @@
     ],
     "heehrMax": "1,750",
     "presetExtras": [],
+    "codeAdd": "",
     "rebPrograms": [
       {
         "sponsor": "PPL Electric Utilities",
@@ -557,7 +558,7 @@
       "rows": [
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "247",
           "us": "242",
           "own": "4,257"
@@ -585,7 +586,7 @@
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "653",
           "us": "561",
           "own": "8,044"
@@ -798,7 +799,7 @@
           "cost": "23"
         }
       ],
-      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.64, EIA 2025 Pennsylvania prices",
+      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.635, EIA 2025 Pennsylvania prices",
       "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html",
       "sourceDate": "2026-11-12"
     },

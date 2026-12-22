@@ -21,6 +21,7 @@ import { estimateInstalled, defaultExtras, operatingCosts, gallonsFor } from '..
 import { describe as describeCost } from '../assets/js/cost-calculator.js';
 import { describe as describeTco } from '../assets/js/tankless-vs-tank.js';
 import { describe as describeOp } from '../assets/js/gas-vs-electric.js';
+import { formatUef } from '../assets/js/ui.js';
 import { describe as describeHp } from '../assets/js/heat-pump-savings.js';
 import { describe as describeEt } from '../assets/js/expansion-tank.js';
 import { describe as describeMl, readModel } from '../assets/js/model-lookup.js';
@@ -108,6 +109,8 @@ const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 const d = Object.fromEntries(INPUTS.filter((f) => f.endsWith('.json')).map((f) => [f.replace(/^data\/|\.json$/g, ''), read(f)]));
 const r = (v, n = 0) => Math.round(v * 10 ** n) / 10 ** n;
 const fmt = (v, n = 0) => Number(v).toLocaleString('en-US', { minimumFractionDigits: n, maximumFractionDigits: n });
+/** Median first hour rating: keep the half gallon, so 68.5 never reads as 69. */
+const fmtFhr = (v) => fmt(v, 1).replace(/\.0$/, '');
 const derived = (from) => ({ source: `Computed by npm run build:data from ${from} with assets/js/formulas.js`, sourceUrl: 'https://hotwatermath.com/methodology/', sourceDate: d.site.defaults.defaultElectricRateUsdPerKwh.sourceDate });
 const table = (caption, columns, rows, src) => ({ caption, columns, rows, source: src.source, sourceUrl: src.sourceUrl, sourceDate: src.sourceDate });
 const states = Object.entries(d['groundwater-temp-by-state'].states).sort((a, b) => a[1].name.localeCompare(b[1].name));
@@ -209,7 +212,7 @@ const limitsOf = (tool) => d['input-limits'].tools[tool];
 					{ key: 'range', label: 'Range', unit: 'gal', num: true },
 					{ key: 'n', label: 'Models', num: true },
 				],
-				rows.map((x) => ({ fuel: fuelLabel[x.fuel], size: x.nominalGallons, typical: fmt(x.fhrTypical), range: `${fmt(x.fhrLow)}–${fmt(x.fhrHigh)}`, n: x.n })),
+				rows.map((x) => ({ fuel: fuelLabel[x.fuel], size: x.nominalGallons, typical: fmtFhr(x.fhrTypical), range: `${fmt(x.fhrLow)}–${fmt(x.fhrHigh)}`, n: x.n })),
 				{ source: 'Rheem Performance spec sheets (gas, electric); ENERGY STAR certified list (heat pump)', sourceUrl: fh.meta.sourceUrl, sourceDate: fh.meta.sourceDate },
 			),
 		},
@@ -239,7 +242,7 @@ const limitsOf = (tool) => d['input-limits'].tools[tool];
 			uef: table(
 				'Uniform Energy Factor (UEF) by water heater type',
 				[{ key: 'label', label: 'Type' }, { key: 'typical', label: 'Default', num: true }, { key: 'range', label: 'Range', num: true }],
-				Object.values(types).map((t) => ({ label: t.label, typical: fmt(t.typical, 2), range: t.low === t.high ? fmt(t.low, 2) : `${fmt(t.low, 2)}–${fmt(t.high, 2)}` })),
+				Object.values(types).map((t) => ({ label: t.label, typical: formatUef(t.typical), range: t.low === t.high ? formatUef(t.low) : `${formatUef(t.low)}–${formatUef(t.high)}` })),
 				{ source: 'Rheem spec sheets, ENERGY STAR certified list and criteria, 10 CFR 430.32(d)', sourceUrl: u.meta.sourceUrl, sourceDate: u.meta.sourceDate },
 			),
 		},
@@ -903,12 +906,12 @@ const madeLabel = (m) => (m.month ? `${MONTHS[m.month - 1]} ${m.year}` : `${m.ye
 		defaultInputs: { people: defPeople, counts: defCounts, fuel: 'gas', margin: false },
 		default: null,
 		defaultCase: { phd: fmt(s0.phd), fhr: fmt(s0.fhr), gas: s0.gas.nominalGallons, electric: s0.electric.nominalGallons, heatpump: s0.heatpump.nominalGallons, marginFhr: fmt(sMargin.fhr), marginPct: fmt(ph.margin.share * 100), preset: presetText(defCounts) },
-		example: { counts: defCounts, people: defPeople, lines: ACTIVITY_KEYS.filter((k) => defCounts[k]).map((k) => ({ label: ph.activities[k].label, count: defCounts[k], gallons: ph.activities[k].gallons, total: defCounts[k] * ph.activities[k].gallons })), phd: fmt(s0.phd), fhr: fmt(s0.fhr), gas: s0.gas.nominalGallons, gasFhr: fmt(s0.gas.row.fhrTypical), electric: s0.electric.nominalGallons, electricFhr: fmt(s0.electric.row.fhrTypical), heatpump: s0.heatpump.nominalGallons, heatpumpFhr: fmt(s0.heatpump.row.fhrTypical) },
+		example: { counts: defCounts, people: defPeople, lines: ACTIVITY_KEYS.filter((k) => defCounts[k]).map((k) => ({ label: ph.activities[k].label, count: defCounts[k], gallons: ph.activities[k].gallons, total: defCounts[k] * ph.activities[k].gallons })), phd: fmt(s0.phd), fhr: fmt(s0.fhr), gas: s0.gas.nominalGallons, gasFhr: fmtFhr(s0.gas.row.fhrTypical), electric: s0.electric.nominalGallons, electricFhr: fmtFhr(s0.electric.row.fhrTypical), heatpump: s0.heatpump.nominalGallons, heatpumpFhr: fmtFhr(s0.heatpump.row.fhrTypical) },
 		ahri: { phd: fmt(ahriS.phd), published: ahri.peakHourDemand },
 		compare: {
-			gas40: fmt(g40.fhrTypical), gas50: fmt(g50.fhrTypical), elec40: fmt(e40.fhrTypical), elec50: fmt(e50.fhrTypical), hp50: fmt(hp50.fhrTypical),
+			gas40: fmtFhr(g40.fhrTypical), gas50: fmtFhr(g50.fhrTypical), elec40: fmtFhr(e40.fhrTypical), elec50: fmtFhr(e50.fhrTypical), hp50: fmtFhr(hp50.fhrTypical),
 			gas40Range: `${fmt(g40.fhrLow)}–${fmt(g40.fhrHigh)}`, gas50Range: `${fmt(g50.fhrLow)}–${fmt(g50.fhrHigh)}`,
-			gasVsElec50: fmt(g50.fhrTypical - e50.fhrTypical), step40to50Gas: fmt(g50.fhrTypical - g40.fhrTypical), step40to50Elec: fmt(e50.fhrTypical - e40.fhrTypical),
+			gasVsElec50: fmtFhr(g50.fhrTypical - e50.fhrTypical), step40to50Gas: fmtFhr(g50.fhrTypical - g40.fhrTypical), step40to50Elec: fmtFhr(e50.fhrTypical - e40.fhrTypical),
 		},
 		byPeople: byPeople.map((x) => ({ n: x.n, phd: fmt(x.s.phd), fhr: fmt(x.s.fhr), gas: x.s.gas.fits === 'none' ? '' : x.s.gas.nominalGallons, electric: x.s.electric.fits === 'none' ? '' : x.s.electric.nominalGallons, heatpump: x.s.heatpump.fits === 'none' ? '' : x.s.heatpump.nominalGallons })),
 		crossChecks: xc,
@@ -1091,7 +1094,9 @@ const pct = (ours, theirs) => r(((ours - theirs) / theirs) * 100, 1);
 		{ id: 'doe-tankless', label: 'Gas tankless replacing a gas tankless, U.S. average', ours: `$${g('gas_tankless_whole').typical}`, published: 'DOE average installed cost $2,087 (2023 dollars, baseline gas tankless)', diffPct: pct(g('gas_tankless_whole').typicalNum, 2087), why: 'Close. Our equipment median is a whole-house unit (8 GPM or more); our labor plus permit ($1,110 typical) matches DOE’s $1,102 installation average.', ...refLink('doe-gas-tankless-2024') },
 		{ id: 'hd', label: 'Typical water heater installation, all types', ours: `$${g('gas_tank_50').typical} (50-gal gas) to $${g('heat_pump_50').typical} (heat pump)`, published: 'Home Depot data (via This Old House): $1,950 average, $1,600-$5,400 range', match: true, why: 'Industry average, used only as a sanity check: it sits inside our range of common jobs.', ...refLink('industry-this-old-house') },
 	];
-	const client = { model, defaults: { type: df.type, size: df.size, state: df.state, scenario: df.scenario } };
+	// Extras a state's own law makes part of the job (data/state-pages.json notes): the tool reminds you when one is unticked.
+	const required = Object.fromEntries(d['state-pages'].statePages.flatMap((s) => s.notes.filter((n) => n.presetExtra).map((n) => [s.code, { extra: n.presetExtra, why: n.heading }])));
+	const client = { model, defaults: { type: df.type, size: df.size, state: df.state, scenario: df.scenario }, required };
 	const v0 = { type: df.type, size: df.size, state: df.state, scenario: df.scenario, ...Object.fromEntries(defaultExtras(model, df.scenario, df.type).map((x) => [x, true])) };
 	const dd = describeCost(v0, client);
 	const mult = Object.values(model.states).map((x) => x.multiplier);
@@ -1146,7 +1151,7 @@ const pct = (ours, theirs) => r(((ours - theirs) / theirs) * 100, 1);
 		meta: { ...derived('data/energy-prices.json, data/groundwater-temp-by-state.json, data/uef-ranges.json and data/hot-water-use.json'), notes: 'Default result, per-state and per-household tables and EnergyGuide cross-checks for the gas vs electric tool.' },
 		default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, table: d0.table, sources: `Prices: EIA, ${d['energy-prices'].meta.sourceDate.slice(0, 4)} data. Efficiency: median UEF of real models (Rheem spec sheets, ENERGY STAR). Use: DOE FEMP typical day. <a href="/methodology/#gas-vs-electric-water-heater">See our formula checked against federal EnergyGuide labels</a>.` },
 		figures: {
-			us: Object.fromEntries(Object.entries(op0).map(([k, x]) => [k, { year: fmt(x.year), month: fmt(x.month), kwh: x.use.kwh !== undefined ? fmt(x.use.kwh) : '', kwhMonth: x.use.kwh !== undefined ? fmt(x.use.kwh / 12) : '', therms: x.use.therms !== undefined ? fmt(x.use.therms) : '', thermsMonth: x.use.therms !== undefined ? fmt(x.use.therms / 12, 1) : '', uef: fmt(x.uef, 2) }])),
+			us: Object.fromEntries(Object.entries(op0).map(([k, x]) => [k, { year: fmt(x.year), month: fmt(x.month), kwh: x.use.kwh !== undefined ? fmt(x.use.kwh) : '', kwhMonth: x.use.kwh !== undefined ? fmt(x.use.kwh / 12) : '', therms: x.use.therms !== undefined ? fmt(x.use.therms) : '', thermsMonth: x.use.therms !== undefined ? fmt(x.use.therms / 12, 1) : '', uef: formatUef(x.uef) }])),
 			gasWins, hpVsGas, stateCount: stateRows.length,
 			tanklessKwLow: fmt(Math.min(...d.electrical.referenceUnits.map((u) => u.kw))), tanklessKwHigh: fmt(Math.max(...d.electrical.referenceUnits.map((u) => u.kw))),
 			kwhPriceLow: fmt(Math.min(...Object.values(out['energy-prices'].states).map((x) => x.usdPerKwh)), 3), kwhPriceHigh: fmt(Math.max(...Object.values(out['energy-prices'].states).map((x) => x.usdPerKwh)), 3),
@@ -1263,7 +1268,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		const fromEl = job('heat_pump', s.id, 'replace');
 		const fromGas = job('heat_pump', s.id, 'fuelSwitch');
 		const fhr = out['fhr-table'].rows.find((r) => r.fuel === 'heatpump' && r.nominalGallons === Number(s.id));
-		return { size: s.id, unit: fmt(fromEl.unit.typical), unitRange: `${fmt(fromEl.unit.low)}–${fmt(fromEl.unit.high)}`, fromEl: fmt(fromEl.typical), fromElRange: `${fmt(fromEl.low)}–${fmt(fromEl.high)}`, fromGas: fmt(fromGas.typical), fromGasRange: `${fmt(fromGas.low)}–${fmt(fromGas.high)}`, fromElNum: fromEl.typical, fhr: fhr ? fmt(fhr.fhrTypical) : '' };
+		return { size: s.id, unit: fmt(fromEl.unit.typical), unitRange: `${fmt(fromEl.unit.low)}–${fmt(fromEl.unit.high)}`, fromEl: fmt(fromEl.typical), fromElRange: `${fmt(fromEl.low)}–${fmt(fromEl.high)}`, fromGas: fmt(fromGas.typical), fromGasRange: `${fmt(fromGas.low)}–${fmt(fromGas.high)}`, fromElNum: fromEl.typical, fhr: fhr ? fmtFhr(fhr.fhrTypical) : '' };
 	});
 	const stateRows = states.map(([k, s]) => {
 		const e = run({ state: k }).result;
@@ -1297,7 +1302,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			sizes: Object.fromEntries(sizes.map((x) => [x.size, x])), life, paybackGood: client.paybackGoodYears, elFast, gasInLife, gasNever, stateCount: stateRows.length,
 			bestE: { name: sortedE[0].name, saving: fmt(sortedE[0].eSave), payback: payTxt(sortedE[0].ePay) }, worstE: { name: sortedE[sortedE.length - 1].name, saving: fmt(sortedE[sortedE.length - 1].eSave), payback: payTxt(sortedE[sortedE.length - 1].ePay) },
 			bestG: { name: sortedG[0].name, saving: fmt(sortedG[0].gSave), payback: payTxt(sortedG[0].gPay) },
-			lessPct, elKwh: fmt(elKwh), hpKwh: fmt(hpKwh), uef: fmt(model.types.heat_pump.uef, 1), elUef: fmt(model.types.electric_tank.uef, 2), gallons: model.typicalGallons, kwhPrice: model.us.usdPerKwh, thermPrice: model.us.usdPerTherm,
+			lessPct, elKwh: fmt(elKwh), hpKwh: fmt(hpKwh), uef: fmt(model.types.heat_pump.uef, 1), elUef: formatUef(model.types.electric_tank.uef), gallons: model.typicalGallons, kwhPrice: model.us.usdPerKwh, thermPrice: model.us.usdPerTherm,
 			space: fmt(model.extras.heatPumpSpace.typical), spaceLow: fmt(model.extras.heatPumpSpace.low), spaceHigh: fmt(model.extras.heatPumpSpace.high), circuit: fmt(model.extras.circuit.typical), panelLow: fmt(model.extras.panel.low), panelHigh: fmt(model.extras.panel.high), labor: fmt(model.labor.heat_pump.typical), laborLow: fmt(model.labor.heat_pump.low), laborHigh: fmt(model.labor.heat_pump.high),
 			creditEnded: inc.credits[0].placedInServiceThrough, creditPct: inc.credits[0].percent, creditMax: fmt(inc.credits[0].maxUsd), heehr: fmt(hp.rebates.heehrMaxUsd), heehrHousehold: fmt(hp.rebates.heehrHouseholdMaxUsd),
 		},
@@ -1408,7 +1413,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		figures: {
 			s40: jobFig(g.s40), s50: jobFig(g.s50), s75: jobFig(g.s75), fromEl: jobFig(g.fromEl), tankless: jobFig(g.tankless),
 			labor: { low: fmt(model.labor.gas_tank.low), typical: fmt(model.labor.gas_tank.typical), high: fmt(model.labor.gas_tank.high) }, permit: fmt(model.extras.permit.typical), venting: fmt(model.extras.venting.typical), ventingLow: fmt(model.extras.venting.low), ventingHigh: fmt(model.extras.venting.high), gasLine: fmt(model.extras.gasLine.typical), gasLineLow: fmt(model.extras.gasLine.low), gasLineHigh: fmt(model.extras.gasLine.high), codeItems: fmt(model.extras.codeItems.typical), expansion: fmt(model.extras.expansionTank.typical),
-			fhr40: fmt(fhr('gas', 40).fhrTypical), fhr50: fmt(fhr('gas', 50).fhrTypical), fhr75: fmt(fhr('gas', 75).fhrTypical),
+			fhr40: fmtFhr(fhr('gas', 40).fhrTypical), fhr50: fmtFhr(fhr('gas', 50).fhrTypical), fhr75: fmtFhr(fhr('gas', 75).fhrTypical),
 			runYear: op.us.gas_tank.year, runMonth: op.us.gas_tank.month, elRunYear: op.us.electric_tank.year, gasWins: op.gasWins, stateCount: op.stateCount, thermPrice: op.thermPrice,
 			life: model.types.gas_tank.life,
 		},
@@ -1426,7 +1431,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		figures: {
 			s40: jobFig(e.s40), s50: jobFig(e.s50), fromGas: jobFig(e.fromGas), fromGasPanel: jobFig(e.fromGasPanel), hp: jobFig(e.hp), tankless: jobFig(e.tankless),
 			labor: { low: fmt(model.labor.electric_tank.low), typical: fmt(model.labor.electric_tank.typical), high: fmt(model.labor.electric_tank.high) }, permit: fmt(model.extras.permit.typical), circuit: fmt(model.extras.circuit.typical), circuitLow: fmt(model.extras.circuit.low), circuitHigh: fmt(model.extras.circuit.high), panel: fmt(model.extras.panel.typical), panelLow: fmt(model.extras.panel.low), panelHigh: fmt(model.extras.panel.high), expansion: fmt(model.extras.expansionTank.typical),
-			fhr40: fmt(fhr('electric', 40).fhrTypical), fhr50: fmt(fhr('electric', 50).fhrTypical), gas40: fmt(fhr('gas', 40).fhrTypical), gas50: fmt(fhr('gas', 50).fhrTypical),
+			fhr40: fmtFhr(fhr('electric', 40).fhrTypical), fhr50: fmtFhr(fhr('electric', 50).fhrTypical), gas40: fmtFhr(fhr('gas', 40).fhrTypical), gas50: fmtFhr(fhr('gas', 50).fhrTypical),
 			elementKw: op.elementKw, elementKwLow: op.elementKwLow, elementKwHigh: op.elementKwHigh, breakerAmps: hpe.breakerAmps, wireGauge: hpe.wireGauge,
 			runYear: op.us.electric_tank.year, runMonth: op.us.electric_tank.month, kwh: op.us.electric_tank.kwh, hpRunYear: op.us.heat_pump.year, kwhPrice: op.kwhPrice, hpExtra: fmt(e.hp.typical - e.s50.typical), hpSaving: fmt(op.us.electric_tank.year.replace(/,/g, '') - op.us.heat_pump.year.replace(/,/g, '')),
 			maxElectricGallons: d['uef-ranges'].federalMinimums.electricResistanceMaxGallons, life: model.types.electric_tank.life,
@@ -1462,11 +1467,11 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	const hp80 = fr('heatpump', 80);
 	const hp50 = fr('heatpump', 50);
 	const g75 = fr('gas', 75);
-	const c = (x) => ({ ...x, fhr40: fmt(x.fhr40, 1).replace(/\.0$/, ''), fhr50: fmt(x.fhr50, 1).replace(/\.0$/, ''), unit40: fmt(x.unit40), unit50: fmt(x.unit50), inst40: fmt(x.inst40), inst50: fmt(x.inst50), unitDiff: fmt(x.unit50 - x.unit40), instDiff: fmt(x.inst50 - x.inst40), fhrDiff: fmt(x.fhr50 - x.fhr40, 1).replace(/\.0$/, ''), showers40: Math.floor(x.fhr40 / d['peak-hour-demand'].activities.shower.gallons), showers50: Math.floor(x.fhr50 / d['peak-hour-demand'].activities.shower.gallons), uef40: fmt(x.uef40, 2), uef50: fmt(x.uef50, 2), in40: fmt(x.in40, 1).replace(/\.0$/, ''), in50: fmt(x.in50, 1).replace(/\.0$/, '') });
+	const c = (x) => ({ ...x, fhr40: fmt(x.fhr40, 1).replace(/\.0$/, ''), fhr50: fmt(x.fhr50, 1).replace(/\.0$/, ''), unit40: fmt(x.unit40), unit50: fmt(x.unit50), inst40: fmt(x.inst40), inst50: fmt(x.inst50), unitDiff: fmt(x.unit50 - x.unit40), instDiff: fmt(x.inst50 - x.inst40), fhrDiff: fmt(x.fhr50 - x.fhr40, 1).replace(/\.0$/, ''), showers40: Math.floor(x.fhr40 / d['peak-hour-demand'].activities.shower.gallons), showers50: Math.floor(x.fhr50 / d['peak-hour-demand'].activities.shower.gallons), uef40: formatUef(x.uef40), uef50: formatUef(x.uef50), in40: fmt(x.in40, 1).replace(/\.0$/, ''), in50: fmt(x.in50, 1).replace(/\.0$/, '') });
 	const ph = d['peak-hour-demand'];
 	out['40-vs-50-gallon-water-heater'] = {
 		meta: { ...derived('data/fhr-to-tank-size.json, data/household-size-guides.json and the cost calculator model'), notes: 'Figures and tables for the 40 vs 50 gallon article. "Fits up to N people" is our reading of American Water Heater’s first hour rating bands: the largest household whose band starts at or below the size’s typical FHR.' },
-		figures: { gas: c(gas), el: c(el), hp50: fmt(hp50.fhrTypical, 1).replace(/\.0$/, ''), hp80: fmt(hp80.fhrTypical, 1).replace(/\.0$/, ''), hp80Range: `${fmt(hp80.fhrLow)}–${fmt(hp80.fhrHigh)}`, g75: fmt(g75.fhrTypical), hp80Inst: fmt(job('heat_pump', '80', 'replace').typical), hp50Inst: fmt(job('heat_pump', '50', 'replace').typical), g75Inst: fmt(job('gas_tank', '75', 'replace').typical), americanRows: am },
+		figures: { gas: c(gas), el: c(el), hp50: fmt(hp50.fhrTypical, 1).replace(/\.0$/, ''), hp80: fmt(hp80.fhrTypical, 1).replace(/\.0$/, ''), hp80Range: `${fmt(hp80.fhrLow)}–${fmt(hp80.fhrHigh)}`, g75: fmtFhr(g75.fhrTypical), hp80Inst: fmt(job('heat_pump', '80', 'replace').typical), hp50Inst: fmt(job('heat_pump', '50', 'replace').typical), g75Inst: fmt(job('gas_tank', '75', 'replace').typical), americanRows: am },
 		tables: {
 			compare: table('40-gallon vs 50-gallon water heater, side by side', [{ key: 'what', label: '' }, { key: 'g40', label: 'Gas 40', num: true }, { key: 'g50', label: 'Gas 50', num: true }, { key: 'e40', label: 'Electric 40', num: true }, { key: 'e50', label: 'Electric 50', num: true }], [
 				{ what: 'First hour rating, typical (gal)', g40: c(gas).fhr40, g50: c(gas).fhr50, e40: c(el).fhr40, e50: c(el).fhr50 },
@@ -1646,7 +1651,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		figures: {
 			costLow: fmt(cost.low), costHigh: fmt(cost.high), costTypical: fmt(cost.typical), costYear: sw.installedCost.year, upkeep: fmt(upkeep),
 			elInstalled: fmt(elJob.typical), gasInstalled: fmt(gasJob.typical), extraE: fmt(cost.typical - elJob.typical), extraG: fmt(cost.typical - gasJob.typical),
-			gallons: model.typicalGallons, setpoint: model.setpointF, uefE: fmt(uefE, 2), uefG: fmt(uefG, 2), life,
+			gallons: model.typicalGallons, setpoint: model.setpointF, uefE: formatUef(uefE), uefG: formatUef(uefG), life,
 			stateCount: rows.length, missing: states.filter(([k]) => !sw.resource[k]).map(([, s]) => s.name).join(', '),
 			inLifeE, inLifeG,
 			best: { name: byE[0].name, city: byE[0].city, eSave: fmt(byE[0].eSave), ePay: payTxt(byE[0].ePay) },
@@ -1734,7 +1739,10 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		const slug = `water-heater-installation-cost/${s.slug}`;
 		const reg = pagesReg.find((p) => p.slug === slug);
 		if (!reg) throw new Error(`data/pages.json has no entry for ${slug}`);
-		const j = { g40: job('gas_tank', '40', 'replace', k), g50: job('gas_tank', '50', 'replace', k), e40: job('electric_tank', '40', 'replace', k), e50: job('electric_tank', '50', 'replace', k), hp50: job('heat_pump', '50', 'replace', k), hpGas: job('heat_pump', '50', 'fuelSwitch', k), gTl: job('gas_tankless', 'whole', 'replace', k), toTl: job('gas_tankless', 'whole', 'toTankless', k), eTl: job('electric_tankless', 'whole', 'replace', k), g50code: job('gas_tank', '50', 'replace', k, ['expansionTank', 'codeItems']) };
+		// Extras a state's own law makes part of every job (California: earthquake straps) are in every price on its page.
+		const presetExtras = s.notes.map((n) => n.presetExtra).filter(Boolean);
+		const baseG50 = job('gas_tank', '50', 'replace', k); // like for like, as in the 51-state tables
+		const j = { g40: job('gas_tank', '40', 'replace', k, presetExtras), g50: job('gas_tank', '50', 'replace', k, presetExtras), e40: job('electric_tank', '40', 'replace', k, presetExtras), e50: job('electric_tank', '50', 'replace', k, presetExtras), hp50: job('heat_pump', '50', 'replace', k, presetExtras), hpGas: job('heat_pump', '50', 'fuelSwitch', k, presetExtras), gTl: job('gas_tankless', 'whole', 'replace', k, presetExtras), toTl: job('gas_tankless', 'whole', 'toTankless', k, presetExtras), eTl: job('electric_tankless', 'whole', 'replace', k, presetExtras), g50code: job('gas_tank', '50', 'replace', k, [...new Set(['expansionTank', 'codeItems', ...presetExtras])]) };
 		const op = opFor(k);
 		const gYear = yearOf(op, 'gas_tank');
 		const eYear = yearOf(op, 'electric_tank');
@@ -1758,7 +1766,6 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		const wh = s.waterHeating;
 		const elecFirst = wh.electricPct > wh.gasPct;
 		const mainType = elecFirst ? 'electric_tank' : 'gas_tank';
-		const presetExtras = s.notes.map((n) => n.presetExtra).filter(Boolean);
 		const v = { type: mainType, size: '50', state: k, scenario: 'replace', ...Object.fromEntries([...defaultExtras(model, 'replace', mainType), ...presetExtras].map((x) => [x, true])) };
 		const dd = describeCost(v, costClient);
 		const ep = out['energy-prices'].states[k];
@@ -1779,7 +1786,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		// Metro areas: the same job priced with each metro's BEA price parity instead of the state's.
 		const metros = d['metro-price-parities'].metrosByState[k].map((mt) => {
 			const mm = { ...model, states: { ...model.states, METRO: { ...st, multiplier: mt.rppAllItems / 100 } } };
-			const mj = (type) => estimateInstalled(mm, { type, size: '50', state: 'METRO', extras: defaultExtras(mm, 'replace', type) });
+			const mj = (type) => estimateInstalled(mm, { type, size: '50', state: 'METRO', extras: [...defaultExtras(mm, 'replace', type), ...presetExtras] });
 			return { name: mt.name, rpp: mt.rppAllItems, year: mt.year, g50: mj('gas_tank').typical, e50: mj('electric_tank').typical, sourceUrl: mt.sourceUrl };
 		});
 		const mSorted = [...metros].sort((a, b) => a.g50 - b.g50);
@@ -1799,7 +1806,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			inletAnnual: fmt(inl.annualAvg, 1), inletWinter: fmt(inl.coldestMonth, 1), inletSummer: fmt(inl.warmestMonth, 1), riseW: fmt(riseW, 1), riseA: fmt(riseA, 1), riseS: fmt(riseS, 1),
 			refModel: `${ref.maker} ${ref.model}`, refInput: fmt(ref.inputBtuh), gpmW: fmt(gW, 1), gpmA: fmt(gA, 1), gpmS: fmt(gS, 1), showerGpm: fmt(showerGpm, 1), showersW: Math.floor(gW / showerGpm), showersS: Math.floor(gS / showerGpm), seasonLossPct: Math.round((1 - gW / gS) * 100),
 			electricPct: wh.electricPct, gasPct: wh.gasPct, propanePct: wh.propanePct, fuelOilPct: wh.fuelOilPct ?? 0, homesMillion: fmt(wh.homesMillion, 2), elecFirst, mainType, mainLabel: model.types[mainType].label,
-			hpPaysInLife: hpPay !== null && hpPay <= model.types.heat_pump.life, elecMajority: wh.electricPct >= 50, gasMajority: wh.gasPct >= 50, fuelOilShown: (wh.fuelOilPct ?? 0) > 0, gasTanklessSave: fmt(gYear - yearOf(op, 'gas_tankless')), gasTanklessYear: fmt(yearOf(op, 'gas_tankless')), tlPremium: fmt(j.toTl.typical - j.g50.typical), coldMonth: coldM.month, coldMonthInlet: coldM.inlet, coldMonthCost: coldM.cost, warmMonth: warmM.month, warmMonthInlet: warmM.inlet, warmMonthCost: warmM.cost, winterExtraPct: Math.round((F.temperatureRise(setF, coldM.inletNum) / F.temperatureRise(setF, warmM.inletNum) - 1) * 100), metroCount: metros.length, metroFirst: { city: metros[0].name.split(', ')[0].split('-')[0], name: metros[0].name, g50: fmt(metros[0].g50), e50: fmt(metros[0].e50), rpp: fmt(metros[0].rpp, 1) }, metroLeadCities: (() => { const c = metros.slice(0, 3).map((x) => x.name.split(', ')[0].split('-')[0]); return c.join(', '); })(), metroCheap: { name: mSorted[0].name, g50: fmt(mSorted[0].g50), e50: fmt(mSorted[0].e50), rpp: fmt(mSorted[0].rpp, 1) }, metroDear: { name: mSorted[mSorted.length - 1].name, g50: fmt(mSorted[mSorted.length - 1].g50), e50: fmt(mSorted[mSorted.length - 1].e50), rpp: fmt(mSorted[mSorted.length - 1].rpp, 1) }, metroSpread: fmt(mSorted[mSorted.length - 1].g50 - mSorted[0].g50), metroSkipped: metroSkipped.join('; '), metroYear: metros[0].year, rebate: s.rebate, notes: s.notes, heehrMax: fmt(sp.references.heehrHpwhMaxUsd.value), presetExtras,
+			hpPaysInLife: hpPay !== null && hpPay <= model.types.heat_pump.life, elecMajority: wh.electricPct >= 50, gasMajority: wh.gasPct >= 50, fuelOilShown: (wh.fuelOilPct ?? 0) > 0, gasTanklessSave: fmt(gYear - yearOf(op, 'gas_tankless')), gasTanklessYear: fmt(yearOf(op, 'gas_tankless')), tlPremium: fmt(j.toTl.typical - j.g50.typical), coldMonth: coldM.month, coldMonthInlet: coldM.inlet, coldMonthCost: coldM.cost, warmMonth: warmM.month, warmMonthInlet: warmM.inlet, warmMonthCost: warmM.cost, winterExtraPct: Math.round((F.temperatureRise(setF, coldM.inletNum) / F.temperatureRise(setF, warmM.inletNum) - 1) * 100), metroCount: metros.length, metroFirst: { city: metros[0].name.split(', ')[0].split('-')[0], name: metros[0].name, g50: fmt(metros[0].g50), e50: fmt(metros[0].e50), rpp: fmt(metros[0].rpp, 1) }, metroLeadCities: (() => { const c = metros.slice(0, 3).map((x) => x.name.split(', ')[0].split('-')[0]); return c.join(', '); })(), metroCheap: { name: mSorted[0].name, g50: fmt(mSorted[0].g50), e50: fmt(mSorted[0].e50), rpp: fmt(mSorted[0].rpp, 1) }, metroDear: { name: mSorted[mSorted.length - 1].name, g50: fmt(mSorted[mSorted.length - 1].g50), e50: fmt(mSorted[mSorted.length - 1].e50), rpp: fmt(mSorted[mSorted.length - 1].rpp, 1) }, metroSpread: fmt(mSorted[mSorted.length - 1].g50 - mSorted[0].g50), metroSkipped: metroSkipped.join('; '), metroYear: metros[0].year, rebate: s.rebate, notes: s.notes, heehrMax: fmt(sp.references.heehrHpwhMaxUsd.value), presetExtras, codeAdd: presetExtras.length ? fmt(j.g50.typical - baseG50.typical) : '',
 		};
 		// State-only sections (audit F-16): sourced utility and state rebates (data/hpwh-rebates.json) and the
 		// hand-written "what makes it different" text, whose {tokens} are filled from this state's own figures.
@@ -1841,9 +1848,9 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 		if (s.notes.length) hl.push(...s.notes.map((n) => n.heading + '.'));
 		if (hl.length < 2) throw new Error(`${st.name}: fewer than two state-specific highlights; add a rule or a sourced note.`);
 		fig.highlights = hl;
-		index.push({ code: k, name: st.name, slug, g50: j.g50.typical, e50: j.e50.typical, hp50: j.hp50.typical, mult: st.multiplier, electricPct: wh.electricPct, gasPct: wh.gasPct, kwh: st.usdPerKwh, therm: st.usdPerTherm });
+		index.push({ code: k, name: st.name, slug, codeAdd: fig.codeAdd, g50: baseG50.typical, e50: job('electric_tank', '50', 'replace', k).typical, hp50: job('heat_pump', '50', 'replace', k).typical, mult: st.multiplier, electricPct: wh.electricPct, gasPct: wh.gasPct, kwh: st.usdPerKwh, therm: st.usdPerTherm });
 		const usRow = (label, a, b) => ({ label, state: a, us: b });
-		const cmpCols = [{ key: 'label', label: 'Job (like-for-like replacement)' }, { key: 'state', label: st.name, unit: '$', num: true }, { key: 'us', label: 'U.S. average', unit: '$', num: true }];
+		const cmpCols = [{ key: 'label', label: 'Job (like-for-like replacement)' }, { key: 'state', label: presetExtras.length ? `${st.name}, with code items` : st.name, unit: '$', num: true }, { key: 'us', label: 'U.S. average', unit: '$', num: true }];
 		const runCols = [{ key: 'label', label: 'Type' }, { key: 'uef', label: 'UEF', num: true }, { key: 'state', label: `${st.name}, per year`, unit: '$', num: true }, { key: 'us', label: 'U.S. average, per year', unit: '$', num: true }, { key: 'own', label: `Installed + ${years} years of energy`, unit: '$', num: true }];
 		const ownOf = { gas_tank: ownG, electric_tank: ownE, heat_pump: ownH };
 		const instOf = { gas_tank: j.g50.typical, electric_tank: j.e50.typical, heat_pump: j.hp50.typical, gas_tankless: j.gTl.typical, electric_tankless: j.eTl.typical };
@@ -1854,12 +1861,12 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			tables: {
 				compare: table(`${st.name} vs U.S. average: installed cost, typical`, cmpCols, [
 					usRow('40-gallon gas tank', fmt(j.g40.typical), fmt(job('gas_tank', '40', 'replace').typical)), usRow('50-gallon gas tank', fmt(j.g50.typical), fmt(usJob.g50.typical)), usRow('40-gallon electric tank', fmt(j.e40.typical), fmt(job('electric_tank', '40', 'replace').typical)), usRow('50-gallon electric tank', fmt(j.e50.typical), fmt(usJob.e50.typical)), usRow('50-gallon heat pump (replacing electric)', fmt(j.hp50.typical), fmt(usJob.hp50.typical)), usRow('Gas tankless (replacing tankless)', fmt(j.gTl.typical), fmt(usJob.gTl.typical)), usRow('Gas tank to gas tankless', fmt(j.toTl.typical), fmt(usJob.toTl.typical)),
-				], { ...costSrc, source: `${costSrc.source}; ${st.name} labor and extras × BEA price factor ${fmt(st.multiplier, 3)}` }),
+				], { ...costSrc, source: `${costSrc.source}; ${st.name} labor and extras × BEA price factor ${fmt(st.multiplier, 3)}${presetExtras.length ? `; ${st.name} prices include code items ($${fig.codeAdd}), the U.S. column does not` : ''}` }),
 				itemsMain: itemTable(`Itemized: 50-gallon ${elecFirst ? 'electric' : 'gas'} tank replacement in ${st.name}`, elecFirst ? j.e50 : j.g50),
 				itemsOther: itemTable(`Itemized: 50-gallon ${elecFirst ? 'gas' : 'electric'} tank replacement in ${st.name}`, elecFirst ? j.g50 : j.e50),
-				running: table(`Yearly energy cost and ${years}-year cost in ${st.name} (${model.typicalGallons} gal/day, ${setF} °F)`, runCols, (elecFirst ? ['electric_tank', 'heat_pump', 'gas_tank', 'gas_tankless', 'electric_tankless'] : ['gas_tank', 'gas_tankless', 'electric_tank', 'heat_pump', 'electric_tankless']).map((id) => ({ label: model.types[id].label, uef: fmt(op.find((x) => x.id === id).uef, 2), state: fmt(yearOf(op, id)), us: fmt(yearOf(opUs, id)), own: fmt(ownOf[id] ?? own(instOf[id], yearOf(op, id))) })), { source: `EIA ${ep.electricYear} ${st.name} residential prices ($${fmt(st.usdPerKwh, 3)}/kWh, $${fmt(st.usdPerTherm, 2)}/therm); ${st.name} incoming water ${fmt(inl.annualAvg, 1)} °F; median UEF by type; installed cost from our cost model`, sourceUrl: 'https://hotwatermath.com/methodology/#state-cost-pages', sourceDate: ic.lastReviewed }),
+				running: table(`Yearly energy cost and ${years}-year cost in ${st.name} (${model.typicalGallons} gal/day, ${setF} °F)`, runCols, (elecFirst ? ['electric_tank', 'heat_pump', 'gas_tank', 'gas_tankless', 'electric_tankless'] : ['gas_tank', 'gas_tankless', 'electric_tank', 'heat_pump', 'electric_tankless']).map((id) => ({ label: model.types[id].label, uef: formatUef(op.find((x) => x.id === id).uef), state: fmt(yearOf(op, id)), us: fmt(yearOf(opUs, id)), own: fmt(ownOf[id] ?? own(instOf[id], yearOf(op, id))) })), { source: `EIA ${ep.electricYear} ${st.name} residential prices ($${fmt(st.usdPerKwh, 3)}/kWh, $${fmt(st.usdPerTherm, 2)}/therm); ${st.name} incoming water ${fmt(inl.annualAvg, 1)} °F; median UEF by type; installed cost from our cost model`, sourceUrl: 'https://hotwatermath.com/methodology/#state-cost-pages', sourceDate: ic.lastReviewed }),
 				metros: table(`50-gallon replacement in ${st.name}'s largest metro areas (typical installed price)`, [{ key: 'name', label: 'Metro area' }, { key: 'rpp', label: `Price level (U.S. = 100, ${metros[0].year})`, num: true }, { key: 'g50', label: 'Gas tank', unit: '$', num: true }, { key: 'e50', label: 'Electric tank', unit: '$', num: true }], [...metros.map((x) => ({ name: x.name, rpp: fmt(x.rpp, 1), g50: fmt(x.g50), e50: fmt(x.e50) })), { name: `${st.name} statewide`, rpp: fmt(d['regional-cost-index'].states[k].rppAllItems, 1), g50: fmt(j.g50.typical), e50: fmt(j.e50.typical) }], { source: `BEA Regional Price Parities by metro area via FRED (${metros.map((x) => x.sourceUrl.split('/').pop()).join(', ')}); metro populations: Census Vintage 2025; prices from our cost model with the metro's price level in place of the state's`, sourceUrl: 'https://fred.stlouisfed.org/series/' + d['metro-price-parities'].metrosByState[k][0].fredSeries, sourceDate: d['metro-price-parities'].meta.sourceDate }),
-				months: table(`${st.name} month by month: incoming water, tankless output and the ${model.types[mainType].label.toLowerCase()} energy bill`, [{ key: 'month', label: 'Month' }, { key: 'air', label: 'Outdoor air', unit: '°F', num: true }, { key: 'inlet', label: 'Incoming water', unit: '°F', num: true }, { key: 'gpm', label: 'Tankless flow', unit: 'GPM', num: true }, { key: 'cost', label: `${model.types[mainType].label} energy`, unit: '$', num: true }], monthRows.map(({ costNum, inletNum, ...r }) => r), { source: `Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: ${ref.maker} ${ref.model} at the month's rise to ${setF} °F; energy: ${model.typicalGallons} gal/day, UEF ${fmt(mainUef, 2)}, EIA ${ep.electricYear} ${st.name} prices`, sourceUrl: gw.correlation.sourceUrl, sourceDate: gw.meta.sourceDate }),
+				months: table(`${st.name} month by month: incoming water, tankless output and the ${model.types[mainType].label.toLowerCase()} energy bill`, [{ key: 'month', label: 'Month' }, { key: 'air', label: 'Outdoor air', unit: '°F', num: true }, { key: 'inlet', label: 'Incoming water', unit: '°F', num: true }, { key: 'gpm', label: 'Tankless flow', unit: 'GPM', num: true }, { key: 'cost', label: `${model.types[mainType].label} energy`, unit: '$', num: true }], monthRows.map(({ costNum, inletNum, ...r }) => r), { source: `Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: ${ref.maker} ${ref.model} at the month's rise to ${setF} °F; energy: ${model.typicalGallons} gal/day, UEF ${formatUef(mainUef)}, EIA ${ep.electricYear} ${st.name} prices`, sourceUrl: gw.correlation.sourceUrl, sourceDate: gw.meta.sourceDate }),
 				tankless: table(`What one whole-house gas tankless delivers in ${st.name} (${ref.maker} ${ref.model}, ${fmt(ref.inputBtuh)} BTU/h)`, [{ key: 'season', label: 'Season' }, { key: 'inlet', label: 'Incoming water', unit: '°F', num: true }, { key: 'rise', label: `Rise to ${setF} °F`, unit: '°F', num: true }, { key: 'gpm', label: 'Hot water flow', unit: 'GPM', num: true }, { key: 'showers', label: `${fmt(showerGpm, 1)} GPM showers at once`, num: true }], [
 					{ season: 'Coldest month', inlet: fmt(inl.coldestMonth, 1), rise: fmt(riseW, 1), gpm: fmt(gW, 1), showers: Math.floor(gW / showerGpm) },
 					{ season: 'Year average', inlet: fmt(inl.annualAvg, 1), rise: fmt(riseA, 1), gpm: fmt(gA, 1), showers: Math.floor(gA / showerGpm) },

@@ -40,8 +40,10 @@ $hwm_questions = array(
 $hwm_tool_groups = array(
 	array( 'Start here', array( 'water-heater-size-calculator', 'tankless-water-heater-size-calculator', 'water-heater-age-calculator' ) ),
 	array( 'Size it', array( 'water-heater-expansion-tank-size' ) ),
-	array( 'Old or broken unit', array( 'repair-or-replace-water-heater' ) ),
-	array( 'Compare costs', array( 'water-heater-cost-calculator', 'tankless-vs-tank-water-heater', 'gas-vs-electric-water-heater' ) ),
+	array( 'Old or broken unit', array( 'repair-or-replace-water-heater', 'water-heater-model-number-lookup', 'water-heater-recall-lookup' ) ),
+	array( 'Compare costs', array( 'water-heater-cost-calculator', 'tankless-vs-tank-water-heater', 'gas-vs-electric-water-heater', 'water-heater-quote-checker', 'heat-pump-water-heater-rebates' ) ),
+	array( 'Care and water', array( 'water-heater-maintenance-schedule', 'water-hardness-by-zip-code' ) ),
+	array( 'More tools', array() ),
 );
 $hwm_by_slug = array();
 foreach ( $hwm_tools as $hwm_t ) {
@@ -51,7 +53,7 @@ foreach ( $hwm_tools as $hwm_t ) {
 $hwm_placed = array_merge( ...array_column( $hwm_tool_groups, 1 ) );
 foreach ( array_keys( $hwm_by_slug ) as $hwm_s ) {
 	if ( ! in_array( $hwm_s, $hwm_placed, true ) ) {
-		$hwm_tool_groups[3][1][] = $hwm_s;
+		$hwm_tool_groups[ count( $hwm_tool_groups ) - 1 ][1][] = $hwm_s;
 	}
 }
 
@@ -65,6 +67,12 @@ $hwm_icons = array(
 	'tankless-vs-tank-water-heater'         => '<path d="M12 3v18M5 21h14M4 8h16M4 8l-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/>',
 	'gas-vs-electric-water-heater'          => '<path d="M8 21c-3-2-3.5-6 0-10 .5 2 1.5 3 3 3-1-4 1-8 4-10 0 4 4 6 4 11a6 6 0 0 1-6 6z"/>',
 	'water-heater-expansion-tank-size'        => '<circle cx="12" cy="13" r="7"/><path d="M12 3v3M9 3h6M8.5 13h7"/>',
+	'water-heater-model-number-lookup'      => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9.5h6M7 14.5h10M16.5 9.5h.5"/>',
+	'water-heater-recall-lookup'            => '<path d="M12 4 2.5 20h19z"/><path d="M12 10v5M12 17.5v.1"/>',
+	'water-heater-quote-checker'            => '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 14l2.2 2.2L15.5 12"/>',
+	'heat-pump-water-heater-rebates'        => '<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5l7-7M9 9v.1M15 15v.1"/>',
+	'water-heater-maintenance-schedule'     => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15.5l2 2 4-4"/>',
+	'water-hardness-by-zip-code'            => '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
 );
 $hwm_icon = static function ( string $slug ) use ( $hwm_icons ): string {
 	$paths = $hwm_icons[ $slug ] ?? '<circle cx="12" cy="12" r="9"/>';

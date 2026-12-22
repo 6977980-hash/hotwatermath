@@ -1999,6 +1999,12 @@
       "size": "50",
       "state": "US",
       "scenario": "replace"
+    },
+    "required": {
+      "CA": {
+        "extra": "codeItems",
+        "why": "California requires earthquake straps"
+      }
     }
   }
 }

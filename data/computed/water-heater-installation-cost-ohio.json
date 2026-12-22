@@ -311,6 +311,7 @@
     ],
     "heehrMax": "1,750",
     "presetExtras": [],
+    "codeAdd": "",
     "rebPrograms": [],
     "rebEnded": [
       {
@@ -543,7 +544,7 @@
       "rows": [
         {
           "label": "Gas tank (standard vent)",
-          "uef": "0.64",
+          "uef": "0.635",
           "state": "214",
           "us": "242",
           "own": "3,886"
@@ -571,7 +572,7 @@
         },
         {
           "label": "Electric tankless",
-          "uef": "0.94",
+          "uef": "0.935",
           "state": "553",
           "us": "561",
           "own": "6,998"
@@ -784,7 +785,7 @@
           "cost": "20"
         }
       ],
-      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.64, EIA 2025 Ohio prices",
+      "source": "Air: NOAA 1991–2020 monthly normals; incoming water: EnergyPlus mains correlation; flow: Rinnai RUR98i at the month's rise to 120 °F; energy: 55 gal/day, UEF 0.635, EIA 2025 Ohio prices",
       "sourceUrl": "https://bigladdersoftware.com/epx/docs/9-6/engineering-reference/water-systems.html",
       "sourceDate": "2026-11-12"
     },

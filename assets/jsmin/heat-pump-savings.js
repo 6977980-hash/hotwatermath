@@ -1,6 +1,6 @@
 import { simplePaybackYears, netSavingOver } from './formulas.js';
 import { estimateInstalled, defaultExtras, placeFor, gallonsFor, operatingCosts } from './cost-model.js';
-import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatCurrency, formatNumber, checkLimits, invalidResult } from './ui.js';
+import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatCurrency, formatNumber, checkLimits, invalidResult, formatUef } from './ui.js';
 const usd = (v) => formatCurrency(v);
 export function describe(v, cfg) {
 	const m = cfg.model;
@@ -47,8 +47,8 @@ export function describe(v, cfg) {
 	].filter(Boolean).join(' ');
 	const formula = [
 		`Hot water: ${gallons} gal a day, ${m.setpointF} °F setting, ${formatNumber(place.inletF, 1)} °F incoming water`,
-		`${cur.label}: ${cur.use.kwh !== undefined ? `${formatNumber(cur.use.kwh)} kWh × $${prices.usdPerKwh}` : `${formatNumber(cur.use.therms)} therms × $${prices.usdPerTherm}`} = ${usd(cur.year)}/yr (UEF ${formatNumber(cur.uef, 2)})`,
-		`Heat pump: ${formatNumber(hp.use.kwh)} kWh × $${prices.usdPerKwh} = ${usd(hp.year)}/yr (UEF ${formatNumber(hpUef, 2)})`,
+		`${cur.label}: ${cur.use.kwh !== undefined ? `${formatNumber(cur.use.kwh)} kWh × $${prices.usdPerKwh}` : `${formatNumber(cur.use.therms)} therms × $${prices.usdPerTherm}`} = ${usd(cur.year)}/yr (UEF ${formatUef(cur.uef)})`,
+		`Heat pump: ${formatNumber(hp.use.kwh)} kWh × $${prices.usdPerKwh} = ${usd(hp.year)}/yr (UEF ${formatUef(hpUef)})`,
 		`Yearly saving = ${usd(cur.year)} − ${usd(hp.year)} = ${usd(saving)}`,
 		`Heat pump installed (${hpJob.items.map((i) => i.label.split(' (')[0]).join(', ')}) = ${usd(hpJob.typical)}`,
 		`New ${curLabel} installed (like for like) = ${usd(altJob.typical)}`,

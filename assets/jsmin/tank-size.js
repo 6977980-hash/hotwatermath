@@ -2,15 +2,16 @@ import { tankSizing, hotShareOfMix } from './formulas.js';
 import { readInputs, readState, writeState, renderResult, wireActions, track, debounce, formatNumber, checkLimits, invalidResult } from './ui.js';
 const n0 = (v) => formatNumber(v, 0);
 export const ACTIVITY_KEYS = ['shower', 'bath', 'shaving', 'handsFace', 'shampoo', 'handDishwashing', 'dishwasher', 'foodPrep', 'clothesWasher'];
+const fhr1 = (x) => formatNumber(x, Number.isInteger(x) ? 0 : 1);
 const FUELS = ['gas', 'electric', 'heatpump'];
 const FUEL_LABEL = { gas: 'gas', electric: 'electric', heatpump: 'heat pump' };
 function fuelSentence(fuel, pick, fhr, cfg) {
 	const name = FUEL_LABEL[fuel];
 	if (!pick) return '';
-	const fmtRow = (row) => `typical first hour rating ${n0(row.fhrTypical)} gal`;
+	const fmtRow = (row) => `typical first hour rating ${fhr1(row.fhrTypical)} gal`;
 	if (pick.fits === 'typical') return `${n0(pick.nominalGallons)}-gallon ${name} (${fmtRow(pick.row)})`;
 	if (pick.fits === 'some-models') return `${n0(pick.nominalGallons)}-gallon ${name}, but only the stronger models (up to ${n0(pick.row.fhrHigh)} gal; check the label)`;
-	if (fuel === 'electric') return `no standard electric tank (the largest, ${n0(pick.nominalGallons)} gallons, rates about ${n0(pick.row.fhrTypical)} gal; bigger electric tanks must be heat pumps under federal rules)`;
+	if (fuel === 'electric') return `no standard electric tank (the largest, ${n0(pick.nominalGallons)} gallons, rates about ${fhr1(pick.row.fhrTypical)} gal; bigger electric tanks must be heat pumps under federal rules)`;
 	return `no single ${name} tank in our sample reaches ${n0(fhr)} gal (the ${n0(pick.nominalGallons)}-gallon model rates up to ${n0(pick.row.fhrHigh)} gal)`;
 }
 export function describe(v, cfg) {
@@ -62,7 +63,7 @@ export function describe(v, cfg) {
 		...FUELS.map((f) => {
 			const p = s[f];
 			const row = p.row;
-			return `${FUEL_LABEL[f][0].toUpperCase()}${FUEL_LABEL[f].slice(1)}: ${p.fits === 'none' ? 'no size meets it' : `${row.nominalGallons} gal`}; that size rates ${n0(row.fhrLow)}–${n0(row.fhrHigh)} gal, typical ${n0(row.fhrTypical)} (${row.n} model${row.n === 1 ? '' : 's'})`;
+			return `${FUEL_LABEL[f][0].toUpperCase()}${FUEL_LABEL[f].slice(1)}: ${p.fits === 'none' ? 'no size meets it' : `${row.nominalGallons} gal`}; that size rates ${n0(row.fhrLow)}–${n0(row.fhrHigh)} gal, typical ${fhr1(row.fhrTypical)} (${row.n} model${row.n === 1 ? '' : 's'})`;
 		}),
 	].filter(Boolean).join('\n');
 	return { status, statusLabel, headline, explain: sentences.join(' '), formula, sizing: s };

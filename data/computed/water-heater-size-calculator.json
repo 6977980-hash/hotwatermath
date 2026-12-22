@@ -74,16 +74,16 @@
     "published": 70
   },
   "compare": {
-    "gas40": "69",
+    "gas40": "68.5",
     "gas50": "81",
-    "elec40": "55",
+    "elec40": "54.5",
     "elec50": "62",
     "hp50": "65",
     "gas40Range": "64–84",
     "gas50Range": "75–86",
     "gasVsElec50": "19",
-    "step40to50Gas": "13",
-    "step40to50Elec": "8"
+    "step40to50Gas": "12.5",
+    "step40to50Elec": "7.5"
   },
   "byPeople": [
     {

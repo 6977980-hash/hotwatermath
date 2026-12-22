@@ -94,6 +94,10 @@ hwm_part( 'calculator', array( 'tool' => 'water-heater-cost-calculator', 'inputs
 	</table>
 	<p class="table-source">Source: our cost model scaled by each state's BEA price factor; main fuel from EIA's 2020 Residential Energy Consumption Survey.</p>
 </div>
+<?php foreach ( (array) hwm_raw( 'computed/state-cost-index', 'rows' ) as $hwm_row ) : ?>
+	<?php if ( empty( $hwm_row['codeAdd'] ) ) { continue; } ?>
+<p>All states here are priced like for like. <?php echo esc_html( (string) $hwm_row['name'] ); ?> also requires earthquake straps, so <?php echo hwm_link( (string) $hwm_row['slug'], 'our ' . (string) $hwm_row['name'] . ' page' ); // phpcs:ignore ?> adds about $<?php echo esc_html( (string) $hwm_row['codeAdd'] ); ?> of code items to every price.</p>
+<?php endforeach; ?>
 <p>To compare what each type costs to install <em>and</em> run for ten years in every state, ranked, see our <?php echo hwm_link( 'water-heater-installation-cost-index', 'water heater cost index by state' ); // phpcs:ignore ?>.</p>
 <p>The price factor is the state's Regional Price Parity from the Bureau of Economic Analysis divided by 100: a factor above 1 means local prices run above the U.S. average, and below 1 means they run under it. Big cities usually run higher than their state average, and rural areas lower.</p>
 

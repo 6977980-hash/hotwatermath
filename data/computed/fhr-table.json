@@ -146,7 +146,7 @@
         {
           "fuel": "Gas",
           "size": 40,
-          "typical": "69",
+          "typical": "68.5",
           "range": "64–84",
           "n": 4
         },
@@ -174,14 +174,14 @@
         {
           "fuel": "Electric",
           "size": 30,
-          "typical": "46",
+          "typical": "45.5",
           "range": "45–46",
           "n": 2
         },
         {
           "fuel": "Electric",
           "size": 40,
-          "typical": "55",
+          "typical": "54.5",
           "range": "53–55",
           "n": 4
         },
@@ -216,7 +216,7 @@
         {
           "fuel": "Heat pump",
           "size": 80,
-          "typical": "87",
+          "typical": "86.5",
           "range": "67–95",
           "n": 22
         }

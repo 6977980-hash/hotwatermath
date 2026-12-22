@@ -4,7 +4,14 @@
 
 ## Current State
 
-**Last completed work (2026-12-22):** GSC audit #4 site work (owner OK), style 0.25.0. No new URLs.
+**Last completed work (2026-12-22, second):** fixes from the cross-checked ChatGPT audit (owner OK), style 0.25.1. No new URLs. Report: project files `hotwatermath/audit/2026-12-22-chatgpt-crosscheck/crosscheck.md`.
+- California page: every price includes the code items its law requires (`presetExtra` in `data/state-pages.json`; computed `figures.codeAdd`). The 50-state tables stay like for like, with a note; the cost calculator reminds California users to tick code items (`client.required`).
+- Tankless tool: hidden gas efficiency no longer breaks the electric mode comparison; warning when the setting is below the shower temperature. Family-of-4 table shows hot GPM per state.
+- Tankless vs tank headline leads with cash spent, then the total after value left.
+- Medians and UEF print the digits the math uses (`fmtFhr`, `formatUef`): 68.5, 0.635. Home cards regrouped, six new icons.
+- Verified before deploy: `npm test` 140/140, `validate-data` OK, 6 changed pages rendered in a PHP harness, no sideways scroll at 360 px.
+
+**Earlier the same day:** GSC audit #4 site work (owner OK), style 0.25.0. No new URLs.
 - Relief valve page: leak diagnoser, gauge-reading table, "at night" and thermostat sections.
 - Reset button page: reset trip checker. Element page: element ohm checker.
 - Brand age pages: "age by serial number" tables on Rheem, Navien, American, Whirlpool (all 7 now have one); sibling-brand table on all 7; extra Whirlpool links.
@@ -78,3 +85,4 @@
 - 2026-12-06 — Embed budget fix — serve comment-free JS copies (`npm run build:js` → `assets/jsmin/`, formulas.js 19.1 → 8.7 KB gzip); every embed under 36 KB again; check-embeds limit back from 48 to 36 KB (style 0.24.3).
 - 2026-12-06 — ZIP water map live — owner OK; /water-hardness-by-zip-code/ flipped to live, maintenance schedule now links to it from the ZIP result (style 0.24.4).
 - 2026-12-22 — GSC audit #4 site work — relief valve leak diagnoser, reset trip checker, element ohm checker (on existing pages), age-by-serial tables and sibling links on brand age pages (style 0.25.0).
+- 2026-12-22 — Audit cross-check fixes — California prices include required code items, tankless electric mode and low-setting fixes, cash-first ownership headline, exact FHR and UEF digits, home card groups (style 0.25.1).

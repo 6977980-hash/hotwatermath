@@ -809,3 +809,30 @@ test('S-12: solar water heating reproduces DOE FEMP calculator Scenario 1 (1,000
 	// Our saving prices the pump at the electricity rate and subtracts upkeep: electric backup, UEF 1, 10 ¢/kWh, $0 upkeep
 	near(F.solarYearlySaving(s, 'electric', 1, { usdPerKwh: 0.1, usdPerTherm: 1 }, 0), (1973.8 * 100000 / 3412) * 0.1 - 419.16 * 0.1, 0.05);
 });
+
+/* ---------- 2026-12-22 audit cross-check fixes ---------- */
+const tkCfg = data('computed/tankless-water-heater-size-calculator').client;
+const tkBase = { mode: 'whole', inlet: 50, setpoint: 120, fuel: 'electric', efficiency: 0.95, shower: 2 };
+test('tankless: a bad hidden gas efficiency never reaches the "Gas instead" figure in electric mode', () => {
+	const good = describeTankless(tkBase, tkCfg);
+	for (const efficiency of [0, -1, 1.01, 5, null, NaN, Infinity, 'x']) assert.equal(describeTankless({ ...tkBase, efficiency }, tkCfg).explain, good.explain, String(efficiency));
+	assert.match(good.explain, /Gas instead: about 144,905 BTU\/h/);
+	assert.ok(describeTankless({ ...tkBase, fuel: 'gas', efficiency: 0 }, tkCfg).invalid.length);
+});
+test('tankless: warns when the setting is below the shower temperature, not at or above it', () => {
+	for (const setpoint of [100, 104]) assert.match(describeTankless({ ...tkBase, fuel: 'gas', setpoint }, tkCfg).explain, /setting is below the 105 °F/);
+	for (const setpoint of [105, 106, 120]) assert.doesNotMatch(describeTankless({ ...tkBase, fuel: 'gas', setpoint }, tkCfg).explain, /setting is below/);
+});
+test('ownership headline says when the cheapest option costs more cash', () => {
+	const x = describeTco({ fuel: 'gas', state: 'US', household: 'typical', years: 10 }, tcoCfg);
+	const [tank, tankless] = x.result;
+	assert.ok(tankless.spent > tank.spent && tankless.total < tank.total);
+	assert.match(x.headline, /^Gas tankless: \$816 more out of pocket over 10 years, but \$425 less/);
+});
+test('cost calculator: California asks for the code items until they are ticked; other states do not', () => {
+	const v = { type: 'gas_tank', size: '50', state: 'CA', scenario: 'replace', permit: true };
+	assert.match(describeCost(v, costCfg).explain, /earthquake straps: tick "Code items"/);
+	assert.doesNotMatch(describeCost({ ...v, codeItems: true }, costCfg).explain, /tick "Code items"/);
+	assert.doesNotMatch(describeCost({ ...v, state: 'TX' }, costCfg).explain, /tick "Code items"/);
+	assert.equal(describeCost({ ...v, codeItems: true }, costCfg).estimate.typical, data('computed/water-heater-installation-cost-california').figures.g50.typicalNum);
+});
