@@ -95,7 +95,7 @@ $related = array( 'heat-pump-water-heater-cost', 'water-heater-cost-calculator',
 <h2>Common mistakes</h2>
 <ul>
 	<li><strong>Buying first, applying later.</strong> California's program states that rebates "are not available for equipment, appliances, and related products purchased or installed before a HEEHRA rebate is reserved and approved". Reserve first.</li>
-	<li><strong>Counting on the federal tax credit.</strong> It ended for installs after <?php echo $hwm_v( 'creditEnd' ); // phpcs:ignore ?>. A contractor quoting a 30% credit for a 2026 install is out of date.</li>
+	<li><strong>Counting on the federal tax credit.</strong> It ended for installs after <?php echo $hwm_v( 'creditEnd' ); // phpcs:ignore ?>. A contractor quoting a 30% credit for a newer install is out of date.</li>
 	<li><strong>Adding every rebate together.</strong> Whether a utility rebate stacks with HEEHR is set by each program. Ask both before you count on the total.</li>
 	<li><strong>Answering a rebate call.</strong> California warns that "bad actors are contacting homeowners" about these rebates. Apply only through the state or utility page itself.</li>
 </ul>

@@ -77,7 +77,7 @@
         }
       ]
     },
-    "sources": "Prices: EIA, 2026 data. Efficiency: median UEF of real models (Rheem spec sheets, ENERGY STAR). Use: DOE FEMP typical day. <a href=\"/methodology/#gas-vs-electric-water-heater\">See our formula checked against federal EnergyGuide labels</a>."
+    "sources": "Prices: EIA, 2025 annual data. Efficiency: median UEF of real models (Rheem spec sheets, ENERGY STAR). Use: DOE FEMP typical day. <a href=\"/methodology/#gas-vs-electric-water-heater\">See our formula checked against federal EnergyGuide labels</a>."
   },
   "figures": {
     "us": {
