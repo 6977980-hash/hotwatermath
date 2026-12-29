@@ -78,7 +78,7 @@
   ],
   "inputs": {
     "assets/js/formulas.js": "db6255714da608e0",
-    "scripts/build-data.mjs": "343403a478fea199",
+    "scripts/build-data.mjs": "7de8afc2dda55e77",
     "data/site.json": "39bbbf46c910e1f7",
     "data/energy-prices.json": "b4e98398b34dad8f",
     "data/groundwater-temp-by-state.json": "e48d3fb12fd9de96",

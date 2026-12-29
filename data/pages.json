@@ -375,7 +375,7 @@
       "subtitle": "Yearly running cost of five types in your state.",
       "quickAnswer": "At U.S. average prices a gas tank costs about $242 a year to run and an electric tank $564. A heat pump water heater costs least, at $138.",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-29",
       "scripts": [
         "gas-vs-electric"
       ],
