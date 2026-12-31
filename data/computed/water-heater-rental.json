@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "source": "Computed by npm run build:data from data/water-heater-rental.json and the cost model (data/cost-ranges.json, data/installation-costs.json, data/regional-cost-index.json, data/lifespans.json) with assets/js/formulas.js",
+    "sourceUrl": "https://hotwatermath.com/methodology/",
+    "sourceDate": "2026-11-12",
+    "notes": "Default result, break-even table and program examples for the rent-or-buy tool. The purchase side is the cost calculator's model, so its cross-checks are that model's."
+  },
+  "defaultInputs": {
+    "monthlyRent": 26.5,
+    "heater": "gas_tank_50",
+    "state": "US",
+    "years": 10
+  },
+  "default": {
+    "status": "ok",
+    "statusLabel": "Buying is cheaper",
+    "headline": "Buying costs $1,284 less over 10 years",
+    "explain": "Rent adds up to $3,180. Buying a 50-gallon gas tank at U.S. average prices adds up to $1,896, basic upkeep included. The rent you have paid passes the cost of buying after 5 years 11 months. Buying stays cheaper unless repairs you would pay for pass $1,284.",
+    "formula": "Rent = $26.50 a month × 120 months = $3,180\nPurchase price = unit $899 + labor, permit at the state price factor = $1,809 typical ($1,249 to $2,599)\nBuy = $1,809 × 1 heater + $8.74 upkeep a year × 10 = $1,896\nBreak-even = first month in which rent paid so far is more than the cost of buying so far = month 71\nNot counted: energy (same heater, same bill), repairs you pay for as an owner, interest",
+    "table": {
+      "caption": "Rent or buy over 10 years",
+      "columns": [
+        {
+          "key": "item",
+          "label": "Cost"
+        },
+        {
+          "key": "rent",
+          "label": "Rent",
+          "num": true
+        },
+        {
+          "key": "buy",
+          "label": "Buy",
+          "num": true
+        }
+      ],
+      "rows": [
+        {
+          "item": "To get started",
+          "rent": "$0",
+          "buy": "$1,809"
+        },
+        {
+          "item": "Total after 10 years",
+          "rent": "$3,180",
+          "buy": "$1,896"
+        },
+        {
+          "item": "What you own then",
+          "rent": "Nothing",
+          "buy": "A heater with about 3 years of typical life left"
+        }
+      ]
+    },
+    "sources": "Rent: Unitil's published starting price (read December 31, 2026); type your own. Purchase price: our cost model (Home Depot listings, DOE-anchored labor, BEA state price levels). Tank life: DOE, 13 years. <a href=\"/methodology/#water-heater-rental\">How we compare them, with checks against DOE prices</a>."
+  },
+  "crossChecks": [
+    {
+      "id": "doe-gas",
+      "label": "50-gal gas tank, like-for-like, U.S. average (same cost model)",
+      "ours": "$1,809",
+      "published": "DOE average installed cost $1,432 (2022 dollars, baseline gas storage)",
+      "diffPct": 26.3,
+      "why": "Ours is in today’s listing prices; DOE’s is 2022 dollars and averages all sizes from 20 to 55 gallons. PHCC told DOE its RSMeans-based installation costs are too low.",
+      "source": "U.S. Department of Energy, Federal Register: Energy conservation standards for consumer water heaters, final rule (89 FR 37778, May 6, 2024)",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-09209.htm"
+    },
+    {
+      "id": "doe-electric",
+      "label": "50-gal electric tank, like-for-like, U.S. average (same cost model)",
+      "ours": "$1,579",
+      "published": "DOE average installed cost $902 (2022 dollars, baseline electric storage)",
+      "diffPct": 75.1,
+      "why": "The largest gap. DOE’s figure is 2022 dollars, includes smaller tanks and many new-construction installs; current 50-gallon listings alone are near $820.",
+      "source": "U.S. Department of Energy, Federal Register: Energy conservation standards for consumer water heaters, final rule (89 FR 37778, May 6, 2024)",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-09209.htm"
+    },
+    {
+      "id": "doe-hp",
+      "label": "50-gal heat pump, replacing an electric tank, U.S. average (same cost model)",
+      "ours": "$2,947",
+      "published": "DOE average installed cost $1,855 (2022 dollars, heat pump level)",
+      "diffPct": 58.9,
+      "why": "DOE priced heat pump units from its own cost model for the 2030 market; today’s retail listings are higher. Space work for tight closets is an extra in both.",
+      "source": "U.S. Department of Energy, Federal Register: Energy conservation standards for consumer water heaters, final rule (89 FR 37778, May 6, 2024)",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-09209.htm"
+    }
+  ],
+  "figures": {
+    "lowRent": "7",
+    "tableLow": "10",
+    "ctTax": "6.35",
+    "highRent": "59",
+    "programCount": 4,
+    "defaultRent": "26.50",
+    "defaultYears": 10,
+    "breakEven": "5 years 11 months",
+    "defaultDiff": "1,284",
+    "defaultRentTotal": "3,180",
+    "defaultBuyTotal": "1,896",
+    "gas50": "1,809",
+    "electric50": "1,579",
+    "life": 13,
+    "upkeep": "8.74",
+    "closePct": "10",
+    "horizonYears": 30,
+    "serviceGap": "6.00",
+    "servicePlan": "35.99",
+    "canada": {
+      "low": "10.99",
+      "high": "13.99"
+    },
+    "examples": {
+      "loup": {
+        "name": "Loup Power District",
+        "state": "Nebraska",
+        "heater": "50-gallon electric tank",
+        "rent": "7.00",
+        "upfront": "685",
+        "price": "1,504",
+        "rentTotal": "1,525",
+        "buyTotal": "1,591",
+        "diff": "66",
+        "cheaper": "About the same",
+        "breakEven": "10 years 11 months"
+      },
+      "butler": {
+        "name": "Butler Rural Electric Cooperative",
+        "state": "Ohio",
+        "heater": "50-gallon electric tank",
+        "rent": "11.00",
+        "upfront": "",
+        "price": "1,524",
+        "rentTotal": "1,320",
+        "buyTotal": "1,611",
+        "diff": "291",
+        "cheaper": "Renting",
+        "breakEven": "12 years 5 months"
+      },
+      "unitil": {
+        "name": "Unitil",
+        "state": "Massachusetts",
+        "heater": "50-gallon gas tank",
+        "rent": "26.50",
+        "upfront": "",
+        "price": "1,862",
+        "rentTotal": "3,180",
+        "buyTotal": "1,949",
+        "diff": "1,231",
+        "cheaper": "Buying",
+        "breakEven": "6 years 1 month"
+      },
+      "hubbell-electric": {
+        "name": "Hubbell Heaters",
+        "state": "Connecticut",
+        "heater": "50-gallon electric tank",
+        "rent": "41.99",
+        "upfront": "",
+        "price": "1,606",
+        "rentTotal": "5,359",
+        "buyTotal": "1,693",
+        "diff": "3,666",
+        "cheaper": "Buying",
+        "breakEven": "3 years 1 month"
+      },
+      "hubbell-gas": {
+        "name": "Hubbell Heaters",
+        "state": "Connecticut",
+        "heater": "50-gallon gas tank",
+        "rent": "39.99",
+        "upfront": "",
+        "price": "1,841",
+        "rentTotal": "5,104",
+        "buyTotal": "1,928",
+        "diff": "3,176",
+        "cheaper": "Buying",
+        "breakEven": "3 years 9 months"
+      }
+    }
+  },
+  "client": {
+    "heaters": [
+      {
+        "id": "gas_tank_40",
+        "label": "40-gallon gas tank (natural gas, standard vent)"
+      },
+      {
+        "id": "gas_tank_50",
+        "label": "50-gallon gas tank (natural gas, standard vent)"
+      },
+      {
+        "id": "gas_tank_75",
+        "label": "75-gallon gas tank (natural gas, standard vent)"
+      },
+      {
+        "id": "electric_tank_40",
+        "label": "40-gallon electric tank"
+      },
+      {
+        "id": "electric_tank_50",
+        "label": "50-gallon electric tank"
+      },
+      {
+        "id": "electric_tank_55",
+        "label": "55-gallon electric tank"
+      }
+    ],
+    "upkeep": 8.74,
+    "life": 13,
+    "closeShare": 0.1,
+    "horizonYears": 30,
+    "limits": {
+      "monthlyRent": {
+        "label": "Monthly rent",
+        "min": 1,
+        "max": 300,
+        "unit": "$"
+      },
+      "years": {
+        "label": "Years you need the heater",
+        "min": 1,
+        "max": 30,
+        "integer": true
+      },
+      "upfront": {
+        "label": "Up-front charge for the rental",
+        "min": 0,
+        "max": 5000,
+        "unit": "$",
+        "optional": true
+      },
+      "increase": {
+        "label": "Yearly rent increase",
+        "min": 0,
+        "max": 15,
+        "unit": "%",
+        "optional": true
+      },
+      "salesTax": {
+        "label": "Sales tax on the rent",
+        "min": 0,
+        "max": 15,
+        "unit": "%",
+        "optional": true
+      },
+      "buyPrice": {
+        "label": "Your installed quote",
+        "min": 100,
+        "max": 40000,
+        "unit": "$",
+        "optional": true
+      }
+    },
+    "defaults": {
+      "monthlyRent": 26.5,
+      "heater": "gas_tank_50",
+      "state": "US",
+      "years": 10
+    }
+  },
+  "tables": {
+    "programs": {
+      "caption": "Water heater rental prices published by U.S. providers",
+      "columns": [
+        {
+          "key": "provider",
+          "label": "Provider"
+        },
+        {
+          "key": "rate",
+          "label": "Price a month"
+        },
+        {
+          "key": "item",
+          "label": "Heater"
+        },
+        {
+          "key": "area",
+          "label": "Where"
+        },
+        {
+          "key": "install",
+          "label": "Installation"
+        }
+      ],
+      "rows": [
+        {
+          "provider": "Loup Power District (public power district)",
+          "area": "Nebraska",
+          "item": "40 or 50 gallon tank",
+          "rate": "$7.00, plus taxes",
+          "install": "You pay a licensed plumber"
+        },
+        {
+          "provider": "Butler Rural Electric Cooperative (members-only electric cooperative)",
+          "area": "Ohio",
+          "item": "50 or 85 gallon electric tank",
+          "rate": "$15.00, less a $4.00 credit, plus taxes",
+          "install": "Included"
+        },
+        {
+          "provider": "Unitil (gas and electric utility)",
+          "area": "Massachusetts, New Hampshire, southern Maine",
+          "item": "Size not stated",
+          "rate": "from $26.50, plus sales tax",
+          "install": "Standard installation included"
+        },
+        {
+          "provider": "Hubbell Heaters (water heater manufacturer)",
+          "area": "Connecticut",
+          "item": "50 gallon electric tank",
+          "rate": "$31.99 or $41.99, by zone, plus 6.35% sales tax",
+          "install": "Included"
+        },
+        {
+          "provider": "Hubbell Heaters (water heater manufacturer)",
+          "area": "Connecticut",
+          "item": "40, 50 or 75 gallon gas tank",
+          "rate": "$36.99, $39.99 or $58.99, plus 6.35% sales tax",
+          "install": "Included"
+        }
+      ],
+      "source": "Each provider's own page, read December 31, 2026; links under Sources",
+      "sourceUrl": "https://hotwatermath.com/water-heater-rental/#sources-heading",
+      "sourceDate": "2026-12-31"
+    },
+    "breakEven": {
+      "caption": "How many years until rent costs more than buying a 50-gallon tank",
+      "columns": [
+        {
+          "key": "rent",
+          "label": "Monthly rent"
+        },
+        {
+          "key": "gas",
+          "label": "Gas tank",
+          "unit": "years",
+          "num": true
+        },
+        {
+          "key": "electric",
+          "label": "Electric tank",
+          "unit": "years",
+          "num": true
+        },
+        {
+          "key": "y1",
+          "label": "Rent paid after 1 year",
+          "unit": "$",
+          "num": true
+        },
+        {
+          "key": "y5",
+          "label": "Rent paid after 5 years",
+          "unit": "$",
+          "num": true
+        },
+        {
+          "key": "y10",
+          "label": "Rent paid after 10 years",
+          "unit": "$",
+          "num": true
+        }
+      ],
+      "rows": [
+        {
+          "rent": "$10",
+          "gas": "over 30",
+          "electric": "over 30",
+          "y1": "120",
+          "y5": "600",
+          "y10": "1,200"
+        },
+        {
+          "rent": "$20",
+          "gas": "7.8",
+          "electric": "6.8",
+          "y1": "240",
+          "y5": "1,200",
+          "y10": "2,400"
+        },
+        {
+          "rent": "$30",
+          "gas": "5.2",
+          "electric": "4.5",
+          "y1": "360",
+          "y5": "1,800",
+          "y10": "3,600"
+        },
+        {
+          "rent": "$40",
+          "gas": "3.9",
+          "electric": "3.4",
+          "y1": "480",
+          "y5": "2,400",
+          "y10": "4,800"
+        },
+        {
+          "rent": "$50",
+          "gas": "3.1",
+          "electric": "2.8",
+          "y1": "600",
+          "y5": "3,000",
+          "y10": "6,000"
+        }
+      ],
+      "source": "Computed by our rent-or-buy calculator: cost model prices at the U.S. average, permit included, no rent increase or sales tax",
+      "sourceUrl": "https://hotwatermath.com/methodology/#water-heater-rental",
+      "sourceDate": "2026-12-31"
+    },
+    "examples": {
+      "caption": "Four published prices against buying a 50-gallon tank, over 10 years",
+      "columns": [
+        {
+          "key": "who",
+          "label": "Rental"
+        },
+        {
+          "key": "rent",
+          "label": "Rent total",
+          "unit": "$",
+          "num": true
+        },
+        {
+          "key": "buy",
+          "label": "Buy total",
+          "unit": "$",
+          "num": true
+        },
+        {
+          "key": "be",
+          "label": "Rent passes buying after"
+        },
+        {
+          "key": "win",
+          "label": "Cheaper"
+        }
+      ],
+      "rows": [
+        {
+          "who": "Loup Power District, Nebraska, $7.00 a month",
+          "rent": "1,525",
+          "buy": "1,591",
+          "be": "10 years 11 months",
+          "win": "About the same"
+        },
+        {
+          "who": "Butler Rural Electric Cooperative, Ohio, $11.00 a month",
+          "rent": "1,320",
+          "buy": "1,611",
+          "be": "12 years 5 months",
+          "win": "Renting"
+        },
+        {
+          "who": "Unitil, Massachusetts, $26.50 a month",
+          "rent": "3,180",
+          "buy": "1,949",
+          "be": "6 years 1 month",
+          "win": "Buying"
+        },
+        {
+          "who": "Hubbell Heaters, Connecticut, $39.99 a month",
+          "rent": "5,104",
+          "buy": "1,928",
+          "be": "3 years 9 months",
+          "win": "Buying"
+        }
+      ],
+      "source": "Computed by our rent-or-buy calculator with each provider's price and our typical installed price in that state; the Connecticut row includes 6.35% sales tax, the others are before tax",
+      "sourceUrl": "https://hotwatermath.com/methodology/#water-heater-rental",
+      "sourceDate": "2026-12-31"
+    }
+  }
+}

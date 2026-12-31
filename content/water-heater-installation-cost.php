@@ -114,6 +114,10 @@ hwm_part( 'calculator', array( 'tool' => 'water-heater-cost-calculator', 'inputs
 	<li><strong>Do not skip the permit.</strong> It is part of the price, and an inspected install protects your home insurance and resale.</li>
 </ol>
 
+<?php if ( hwm_can_open( hwm_page( 'water-heater-rental' ) ) ) : ?>
+<p>Some utilities rent water heaters instead. Our <?php echo hwm_link( 'water-heater-rental', 'water heater rental calculator' ); // phpcs:ignore ?> shows when the monthly rent passes the cost of buying.</p>
+<?php endif; ?>
+
 <h2>When to call a pro</h2>
 <p>For any gas water heater, and for any electric one where wiring or the breaker changes, use a licensed plumber or electrician. Gas connections, venting and 240-volt circuits are covered by local code and most areas require a permit and inspection. Ask the local building department what applies where you live.</p>
 

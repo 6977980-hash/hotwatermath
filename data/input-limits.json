@@ -280,6 +280,14 @@
         "optional": true
       }
     },
+    "water-heater-rental": {
+      "monthlyRent": { "label": "Monthly rent", "min": 1, "max": 300, "unit": "$" },
+      "years": { "label": "Years you need the heater", "min": 1, "max": 30, "integer": true },
+      "upfront": { "label": "Up-front charge for the rental", "min": 0, "max": 5000, "unit": "$", "optional": true },
+      "increase": { "label": "Yearly rent increase", "min": 0, "max": 15, "unit": "%", "optional": true },
+      "salesTax": { "label": "Sales tax on the rent", "min": 0, "max": 15, "unit": "%", "optional": true },
+      "buyPrice": { "label": "Your installed quote", "min": 100, "max": 40000, "unit": "$", "optional": true }
+    },
     "heat-pump-water-heater-rebates": {
       "cost": {
         "label": "Project cost",

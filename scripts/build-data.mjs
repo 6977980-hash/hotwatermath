@@ -27,6 +27,7 @@ import { describe as describeEt } from '../assets/js/expansion-tank.js';
 import { describe as describeMl, readModel } from '../assets/js/model-lookup.js';
 import { describe as describeRb } from '../assets/js/rebate-finder.js';
 import { describe as describeQc } from '../assets/js/quote-checker.js';
+import { describe as describeRent, monthsText, purchaseFor } from '../assets/js/rent-or-buy.js';
 import { describe as describeRl } from '../assets/js/recall-lookup.js';
 import { describe as describeMs } from '../assets/js/maintenance-schedule.js';
 import { describe as describeWm, twoShowers as twoShowersWm } from '../assets/js/water-map.js';
@@ -103,6 +104,8 @@ export const INPUTS = [
 	'data/diagnosers.json',
 	'assets/js/diagnoser.js',
 	'assets/js/element-check.js',
+	'data/water-heater-rental.json',
+	'assets/js/rent-or-buy.js',
 ];
 
 const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
@@ -2701,6 +2704,60 @@ const dateLong = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US
 		meta: { ...derived('data/diagnosers.json and data/safety.json'), notes: 'Client data, default results and rule tables for the relief valve leak diagnoser and the reset trip checker. formulas.diagnose: first matching rule wins. Build fails if a rule names an unknown answer or can never be reached.' },
 		tools,
 		tables: Object.fromEntries(Object.entries(tools).map(([id, x]) => [id, table(`${dg.tools[id].label}: every rule, in the order it is checked`, [{ key: 'when', label: 'When you answer' }, { key: 'result', label: 'Result' }, { key: 'source', label: 'Source' }], x.rulesTable, { source: dg.meta.source, sourceUrl: dg.meta.sourceUrl, sourceDate: dg.meta.sourceDate })])),
+	};
+}
+
+/* ---------- 2026-12-31: rent or buy a water heater ---------- */
+{
+	const w = d['water-heater-rental'];
+	const cc = out['water-heater-cost-calculator'];
+	const tank = ic.maintenance.tank;
+	const life = d.lifespans.types.gas_tank.typical;
+	if (d.lifespans.types.electric_tank.typical !== life) throw new Error('rent or buy uses one tank life; gas and electric typical life differ now');
+	const heaters = w.heaters.map((id) => { if (!model.units[id]) throw new Error(`water-heater-rental.json: unknown heater ${id}`); return { id, label: model.units[id].label }; });
+	const client = { heaters, upkeep: F.yearlyMaintenance(tank, life), life, closeShare: w.rules.closeShare, horizonYears: w.rules.horizonYears, limits: limitsOf('water-heater-rental'), defaults: w.defaults };
+	const full = { ...client, model, required: cc.client.required || {} };
+	const ask = (v) => { const x = describeRent({ ...w.defaults, ...v }, full); if (!x.result) throw new Error(`rent or buy: bad build input ${JSON.stringify(v)}: ${x.explain}`); return x; };
+	const d0 = ask({});
+	const inYears = (n) => fmt(n / 12, 1);
+	const prog = Object.fromEntries(w.programs.map((p) => [p.id, p]));
+	// Program examples: that program's price against buying a 50-gallon tank in its state for 10 years.
+	const installOnly = (p) => { const e = purchaseFor(p.unit, p.state, full); return r(e.typical - e.unit.typical); };
+	const examples = Object.fromEntries(w.programs.map((p) => {
+		const upfront = p.installIncluded ? null : installOnly(p);
+		const x = ask({ monthlyRent: p.monthlyUsd, heater: p.unit, state: p.state, upfront: upfront ?? undefined, salesTax: p.salesTaxPct, years: 10 });
+		return [p.id, { name: p.provider, state: model.states[p.state].name, heater: model.units[p.unit].label.replace(/ \(.*\)$/, '').toLowerCase(), rent: fmt(p.monthlyUsd, 2), upfront: upfront ? fmt(upfront) : '', price: fmt(x.result.price), rentTotal: fmt(x.result.rentTotal), buyTotal: fmt(x.result.buyTotal), diff: fmt(x.result.diff), cheaper: x.result.close ? 'About the same' : x.result.buyWins ? 'Buying' : 'Renting', breakEven: x.result.breakEvenMonth ? monthsText(x.result.breakEvenMonth) : `not within ${w.rules.horizonYears} years` }];
+	}));
+	// The prose on the page says the two low-cost programs match or beat buying and the other two cost more.
+	for (const [id, want] of [['loup', 'About the same'], ['butler', 'Renting'], ['unitil', 'Buying'], ['hubbell-gas', 'Buying']]) if (examples[id].cheaper !== want) throw new Error(`rental example ${id} is now "${examples[id].cheaper}"; update content/water-heater-rental.php`);
+	if (ask({ monthlyRent: w.tableRents[0] }).result.breakEvenMonth !== null) throw new Error('the lowest table rent now breaks even; update content/water-heater-rental.php');
+	const be = (rent, heater) => { const m = ask({ monthlyRent: rent, heater }).result.breakEvenMonth; return m ? `${inYears(m)}` : `over ${w.rules.horizonYears}`; };
+	const rents = w.programs.flatMap((p) => [p.monthlyUsd, p.lowUsd, p.highUsd, p.listUsd]).filter(Number.isFinite);
+	const lowRent = Math.min(...rents);
+	const highRent = Math.max(...rents);
+	const reg = d.pages.pages.find((x) => x.slug === 'water-heater-rental');
+	for (const n of [`$${fmt(lowRent)}`, `$${fmt(highRent)}`]) if (!reg.quickAnswer.includes(n) || !reg.description.includes(n)) throw new Error(`pages.json quickAnswer and description for water-heater-rental must contain ${n}; update them.`);
+	if (!reg.quickAnswer.includes(monthsText(d0.result.breakEvenMonth))) throw new Error(`pages.json quickAnswer for water-heater-rental must say ${monthsText(d0.result.breakEvenMonth)}; update it.`);
+	const src = { source: 'Computed by our rent-or-buy calculator: cost model prices at the U.S. average, permit included, no rent increase or sales tax', sourceUrl: 'https://hotwatermath.com/methodology/#water-heater-rental', sourceDate: w.lastReviewed };
+	const p50 = { gas: purchaseFor('gas_tank_50', 'US', full), electric: purchaseFor('electric_tank_50', 'US', full) };
+	out['water-heater-rental'] = {
+		meta: { ...derived('data/water-heater-rental.json and the cost model (data/cost-ranges.json, data/installation-costs.json, data/regional-cost-index.json, data/lifespans.json)'), notes: 'Default result, break-even table and program examples for the rent-or-buy tool. The purchase side is the cost calculator\'s model, so its cross-checks are that model\'s.' },
+		defaultInputs: w.defaults,
+		default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, table: d0.table, sources: `Rent: Unitil's published starting price (read ${dateLong(prog.unitil.checked)}); type your own. Purchase price: our cost model (Home Depot listings, DOE-anchored labor, BEA state price levels). Tank life: DOE, ${life} years. <a href="/methodology/#water-heater-rental">How we compare them, with checks against DOE prices</a>.` },
+		crossChecks: (cc.crossChecks || []).slice(0, 3).map((c) => ({ ...c, label: `${c.label} (same cost model)` })),
+		figures: {
+			lowRent: fmt(lowRent), tableLow: fmt(w.tableRents[0]), ctTax: fmt(prog['hubbell-gas'].salesTaxPct, 2), highRent: fmt(highRent), programCount: new Set(w.programs.map((p) => p.provider)).size,
+			defaultRent: fmt(w.defaults.monthlyRent, 2), defaultYears: w.defaults.years, breakEven: monthsText(d0.result.breakEvenMonth), defaultDiff: fmt(d0.result.diff), defaultRentTotal: fmt(d0.result.rentTotal), defaultBuyTotal: fmt(d0.result.buyTotal),
+			gas50: fmt(p50.gas.typical), electric50: fmt(p50.electric.typical), life, upkeep: fmt(client.upkeep, 2), closePct: fmt(w.rules.closeShare * 100), horizonYears: w.rules.horizonYears,
+			serviceGap: fmt(prog['hubbell-electric'].monthlyUsd - prog['hubbell-electric'].servicePlanUsd, 2), servicePlan: fmt(prog['hubbell-electric'].servicePlanUsd, 2),
+			canada: { low: fmt(w.canada.lowCad, 2), high: fmt(w.canada.highCad, 2) }, examples,
+		},
+		client,
+		tables: {
+			programs: table('Water heater rental prices published by U.S. providers', [{ key: 'provider', label: 'Provider' }, { key: 'rate', label: 'Price a month' }, { key: 'item', label: 'Heater' }, { key: 'area', label: 'Where' }, { key: 'install', label: 'Installation' }], w.programs.map((p) => ({ provider: `${p.provider} (${p.kind.charAt(0).toLowerCase()}${p.kind.slice(1)})`, area: p.area, item: p.item, rate: `${p.rateText}, ${p.taxText}`, install: p.installation })), { source: `Each provider's own page, read ${dateLong(w.programs[0].checked)}; links under Sources`, sourceUrl: 'https://hotwatermath.com/water-heater-rental/#sources-heading', sourceDate: w.lastReviewed }),
+			breakEven: table('How many years until rent costs more than buying a 50-gallon tank', [{ key: 'rent', label: 'Monthly rent' }, { key: 'gas', label: 'Gas tank', unit: 'years', num: true }, { key: 'electric', label: 'Electric tank', unit: 'years', num: true }, ...w.tableYears.map((y) => ({ key: `y${y}`, label: `Rent paid after ${y} year${y > 1 ? 's' : ''}`, unit: '$', num: true }))], w.tableRents.map((m) => ({ rent: `$${m}`, gas: be(m, 'gas_tank_50'), electric: be(m, 'electric_tank_50'), ...Object.fromEntries(w.tableYears.map((y) => [`y${y}`, fmt(ask({ monthlyRent: m, years: y }).result.rentTotal)])) })), src),
+			examples: table('Four published prices against buying a 50-gallon tank, over 10 years', [{ key: 'who', label: 'Rental' }, { key: 'rent', label: 'Rent total', unit: '$', num: true }, { key: 'buy', label: 'Buy total', unit: '$', num: true }, { key: 'be', label: 'Rent passes buying after' }, { key: 'win', label: 'Cheaper' }], ['loup', 'butler', 'unitil', 'hubbell-gas'].map((id) => { const e = examples[id]; return { who: `${e.name}, ${e.state}, $${e.rent} a month`, rent: e.rentTotal, buy: e.buyTotal, be: e.breakEven, win: e.cheaper }; }), { ...src, source: 'Computed by our rent-or-buy calculator with each provider\'s price and our typical installed price in that state; the Connecticut row includes 6.35% sales tax, the others are before tax' }),
+		},
 	};
 }
 

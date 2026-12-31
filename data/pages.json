@@ -1746,6 +1746,33 @@
         "incoming water temperature by zip code",
         "hard water and water heater"
       ]
+    },
+    {
+      "slug": "water-heater-rental",
+      "type": "tool",
+      "status": "draft",
+      "phase": "tools-2026-12-31",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "title": "Water Heater Rental: Rent or Buy",
+      "summary": "Compare the cost of renting a water heater with buying one, and see the month when rent passes the purchase price.",
+      "metaTitle": "Water Heater Rental: Rent vs Buy Cost | Hot Water Math",
+      "description": "Water heater rental costs $7 to $59 a month at the U.S. programs we checked. Compare rent with buying for your state and see when buying gets cheaper.",
+      "h1": "Water heater rental cost: rent or buy?",
+      "subtitle": "See when rent passes the price of buying.",
+      "quickAnswer": "US rentals we checked cost $7 to $59 a month. At $26.50, rent passes the cost of buying a 50-gallon gas tank after 5 years 11 months.",
+      "scripts": [
+        "rent-or-buy"
+      ],
+      "methodAnchor": "water-heater-rental",
+      "keywords": [
+        "water heater rental",
+        "hot water heater rental cost",
+        "hot water tank rental cost",
+        "rent vs buy water heater",
+        "water heater lease",
+        "water heater rental near me"
+      ]
     }
   ]
 }

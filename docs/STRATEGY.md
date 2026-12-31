@@ -52,6 +52,9 @@ Format: `URL` — **Primary keyword** (bucket) — secondary keywords — type �
 13. `/water-heater-failure-database` — **water heater failure rate by brand** — ARTICLE (form now, report at 100 submissions) — stays draft/noindex until the report is published.
 14. `/water-hardness-by-zip-code` — **water hardness by zip code** — water hardness map, how hard is my water, groundwater temperature by zip code, incoming water temperature by zip code, water hardness and water heater — TOOL + linkable data asset (2026-12-05) — ZIP → county USGS hardness + NOAA-based incoming water temperature + water heater advice; county and state CSVs on /data/. State-level inlet temperature keeps living on the tankless calculator ("groundwater temperature by state").
 
+### Tool added 2026-12-31 (owner request after GSC audit #5)
+15. `/water-heater-rental` — **water heater rental** (720/month US, KD 20, Semrush, owner 2026-12-31) — hot water heater rental cost (90/month, KD 15), hot water tank rental cost, rent vs buy water heater, water heater lease — TOOL — monthly rent + state + heater → rent total, buy total, break-even month. "Water heater replacement/installation cost" stays with the cost pages; no provider directory, no lead form.
+
 ### Articles with embedded calculator (Phase 6)
 8. `/water-heater-installation-cost` — **water heater replacement cost** (50K) — water heater installation cost (5K, falling), cost to replace water heater, labor cost — ARTICLE + cost calc. Title and H1 lead with "Water Heater Replacement Cost" and use "installation" as the secondary term; one page for both, do NOT make a separate page. The URL stays as is (changing it needs owner approval).
 9. `/tankless-water-heater-installation-cost` — **tankless water heater installation cost** (50K) — tankless water heater cost (50K), cost to install tankless water heater — ARTICLE + cost calc preset tankless

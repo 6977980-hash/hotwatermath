@@ -1272,3 +1272,35 @@ export function elementReading(r, limits) {
 	else verdict = r.ohms > limits.high ? 'broken' : 'high';
 	return { expected, min, max, deviation, verdict };
 }
+
+/* ---------- 2026-12-31: rent or buy a water heater ---------- */
+
+/**
+ * Cash paid month by month for a rented and a bought water heater, and the first month in which the rent paid so far
+ * is more than the purchase has cost so far. Rent month n = monthlyRent × (1 + salesTax) × (1 + yearlyIncrease)^(whole
+ * years passed). Buying = price up front + upkeep every month + the price again each time the heater reaches its
+ * typical life (the last month never buys a new one). No discounting; energy use is the same either way.
+ * @param {{monthlyRent:number, upfront?:number, yearlyIncrease?:number, salesTax?:number, buyPrice:number, upkeepPerYear:number, lifeYears:number}} i shares as fractions
+ * @param {number} years How long you need the heater.
+ * @param {number} horizonYears How far to look for the break-even month.
+ * @returns {{rentTotal:number, buyTotal:number, breakEvenMonth:number|null, replacements:number, remainingYears:number}}
+ */
+export function rentVsBuy(i, years, horizonYears) {
+	const months = years * 12;
+	const last = Math.max(months, horizonYears * 12);
+	const lifeMonths = i.lifeYears * 12;
+	let rent = i.upfront || 0;
+	let buy = i.buyPrice;
+	let breakEvenMonth = null;
+	let rentTotal = 0;
+	let buyTotal = 0;
+	for (let m = 1; m <= last; m++) {
+		rent += i.monthlyRent * (1 + (i.salesTax || 0)) * (1 + (i.yearlyIncrease || 0)) ** Math.floor((m - 1) / 12);
+		buy += i.upkeepPerYear / 12;
+		if (m > 1 && (m - 1) % lifeMonths === 0) buy += i.buyPrice;
+		if (breakEvenMonth === null && rent > buy) breakEvenMonth = m;
+		if (m === months) { rentTotal = rent; buyTotal = buy; }
+	}
+	const replacements = Math.floor((months - 1) / lifeMonths);
+	return { rentTotal: round(rentTotal), buyTotal: round(buyTotal), breakEvenMonth, replacements, remainingYears: round((lifeMonths * (replacements + 1) - months) / 12, 1) };
+}
