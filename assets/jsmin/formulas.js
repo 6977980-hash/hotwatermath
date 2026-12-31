@@ -603,3 +603,22 @@ export function elementReading(r, limits) {
 	else verdict = r.ohms > limits.high ? 'broken' : 'high';
 	return { expected, min, max, deviation, verdict };
 }
+export function rentVsBuy(i, years, horizonYears) {
+	const months = years * 12;
+	const last = Math.max(months, horizonYears * 12);
+	const lifeMonths = i.lifeYears * 12;
+	let rent = i.upfront || 0;
+	let buy = i.buyPrice;
+	let breakEvenMonth = null;
+	let rentTotal = 0;
+	let buyTotal = 0;
+	for (let m = 1; m <= last; m++) {
+		rent += i.monthlyRent * (1 + (i.salesTax || 0)) * (1 + (i.yearlyIncrease || 0)) ** Math.floor((m - 1) / 12);
+		buy += i.upkeepPerYear / 12;
+		if (m > 1 && (m - 1) % lifeMonths === 0) buy += i.buyPrice;
+		if (breakEvenMonth === null && rent > buy) breakEvenMonth = m;
+		if (m === months) { rentTotal = rent; buyTotal = buy; }
+	}
+	const replacements = Math.floor((months - 1) / lifeMonths);
+	return { rentTotal: round(rentTotal), buyTotal: round(buyTotal), breakEvenMonth, replacements, remainingYears: round((lifeMonths * (replacements + 1) - months) / 12, 1) };
+}

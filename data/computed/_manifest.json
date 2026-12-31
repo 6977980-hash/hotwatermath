@@ -74,12 +74,13 @@
     "water-heater-recall-lookup",
     "water-heater-maintenance-schedule",
     "water-heater-failure-database",
-    "diagnosers"
+    "diagnosers",
+    "water-heater-rental"
   ],
   "inputs": {
-    "assets/js/formulas.js": "db6255714da608e0",
-    "scripts/build-data.mjs": "7de8afc2dda55e77",
-    "data/site.json": "39bbbf46c910e1f7",
+    "assets/js/formulas.js": "0efa4e00173bfca9",
+    "scripts/build-data.mjs": "0a08bbade03c9010",
+    "data/site.json": "1243d9fb4894f9ff",
     "data/energy-prices.json": "b4e98398b34dad8f",
     "data/groundwater-temp-by-state.json": "e48d3fb12fd9de96",
     "data/regional-cost-index.json": "a176162a982ec7a9",
@@ -103,7 +104,7 @@
     "assets/js/repair-replace.js": "7d49fbbea50a8ec7",
     "data/household-size-guides.json": "7bfdcaed71e35006",
     "data/installation-costs.json": "b53cea72e723cf98",
-    "data/pages.json": "afa0298a77afcc02",
+    "data/pages.json": "fcbd4c20e326ad35",
     "assets/js/cost-model.js": "d5e158ebb5b24ad4",
     "assets/js/cost-calculator.js": "e3bf72c0d1b5e54c",
     "assets/js/tankless-vs-tank.js": "5a1b49844ec76893",
@@ -118,7 +119,7 @@
     "data/metro-price-parities.json": "c8c3b5ba3b9749a2",
     "data/safety.json": "51c73d98e8ad1c0c",
     "data/datasets.json": "1853a3f5d9ccbb57",
-    "data/input-limits.json": "2603019e6464a9ea",
+    "data/input-limits.json": "372adc2d01818cea",
     "data/propane-prices.json": "f6160a0007d51a0b",
     "data/hpwh-rebates.json": "ab9d0b63cb1baae7",
     "data/solar-water-heating.json": "c658cff8b144fa83",
@@ -140,6 +141,8 @@
     "assets/js/zip-water.js": "a910bdc437b09a6c",
     "data/diagnosers.json": "7d06b922df1d225e",
     "assets/js/diagnoser.js": "4c76ee62be4fe2b9",
-    "assets/js/element-check.js": "83cd4483f7739c01"
+    "assets/js/element-check.js": "83cd4483f7739c01",
+    "data/water-heater-rental.json": "aed1f235aaada741",
+    "assets/js/rent-or-buy.js": "03fe0811133dd48a"
   }
 }

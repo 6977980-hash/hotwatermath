@@ -89,6 +89,7 @@ $hwm_dr   = 'decision-rules';
 				<li><a href="#water-heater-model-number-lookup">Water heater model number lookup</a></li>
 				<li><a href="#heat-pump-water-heater-rebates">Heat pump water heater rebate finder</a></li>
 				<li><a href="#water-heater-quote-checker">Water heater quote checker</a></li>
+				<li><a href="#water-heater-rental">Water heater rental: rent or buy</a></li>
 				<li><a href="#water-heater-recall-lookup">Water heater recall lookup</a></li>
 				<li><a href="#water-heater-maintenance-schedule">Water heater maintenance schedule and reminders</a></li>
 				<li><a href="#water-hardness-by-zip-code">Water hardness and incoming water temperature by ZIP code</a></li>
@@ -352,6 +353,18 @@ $hwm_dr   = 'decision-rules';
 	<p>Because the checker prices every job with the cost calculator's model, its cross-checks are that model's checks against DOE's installed costs:</p>
 	<?php $hwm_xfilled( 'water-heater-quote-checker', 'installed price model (DOE)' ); ?>
 </section>
+<section id="water-heater-rental">
+	<h3>Water heater rental: rent or buy</h3>
+	<ol>
+		<li><strong>Rent paid by month n</strong> = up-front charge + the monthly rent (with any sales tax you enter) for every month so far, raised once a year if you enter an increase.</li>
+		<li><strong>Cost of buying by month n</strong> = the installed price up front + upkeep of $<?php echo esc_html( hwm_value( 'computed/water-heater-rental', 'figures.upkeep' ) ); ?> a year (one anode rod every four years) + the installed price again each time the tank reaches <?php echo esc_html( hwm_value( 'computed/water-heater-rental', 'figures.life' ) ); ?> years, DOE's typical life. The price is your quote, or the cost calculator's typical price for that tank in your state with the permit and any item the state requires.</li>
+		<li><strong>Break-even</strong> = the first month in which the rent paid so far is more than the cost of buying so far, looking <?php echo esc_html( hwm_value( 'computed/water-heater-rental', 'figures.horizonYears' ) ); ?> years ahead.</li>
+		<li><strong>Close call</strong>: totals within <?php echo esc_html( hwm_value( 'computed/water-heater-rental', 'figures.closePct' ) ); ?>% of each other (our rule).</li>
+	</ol>
+	<p><strong>Limitations.</strong> Energy is left out because the same heater uses the same energy whoever owns it. Repairs you pay for as an owner, financing and the value of money over time are not counted. Rental prices are the ones a few providers publish, not a market survey, and contract terms differ.</p>
+	<p>No official body publishes a rent-or-buy result to compare with. The purchase price decides the answer, and it comes from the cost calculator's model, so its cross-checks are that model's checks against DOE's installed costs:</p>
+	<?php $hwm_xfilled( 'water-heater-rental', 'installed price model (DOE)' ); ?>
+</section>
 <section id="water-heater-recall-lookup">
 	<h3>Water heater recall lookup</h3>
 	<p>The recall list is built from the U.S. CPSC recall database (its public web service), read <?php echo esc_html( hwm_value( 'computed/water-heater-recall-lookup', 'figures.read' ) ); ?>. We searched every record for "water heater" and "tankless", kept residential water heaters and recalled water heater gas controls from <?php echo esc_html( hwm_value( 'computed/water-heater-recall-lookup', 'figures.since' ) ); ?> on (<?php echo esc_html( hwm_value( 'computed/water-heater-recall-lookup', 'figures.count' ) ); ?> recalls), and left out boilers, pool and spa heaters, kettles and general warnings.</p>
@@ -557,6 +570,7 @@ $hwm_files = array(
 		<tr><td>Heat pump "pays back quickly"</td><td>Within <?php echo esc_html( hwm_value( 'heat-pump', 'savingsCalculator.paybackGoodYears' ) ); ?> years</td><td>About half a heat pump's typical life, so most of its life is net saving. It only sets the label colour; the payback number is shown either way.</td></tr>
 		<tr><td>Expansion tank "safer" pick</td><td>Within <?php echo esc_html( hwm_value( 'computed/water-heater-expansion-tank-size', 'figures.headroomPct' ) ); ?>% of a tank's limit</td><td>Real pressures and settings drift. AMTROL's own chart picks the larger tank in most borderline cases, and this rule reproduces that.</td></tr>
 		<tr><td>Quote "far above" our range</td><td>More than <?php echo esc_html( hwm_value( 'computed/water-heater-quote-checker', 'figures.farAbovePct' ) ); ?>% over our high estimate</td><td>Our high end already uses the dearest end of every line; a quote well past it is not explained by any extra in the cost model, so we suggest more estimates.</td></tr>
+		<tr><td>Rent or buy "close call"</td><td>Totals within <?php echo esc_html( hwm_value( 'computed/water-heater-rental', 'figures.closePct' ) ); ?>%</td><td>Our purchase price is an estimate, so a small gap does not decide it.</td></tr>
 		<tr><td>Age status colors</td><td>Amber from <?php echo esc_html( hwm_value( $hwm_life, 'statusBands.amberFrom', 1 ) ); ?>, red from <?php echo esc_html( hwm_value( $hwm_life, 'statusBands.redFrom', 1 ) ); ?> × expected life</td><td>Gives you time to plan a replacement before the typical end of life.</td></tr>
 		<tr><td>Installation labor and extras ranges</td><td>See the water heater cost section</td><td>No public source publishes labor by job type; our ranges sit on DOE's averages and ranges, with industry guides as a sanity check.</td></tr>
 		<tr><td>Repair-or-replace thresholds</td><td>See the repair or replace section</td><td>Conservative rules of the kind homeowners already use, written down so you can check them.</td></tr>

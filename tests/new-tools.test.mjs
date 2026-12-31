@@ -10,6 +10,7 @@ import { describe as describeMl, readModel } from '../assets/js/model-lookup.js'
 import { labelledValues } from '../assets/js/label-reader.js';
 import { describe as describeRb } from '../assets/js/rebate-finder.js';
 import { describe as describeQc } from '../assets/js/quote-checker.js';
+import { describe as describeRent } from '../assets/js/rent-or-buy.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const mf = json('model-formats').brands;
@@ -111,4 +112,31 @@ test('quote checker: no total waits; total gets a band that matches the cost mod
 	assert.equal(describeQc({ ...base, total: 9000 }, cfg).result.band, 'farAbove');
 	const lines = describeQc({ ...base, total: 2000, laborPrice: 2000 }, cfg);
 	assert.match(lines.explain, /installation labor at \$2,000 is above our range/);
+});
+
+test('rentVsBuy: hand-checked break-even, replacement, tax and increase', () => {
+	// $20 a month against $1,200 with no upkeep: month 60 is equal, month 61 is the first above.
+	const a = F.rentVsBuy({ monthlyRent: 20, buyPrice: 1200, upkeepPerYear: 0, lifeYears: 13 }, 10, 30);
+	assert.deepEqual([a.rentTotal, a.buyTotal, a.breakEvenMonth, a.replacements, a.remainingYears], [2400, 1200, 61, 0, 3]);
+	// 13 years: no replacement yet, nothing left; 14 years: one replacement, 12 years left.
+	const b = F.rentVsBuy({ monthlyRent: 5, buyPrice: 1200, upkeepPerYear: 0, lifeYears: 13 }, 13, 30);
+	assert.deepEqual([b.buyTotal, b.replacements, b.remainingYears, b.breakEvenMonth], [1200, 0, 0, null]);
+	const c = F.rentVsBuy({ monthlyRent: 5, buyPrice: 1200, upkeepPerYear: 0, lifeYears: 13 }, 14, 30);
+	assert.deepEqual([c.buyTotal, c.replacements, c.remainingYears], [2400, 1, 12]);
+	// $100 a month, 10% tax, 5% increase, $50 up front, 2 years: 50 + 1,320 + 1,386 = 2,756.
+	assert.equal(F.rentVsBuy({ monthlyRent: 100, upfront: 50, salesTax: 0.1, yearlyIncrease: 0.05, buyPrice: 5000, upkeepPerYear: 0, lifeYears: 13 }, 2, 30).rentTotal, 2756);
+});
+
+test('rent or buy tool: default, own quote, bad input, California code items', () => {
+	const rent = json('computed/water-heater-rental').client;
+	const cfg = { ...rent, model, required: json('computed/water-heater-cost-calculator').client.required };
+	const base = { monthlyRent: 26.5, years: 10, heater: 'gas_tank_50', state: 'US', upfront: null, increase: null, salesTax: null, buyPrice: null };
+	const d = describeRent(base, cfg);
+	assert.equal(d.result.rentTotal, 3180); // 26.50 × 120
+	assert.equal(d.result.buyWins, true);
+	assert.equal(describeRent({ ...base, buyPrice: 6000 }, cfg).result.buyWins, false);
+	assert.equal(describeRent({ ...base, buyPrice: 3000 }, cfg).statusLabel, 'Close call'); // 3,087 vs 3,180
+	assert.equal(describeRent({ ...base, monthlyRent: null }, cfg).status, 'bad');
+	assert.match(describeRent({ ...base, state: 'CA' }, cfg).formula, /required code items/);
+	assert.doesNotMatch(JSON.stringify(describeRent({ ...base, monthlyRent: 5, years: 30 }, cfg)), /NaN|undefined|null years/);
 });

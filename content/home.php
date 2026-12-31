@@ -41,7 +41,7 @@ $hwm_tool_groups = array(
 	array( 'Start here', array( 'water-heater-size-calculator', 'tankless-water-heater-size-calculator', 'water-heater-age-calculator' ) ),
 	array( 'Size it', array( 'water-heater-expansion-tank-size' ) ),
 	array( 'Old or broken unit', array( 'repair-or-replace-water-heater', 'water-heater-model-number-lookup', 'water-heater-recall-lookup' ) ),
-	array( 'Compare costs', array( 'water-heater-cost-calculator', 'tankless-vs-tank-water-heater', 'gas-vs-electric-water-heater', 'water-heater-quote-checker', 'heat-pump-water-heater-rebates' ) ),
+	array( 'Compare costs', array( 'water-heater-cost-calculator', 'tankless-vs-tank-water-heater', 'gas-vs-electric-water-heater', 'water-heater-quote-checker', 'water-heater-rental', 'heat-pump-water-heater-rebates' ) ),
 	array( 'Care and water', array( 'water-heater-maintenance-schedule', 'water-hardness-by-zip-code' ) ),
 	array( 'More tools', array() ),
 );
@@ -70,6 +70,7 @@ $hwm_icons = array(
 	'water-heater-model-number-lookup'      => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9.5h6M7 14.5h10M16.5 9.5h.5"/>',
 	'water-heater-recall-lookup'            => '<path d="M12 4 2.5 20h19z"/><path d="M12 10v5M12 17.5v.1"/>',
 	'water-heater-quote-checker'            => '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 14l2.2 2.2L15.5 12"/>',
+	'water-heater-rental'                   => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M14 13h-2.5a1.4 1.4 0 0 0 0 2.8h1a1.4 1.4 0 0 1 0 2.8H10"/>',
 	'heat-pump-water-heater-rebates'        => '<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5l7-7M9 9v.1M15 15v.1"/>',
 	'water-heater-maintenance-schedule'     => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15.5l2 2 4-4"/>',
 	'water-hardness-by-zip-code'            => '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
