@@ -4,11 +4,11 @@
 
 ## Current State
 
-**Last completed work (2026-12-31):** new tool `/water-heater-rental/` (rent or buy), **draft**, waiting for the owner's OK to go live; style 0.26.0. Keyword Map 15.
+**Last completed work (2026-12-31):** new tool `/water-heater-rental/` (rent or buy), **live** since 2026-12-31 (owner OK on a decision card); style 0.26.1. Keyword Map 15.
 - `data/water-heater-rental.json`: five price lists from four U.S. providers (Loup, Butler, Unitil, Hubbell), each with quote, URL and check date. Re-read them yearly or when a price changes. Berkshire Gas also publishes prices, but its page did not open for us: add it only once read.
 - `assets/js/formulas.js` rentVsBuy; `assets/js/rent-or-buy.js`; `content/water-heater-rental.php`; methodology `#water-heater-rental`; brief `docs/briefs/water-heater-rental.md`; tests in `tests/new-tools.test.mjs`.
 - The build stops if the example verdicts in the prose stop being true.
-- The installation cost page links to it once the page is live. When it goes live, also link it from the New York cost page (GSC: 273 of 278 rental impressions land there).
+- Linked from the installation cost page and the New York cost page (GSC: 273 of 278 rental impressions landed there).
 - Verified before deploy: `npm test` 149/149, `validate-data` OK, page rendered at 360 px (first input inside 360×640, no sideways scroll) and used in Chromium.
 - GSC audit #5 (project files `gsc-audit/2026-12-31/`): nothing else to change; **next check about 2027-01-12**.
 
@@ -32,7 +32,7 @@
 - Reset button page: reset trip checker. Element page: element ohm checker.
 - Brand age pages: "age by serial number" tables on Rheem, Navien, American, Whirlpool (all 7 now have one); sibling-brand table on all 7; extra Whirlpool links.
 
-**Next phase to run:** owner OK for `/water-heater-rental/`, then the GSC check about 2027-01-12, then Phase 7.
+**Next phase to run:** the GSC check about 2027-01-12, then Phase 7.
 
 **What exists now (new or changed):**
 - `data/diagnosers.json`, `data/computed/diagnosers.json`; `data/safety.json` (Bradford White reference, `element.bwTolerance`); `data/input-limits.json` (`element-ohm-checker`).
@@ -60,6 +60,7 @@
 - 2026-11-21 — Go-live — owner OK: model number lookup, heat pump water heater rebates, quote checker flipped to live (style 0.20.2).
 
 - 2026-12-31 — Water heater rental tool done — rent or buy calculator with break-even month and a sourced table of U.S. rental prices; draft (style 0.26.0).
+- 2026-12-31 — Go-live — owner OK: water heater rental page flipped to live, linked from the installation cost and New York cost pages (style 0.26.1).
 
 ## Template (copy this into "Current State" when you finish a phase)
 

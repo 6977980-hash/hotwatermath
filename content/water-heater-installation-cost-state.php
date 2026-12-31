@@ -80,6 +80,9 @@ ob_start();
 	<?php echo hwm_table( $hwm_c, 'itemsOther' ); // phpcs:ignore ?>
 </details>
 <p>A quote well above these lines usually includes extras; the <?php echo hwm_link( 'water-heater-installation-cost', 'national replacement cost guide' ); // phpcs:ignore ?> explains each one.</p>
+<?php if ( 'NY' === hwm_raw( $hwm_c, 'figures.code' ) ) : // Rental searches land on this page (GSC, Nov-Dec 2026). ?>
+<p>Thinking of renting instead? The <?php echo hwm_link( 'water-heater-rental', 'water heater rental calculator' ); // phpcs:ignore ?> compares a monthly rent with the cost of buying in New York and shows the month when rent passes it.</p>
+<?php endif; ?>
 <?php
 $hwm_sections['items'] = (string) ob_get_clean();
 
