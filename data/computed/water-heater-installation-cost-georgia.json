@@ -315,9 +315,9 @@
     "rebPrograms": [
       {
         "sponsor": "Georgia Power",
-        "offer": "Up to $800 for a heat pump water heater",
+        "offer": "Up to $1,200 for a heat pump water heater",
         "sourceUrl": "https://www.georgiapower.com/heatpump",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -326,7 +326,7 @@
     "local": {
       "heading": "What makes a Georgia replacement different",
       "paras": [
-        "Georgia is an electric-leaning state: 59% of homes heat water with electricity and 38% with gas. Georgia Power's rebate of up to $800 for a heat pump water heater, paid when a program-affiliated installer does the job, is the main money on offer, because the state's federal appliance rebate is limited.",
+        "Georgia is an electric-leaning state: 59% of homes heat water with electricity and 38% with gas. Georgia Power's rebate of up to $1,200 for a heat pump water heater, paid when a program-affiliated installer does the job, is the main money on offer, because the state's federal appliance rebate is limited.",
         "Mild winters help. Incoming water averages 70.2 °F and falls only to about 60.0 °F in January, so a heat pump in a garage spends little time on its backup elements. Against a standard electric tank it saves about $293 a year here."
       ]
     },
@@ -890,7 +890,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in Georgia: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in Georgia: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -913,13 +913,13 @@
         {
           "sponsor": "Georgia Power",
           "type": "Heat pump water heater",
-          "offer": "Up to $800 for a heat pump water heater",
+          "offer": "Up to $1,200 for a heat pump water heater",
           "conditions": "Georgia Power customers; installed by a program-affiliated installer."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: Georgia Power. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: Georgia Power. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

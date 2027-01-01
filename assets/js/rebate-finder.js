@@ -37,7 +37,7 @@ export function describe(v, cfg) {
 
 	const rows = [
 		{ program: 'Federal tax credit (25C)', sponsor: 'IRS', amount: '$0', status: `Ended for heat pump water heaters installed after ${cfg.credit.endText}` },
-		{ program: prog ? `HEEHR: ${prog.program}` : 'HEEHR (federal rebate run by your state)', sponsor: prog ? `${st.name} energy office` : '–', amount: open ? (heehr > 0 ? `Up to ${usd(heehr)}` : '$0 at this income') : '$0 now', status: prog ? (open ? `Open (launched ${prog.launched}). ${prog.eligibility}` : `Fully reserved. ${prog.statusText}`) : cfg.notListed },
+		{ program: prog ? `HEEHR: ${prog.program}` : 'HEEHR (federal rebate run by your state)', sponsor: prog ? `${st.name} energy office` : '–', amount: open ? (heehr > 0 ? `Up to ${usd(heehr)}` : '$0 at this income') : '$0 now', status: prog ? (open ? `Open (launched ${prog.launched}). ${prog.eligibility} ${cfg.federal.electricOnly}` : `${prog.statusLabel}. The program says: "${prog.statusText}"`) : cfg.notListed },
 		...utilities.map((u) => ({ program: u.offer, sponsor: u.sponsor, amount: Number.isFinite(u.maxUsd) ? `Up to ${usd(u.maxUsd)}` : 'Discount, amount not stated', status: `${u.conditions} Checked ${u.checkedText}.` })),
 		{ program: 'Other utility and local rebates', sponsor: 'ENERGY STAR Rebate Finder', amount: 'Varies', status: 'Search by ZIP code for programs we have not checked' },
 	];
@@ -48,7 +48,7 @@ export function describe(v, cfg) {
 		prog
 			? open
 				? `HEEHR = min(${usd(cfg.federal.cap)}, ${usd(cost)} × ${share * 100}%) = ${usd(heehr)}  (${rule.label.toLowerCase()}: ${rule.rule.toLowerCase()}${capRule && share === 0 ? `; ${st.name} serves only households ${capRule.label.toLowerCase()}` : ''})`
-				: `HEEHR = $0: ${st.name}'s program says its rebates are fully reserved`
+				: `HEEHR = $0: ${st.name}'s program status is "${prog.statusLabel.toLowerCase()}"`
 			: `HEEHR = $0: ${st.name} is not in NASEO's launch table`,
 		utilities.length ? `Utility programs we checked in ${st.name}: ${utilities.map((u) => `${u.sponsor} ${Number.isFinite(u.maxUsd) ? `up to ${usd(u.maxUsd)}` : '(amount not stated)'}`).join('; ')}` : `Utility programs we checked in ${st.name}: none yet; use the ENERGY STAR finder by ZIP`,
 		`Cost used: ${costNote}`,
@@ -57,8 +57,9 @@ export function describe(v, cfg) {
 	const parts = [];
 	if (open && heehr > 0) parts.push(`${st.name}'s HEEHR program can pay up to ${usd(heehr)} toward ${costNote}, for a household ${rule.label.toLowerCase()}${shownRule ? '' : ' (the most any household can get; pick your income band for yours)'}.`);
 	else if (open && share === 0) parts.push(`${st.name}'s HEEHR program does not cover a household ${rule.label.toLowerCase()}${capRule ? `; it serves only households ${capRule.label.toLowerCase()}` : ''}.`);
-	else if (prog && !open) parts.push(`${st.name}'s HEEHR rebates are fully reserved: ${prog.statusText}`);
+	else if (prog && !open) parts.push(`${st.name}'s HEEHR program does not pay for a heat pump water heater you apply for now (${prog.statusLabel.toLowerCase()}). It says: "${prog.statusText}"`);
 	else parts.push(`${st.name} has no HEEHR program in NASEO's launch table yet.`);
+	if (open && heehr > 0) parts.push(cfg.federal.electricOnly);
 	if (bestUtility) parts.push(`${bestUtility.sponsor} offers up to ${usd(bestUtility.maxUsd)}${utilities.length > 1 ? `, the largest of ${utilities.length} utility programs we checked here` : ''}; you need to be its customer.`);
 	else if (utilities.length) parts.push(`${utilities.map((u) => u.sponsor).join(' and ')} ${utilities.length > 1 ? 'offer' : 'offers'} a discount; the page does not name the amount.`);
 	parts.push(`The federal tax credit ended on ${cfg.credit.endText}. Reserve a rebate before you buy: California's program, for one, pays nothing for equipment bought before the rebate is reserved.`);

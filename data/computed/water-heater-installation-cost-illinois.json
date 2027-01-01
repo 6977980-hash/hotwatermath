@@ -317,13 +317,13 @@
         "sponsor": "Ameren Illinois (online marketplace)",
         "offer": "About $800 off the listed price of each heat pump water heater in its marketplace",
         "sourceUrl": "https://www.amerenillinoissavings.com/residential/",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       },
       {
         "sponsor": "Nicor Gas",
         "offer": "$150 for a qualifying tankless or tank (storage) gas water heater",
         "sourceUrl": "https://www.nicorgas.com/ways-to-save/residential-savings/rebates.html",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -897,7 +897,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in Illinois: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in Illinois: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -930,9 +930,9 @@
           "conditions": "Nicor Gas residential customers."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: Ameren Illinois; Nicor Gas. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: Ameren Illinois; Nicor Gas. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

@@ -118,7 +118,7 @@
     "heehrHouseholdMaxUsd": 14000,
     "heehrFullCostIncomePct": 80,
     "heehrHalfCostIncomePct": 150,
-    "status": "Available in select states only; each state runs its own program (DOE, checked 2026-11-13).",
+    "status": "Available in select states only; each state runs its own program (DOE, checked 2027-01-01).",
     "source": "42 U.S.C. 18795a; U.S. Department of Energy Home Energy Rebates program page",
     "sourceUrl": "https://www.law.cornell.edu/uscode/text/42/18795a"
   },

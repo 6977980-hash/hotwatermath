@@ -296,7 +296,7 @@
       "sourceUrl": "https://www.deq.nc.gov/energy-climate/state-energy-office/energy-saver-north-carolina",
       "checked": "2026-11-13",
       "quote": "Up to $1,750 for an ENERGY STAR-certified electric heat pump water heater.",
-      "summary": "The appliance rebate covers heat pump water heaters for households with income up to 150% of the area median, installed by a program contractor. Applications start at energysavernc.org.",
+      "summary": "The appliance rebate covers heat pump water heaters for households with income up to 150% of the area median, installed by a program contractor. The old heater must be electric: since September 2026 the program no longer pays to replace a gas one. Applications start at energysavernc.org.",
       "hpwh": true,
       "incomeMaxAmiPct": 150
     },
@@ -319,7 +319,7 @@
         "sponsor": "Energy Saver North Carolina (NC DEQ, federal HEAR)",
         "offer": "Up to $1,750 for a heat pump water heater, income-qualified households",
         "sourceUrl": "https://www.deq.nc.gov/energy-climate/state-energy-office/energy-saver-north-carolina",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -893,7 +893,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in North Carolina: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in North Carolina: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -917,12 +917,12 @@
           "sponsor": "Energy Saver North Carolina (NC DEQ, federal HEAR)",
           "type": "Heat pump water heater",
           "offer": "Up to $1,750 for a heat pump water heater, income-qualified households",
-          "conditions": "Household income below 150% of area median; a program-registered contractor installs it."
+          "conditions": "Household income below 150% of area median; replaces an electric heater, not gas; a program-registered contractor installs it."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: Energy Saver North Carolina. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: Energy Saver North Carolina. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

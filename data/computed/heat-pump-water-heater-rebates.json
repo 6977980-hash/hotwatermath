@@ -3,20 +3,20 @@
     "source": "Computed by npm run build:data from data/heehr-states.json, data/hpwh-rebates.json, data/incentives.json and the cost model with assets/js/formulas.js",
     "sourceUrl": "https://hotwatermath.com/methodology/",
     "sourceDate": "2026-11-12",
-    "notes": "Default result (Michigan, 80-150% AMI), program tables and HEEHR rule checks for the rebate finder."
+    "notes": "Default result (North Carolina, 80-150% AMI), program tables and HEEHR rule checks for the rebate finder."
   },
   "defaultInputs": {
-    "state": "MI",
+    "state": "NC",
     "income": "80to150"
   },
   "default": {
     "status": "ok",
     "statusLabel": "Rebates found",
-    "headline": "Up to $1,452 from Michigan's HEEHR program",
-    "explain": "Michigan's HEEHR program can pay up to $1,452 toward our typical installed price in Michigan, $2,903 for a 50-gallon heat pump (hybrid) replacing an electric tank, permit included, for a household 80% to 150% of area median income. DTE Energy and Consumers Energy offer a discount; the page does not name the amount. The federal tax credit ended on December 31, 2025. Reserve a rebate before you buy: California's program, for one, pays nothing for equipment bought before the rebate is reserved.",
-    "formula": "Federal 25C credit = $0 (IRS: placed in service through December 31, 2025)\nHEEHR = min($1,750, $2,903 × 50%) = $1,452  (80% to 150% of area median income: not to exceed 50% of cost)\nUtility programs we checked in Michigan: DTE Energy (amount not stated); Consumers Energy (amount not stated)\nCost used: our typical installed price in Michigan, $2,903 for a 50-gallon heat pump (hybrid) replacing an electric tank, permit included",
+    "headline": "Up to $1,441 from North Carolina's HEEHR program",
+    "explain": "North Carolina's HEEHR program can pay up to $1,441 toward our typical installed price in North Carolina, $2,881 for a 50-gallon heat pump (hybrid) replacing an electric tank, permit included, for a household 80% to 150% of area median income. The rebate pays only when the new heater replaces an electric one, or goes into new construction; replacing a gas, propane or oil heater no longer qualifies for the federal money. The federal tax credit ended on December 31, 2025. Reserve a rebate before you buy: California's program, for one, pays nothing for equipment bought before the rebate is reserved.",
+    "formula": "Federal 25C credit = $0 (IRS: placed in service through December 31, 2025)\nHEEHR = min($1,750, $2,881 × 50%) = $1,441  (80% to 150% of area median income: not to exceed 50% of cost)\nUtility programs we checked in North Carolina: none yet; use the ENERGY STAR finder by ZIP\nCost used: our typical installed price in North Carolina, $2,881 for a 50-gallon heat pump (hybrid) replacing an electric tank, permit included",
     "table": {
-      "caption": "Heat pump water heater rebates in Michigan",
+      "caption": "Heat pump water heater rebates in North Carolina",
       "columns": [
         {
           "key": "program",
@@ -44,22 +44,10 @@
           "status": "Ended for heat pump water heaters installed after December 31, 2025"
         },
         {
-          "program": "HEEHR: Michigan Home Energy Rebate Programs (HEAR)",
-          "sponsor": "Michigan energy office",
-          "amount": "Up to $1,452",
-          "status": "Open (launched October 2024). Households at or below 150% of area median income; funding split across 10 districts."
-        },
-        {
-          "program": "Instant discount on an ENERGY STAR heat pump water heater (UEF 2.2 or higher); the page does not state the amount",
-          "sponsor": "DTE Energy",
-          "amount": "Discount, amount not stated",
-          "status": "DTE electric customers who heat water with electricity; through a participating contractor or the retail instant discount page; limited funds. Checked November 20, 2026."
-        },
-        {
-          "program": "Instant discount through a participating contractor on a heat pump water heater (UEF above 2.2, up to 55 gallons); the page does not state the amount",
-          "sponsor": "Consumers Energy",
-          "amount": "Discount, amount not stated",
-          "status": "Consumers Energy electric customers; the contractor buys the unit at the discounted price and passes the saving on. Checked November 20, 2026."
+          "program": "HEEHR: Energy Saver North Carolina",
+          "sponsor": "North Carolina energy office",
+          "amount": "Up to $1,441",
+          "status": "Open (launched January 2025). Low- and moderate-income homes, statewide. The rebate pays only when the new heater replaces an electric one, or goes into new construction; replacing a gas, propane or oil heater no longer qualifies for the federal money."
         },
         {
           "program": "Other utility and local rebates",
@@ -69,7 +57,7 @@
         }
       ]
     },
-    "sources": "HEEHR: NASEO launch table (Sept. 30, 2026) and each state page; amounts: ENERGY STAR; utilities: each program page, checked November 20, 2026. <a href=\"/methodology/#heat-pump-water-heater-rebates\">How we check every program</a>."
+    "sources": "HEEHR: NASEO launch table (December 4, 2026) and each state page; amounts: ENERGY STAR; utilities: each program page, checked January 1, 2027. <a href=\"/methodology/#heat-pump-water-heater-rebates\">How we check every program</a>."
   },
   "crossChecks": [
     {
@@ -94,7 +82,7 @@
     },
     {
       "id": "above",
-      "label": "Any project, above 150% AMI (WI)",
+      "label": "Any project, above 150% AMI (IN)",
       "ours": "$0",
       "published": "HEEHR covers households up to 150% of area median income",
       "match": true,
@@ -116,16 +104,16 @@
   "figures": {
     "cap": "1,750",
     "combined": "14,000",
-    "programCount": "14",
-    "openCount": "13",
-    "openStates": "12",
+    "programCount": "16",
+    "openCount": "10",
+    "openStates": "9",
     "utilityCount": "11",
     "utilityStates": "8",
     "creditEnd": "December 31, 2025",
-    "checked": "November 20, 2026",
-    "naseoUpdated": "September 30, 2026",
-    "miCost": "2,903",
-    "miHeehr": "1,452",
+    "checked": "January 1, 2027",
+    "naseoUpdated": "December 4, 2026",
+    "exCost": "2,881",
+    "exHeehr": "1,441",
     "usCost": "2,947",
     "maxUtility": {
       "sponsor": "SMUD",
@@ -346,6 +334,7 @@
         "launched": "August 2024",
         "eligibility": "Low- and moderate-income single-family homes, through a qualified contractor or the retail do-it-yourself option.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
         "url": "https://efficiencyarizona.com/"
       },
@@ -355,6 +344,7 @@
         "launched": "October 2024",
         "eligibility": "Low- and moderate-income single-family homes and qualifying multifamily buildings.",
         "incomeCapId": "",
+        "statusLabel": "Fully reserved",
         "statusText": "As of February 24, 2026, HEEHRA single-family rebates are fully reserved for projects statewide.",
         "url": "https://techcleanca.com/heehra/"
       },
@@ -364,6 +354,7 @@
         "launched": "October 2024",
         "eligibility": "Income-eligible single-family and manufactured homes, through a qualified contractor network or the Weatherization Assistance Program.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
         "url": "https://energyoffice.colorado.gov/federal-tax-credits-incentives-homes"
       },
@@ -371,19 +362,21 @@
         "program": "DOEE Affordable Home Electrification Program",
         "status": "open",
         "launched": "November 2024",
-        "eligibility": "Low-income single-family homes and qualifying multifamily buildings; only households below 80% of area median income until 2027.",
+        "eligibility": "Low-income homes of up to four units and qualifying multifamily buildings; the program page still uses its low-income limits (below 80% of area median income).",
         "incomeCapId": "below80",
+        "statusLabel": "Open",
         "statusText": "",
-        "url": "https://doee.dc.gov/service/ira-rebates-tax-incentives"
+        "url": "https://www.dcseu.com/affordable-home-electrification"
       },
       "GA": {
         "program": "Georgia Home Energy Rebates",
-        "status": "open",
+        "status": "limited",
         "launched": "November 2024",
-        "eligibility": "Low- and moderate-income homes, through contractor and do-it-yourself pathways.",
+        "eligibility": "Low- and moderate-income single-family homes, but only for wiring and panel upgrades done with a whole-home efficiency project.",
         "incomeCapId": "",
-        "statusText": "",
-        "url": "https://energyrebates.georgia.gov/"
+        "statusLabel": "No water heater rebate now",
+        "statusText": "qualified single-family applicants can receive rebates for electrical wiring and panel upgrades in conjunction with an eligible single-family HER project",
+        "url": "https://energyrebates.georgia.gov/hear-program-updates"
       },
       "IN": {
         "program": "Indiana Energy Saver Program",
@@ -391,26 +384,49 @@
         "launched": "May 2025",
         "eligibility": "Low- and moderate-income homes; no-cost energy audits for eligible households.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
-        "url": "https://indianaenergysaver.com/"
+        "url": "https://indianaenergysaver.com/programs/home-appliance-rebate/"
       },
       "ME": {
         "program": "Efficiency Maine (Home Energy Rebates)",
-        "status": "open",
+        "status": "limited",
         "launched": "July 2024",
-        "eligibility": "Low-income owners of manufactured homes and affordable multifamily new construction only; moderate-income manufactured homes in a later phase.",
+        "eligibility": "Heat pump heating systems in low-income manufactured homes, and new affordable multifamily buildings; its page names no water heater rebate.",
         "incomeCapId": "",
-        "statusText": "",
+        "statusLabel": "No water heater rebate",
+        "statusText": "is offering rebates for efficient heat pump systems in two categories of buildings occupied by income-eligible households",
         "url": "https://www.maine.gov/energy/initiatives/infrastructure/home-energy-rebates"
       },
       "MI": {
         "program": "Michigan Home Energy Rebate Programs (HEAR)",
-        "status": "open",
+        "status": "paused",
         "launched": "October 2024",
         "eligibility": "Households at or below 150% of area median income; funding split across 10 districts.",
         "incomeCapId": "",
-        "statusText": "",
+        "statusLabel": "Paused",
+        "statusText": "The MiHER Program will temporarily pause acceptance of all new residential applications beginning on December 22, 2026",
         "url": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs"
+      },
+      "MN": {
+        "program": "Minnesota HEEHR pilot",
+        "status": "limited",
+        "launched": "November 2026",
+        "eligibility": "Only households chosen through the Weatherization Assistance Program; you cannot apply yet.",
+        "incomeCapId": "",
+        "statusLabel": "Closed pilot",
+        "statusText": "Select households identified through the Weatherization Assistance Program via a closed-application pilot are eligible for up to $14,000.",
+        "url": "https://naseo.org/topics/home-energy-rebates"
+      },
+      "NH": {
+        "program": "Energy Saver New Hampshire (HEAR)",
+        "status": "open",
+        "launched": "November 2026",
+        "eligibility": "Owner-occupied single-family homes up to 150% of area median income, through a registered contractor.",
+        "incomeCapId": "",
+        "statusLabel": "Open",
+        "statusText": "",
+        "url": "https://energysavernh.org/about-the-program/home-electrification-and-appliance-rebates-hear/"
       },
       "NM": {
         "program": "New Mexico Clean Energy programs",
@@ -418,8 +434,9 @@
         "launched": "September 2024",
         "eligibility": "Low-income homes only.",
         "incomeCapId": "below80",
+        "statusLabel": "Open",
         "statusText": "",
-        "url": "https://clean.energy.nm.gov/programs/"
+        "url": "https://clean.energy.nm.gov/programs/hear/"
       },
       "NY": {
         "program": "NYSERDA EmPower+",
@@ -427,6 +444,7 @@
         "launched": "May 2024",
         "eligibility": "Low- and moderate-income single-family homes and buildings of up to four units.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
         "url": "https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program"
       },
@@ -436,15 +454,17 @@
         "launched": "January 2025",
         "eligibility": "Low- and moderate-income homes, statewide.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
-        "url": "https://energysavernc.org/"
+        "url": "https://www.energysavernc.org/hear-updates-and-program-changes/"
       },
       "RI": {
         "program": "Rhode Island HEAR",
         "status": "open",
         "launched": "September 2024",
-        "eligibility": "Low- and moderate-income homes, through six Community Action Partnerships.",
+        "eligibility": "Low- and moderate-income homes; apply and get an approval letter before you buy.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
         "url": "https://energy.ri.gov/incentives/home-energy-rebate-programs/home-electrification-and-appliance-rebate-hear"
       },
@@ -452,19 +472,21 @@
         "program": "West Virginia Home Efficiency Appliance Rebates",
         "status": "open",
         "launched": "September 2026",
-        "eligibility": "Low- and moderate-income homes; heat pump water heater up to $1,750.",
+        "eligibility": "Low- and moderate-income homes; heat pump water heater up to $1,750. Households apply online and join a waitlist.",
         "incomeCapId": "",
+        "statusLabel": "Open",
         "statusText": "",
         "url": "https://energywv.org/programs-initiatives/home-energy-rebate-programs/"
       },
       "WI": {
         "program": "Focus on Energy Home Energy Rebates",
-        "status": "open",
+        "status": "reserved",
         "launched": "December 2024",
         "eligibility": "Low- and moderate-income single-family homes and multifamily buildings.",
         "incomeCapId": "",
-        "statusText": "",
-        "url": "https://focusonenergy.com/home-energy-rebates"
+        "statusLabel": "Fully reserved",
+        "statusText": "HEAR rebate dollars have been fully reserved",
+        "url": "https://focusonenergy.com/ira-hear"
       }
     },
     "utilities": {
@@ -476,8 +498,8 @@
           "offer": "$1,000 replacing an electric water heater; up to $4,000 replacing a gas one",
           "conditions": "SMUD electric customers. The rebate is higher for a gas-to-electric switch.",
           "maxUsd": 4000,
-          "checkedText": "November 20, 2026",
-          "url": "https://www.smud.org/Corporate/About-us/News-and-Media/2026/2026/SMUD-boosts-rebates-for-heat-pumps"
+          "checkedText": "January 1, 2027",
+          "url": "https://www.smud.org/rebates-and-savings/rebates-for-my-home/appliances/heat-pump-water-heater"
         },
         {
           "id": "ladwp-hpwh",
@@ -486,7 +508,7 @@
           "offer": "Up to $2,500 per unit, based on gallon capacity and UEF",
           "conditions": "LADWP residential electric customers; apply after purchase and installation, within 12 months of purchase.",
           "maxUsd": 2500,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program"
         }
       ],
@@ -498,7 +520,7 @@
           "offer": "$1,000 for an ENERGY STAR certified heat pump water heater",
           "conditions": "Home served by Austin Energy; a heat pump water heater being replaced must be at least 10 years old.",
           "maxUsd": 1000,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://savings.austinenergy.com/rebates/residential/offerings/appliances-and-equipment/hp-water-heater"
         }
       ],
@@ -510,7 +532,7 @@
           "offer": "$350 for an ENERGY STAR certified heat pump water heater",
           "conditions": "JEA residential electric customers.",
           "maxUsd": 350,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.jea.com/ways_to_save/residential_rebates/"
         }
       ],
@@ -519,10 +541,10 @@
           "id": "coned-hpwh",
           "sponsor": "Con Edison",
           "short": "Con Edison",
-          "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+          "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
           "conditions": "Bought at a participating Lowe's or Home Depot, or by your contractor from a participating distributor.",
-          "maxUsd": 1500,
-          "checkedText": "November 20, 2026",
+          "maxUsd": 1300,
+          "checkedText": "January 1, 2027",
           "url": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/swap-your-water-heater-and-save"
         },
         {
@@ -532,7 +554,7 @@
           "offer": "Up to $1,200 for an ENERGY STAR certified heat pump water heater",
           "conditions": "PSEG Long Island residential customers.",
           "maxUsd": 1200,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.psegliny.com/saveenergyandmoney/homeefficiency/HomeComfort/hpwh"
         }
       ],
@@ -544,7 +566,7 @@
           "offer": "$400 for an ENERGY STAR certified heat pump water heater",
           "conditions": "PPL residential customers. The page notes the program was updated after May 31, 2026; check the current terms before you buy.",
           "maxUsd": 400,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://ppl.clearesult.com/heat-pump-water-heater"
         }
       ],
@@ -556,7 +578,7 @@
           "offer": "About $800 off the listed price of each heat pump water heater in its marketplace",
           "conditions": "Ameren Illinois electric customers buying through the utility's online marketplace; the discount is shown as retail price minus final cost.",
           "maxUsd": 800,
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.amerenillinoissavings.com/residential/"
         }
       ],
@@ -565,10 +587,10 @@
           "id": "georgiapower-hpwh",
           "sponsor": "Georgia Power",
           "short": "Georgia Power",
-          "offer": "Up to $800 for a heat pump water heater",
+          "offer": "Up to $1,200 for a heat pump water heater",
           "conditions": "Georgia Power customers; installed by a program-affiliated installer.",
-          "maxUsd": 800,
-          "checkedText": "November 20, 2026",
+          "maxUsd": 1200,
+          "checkedText": "January 1, 2027",
           "url": "https://www.georgiapower.com/heatpump"
         }
       ],
@@ -579,7 +601,7 @@
           "short": "DTE Energy",
           "offer": "Instant discount on an ENERGY STAR heat pump water heater (UEF 2.2 or higher); the page does not state the amount",
           "conditions": "DTE electric customers who heat water with electricity; through a participating contractor or the retail instant discount page; limited funds.",
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/water-heaters.html"
         },
         {
@@ -588,7 +610,7 @@
           "short": "Consumers Energy",
           "offer": "Instant discount through a participating contractor on a heat pump water heater (UEF above 2.2, up to 55 gallons); the page does not state the amount",
           "conditions": "Consumers Energy electric customers; the contractor buys the unit at the discounted price and passes the saving on.",
-          "checkedText": "November 20, 2026",
+          "checkedText": "January 1, 2027",
           "url": "https://www.consumersenergy.com/WaterHeating"
         }
       ]
@@ -872,14 +894,15 @@
           "shareOfCost": 0,
           "rule": "Not eligible for HEEHR"
         }
-      ]
+      ],
+      "electricOnly": "The rebate pays only when the new heater replaces an electric one, or goes into new construction; replacing a gas, propane or oil heater no longer qualifies for the federal money."
     },
     "credit": {
       "endText": "December 31, 2025"
     },
-    "notListed": "No HEEHR program for this state is in NASEO's launch table (updated September 30, 2026). Your State Energy Office can say whether one is coming.",
+    "notListed": "No HEEHR program for this state is in NASEO's launch table (updated December 4, 2026). Your State Energy Office can say whether one is coming.",
     "defaults": {
-      "state": "MI",
+      "state": "NC",
       "income": "80to150"
     },
     "limits": {
@@ -944,14 +967,14 @@
           "program": "DOEE Affordable Home Electrification Program",
           "status": "Open",
           "launched": "November 2024",
-          "who": "Low-income single-family homes and qualifying multifamily buildings; only households below 80% of area median income until 2027."
+          "who": "Low-income homes of up to four units and qualifying multifamily buildings; the program page still uses its low-income limits (below 80% of area median income)."
         },
         {
           "state": "Georgia",
           "program": "Georgia Home Energy Rebates",
-          "status": "Open",
+          "status": "No water heater rebate now",
           "launched": "November 2024",
-          "who": "Low- and moderate-income homes, through contractor and do-it-yourself pathways."
+          "who": "Low- and moderate-income single-family homes, but only for wiring and panel upgrades done with a whole-home efficiency project."
         },
         {
           "state": "Indiana",
@@ -963,16 +986,30 @@
         {
           "state": "Maine",
           "program": "Efficiency Maine (Home Energy Rebates)",
-          "status": "Open",
+          "status": "No water heater rebate",
           "launched": "July 2024",
-          "who": "Low-income owners of manufactured homes and affordable multifamily new construction only; moderate-income manufactured homes in a later phase."
+          "who": "Heat pump heating systems in low-income manufactured homes, and new affordable multifamily buildings; its page names no water heater rebate."
         },
         {
           "state": "Michigan",
           "program": "Michigan Home Energy Rebate Programs (HEAR)",
-          "status": "Open",
+          "status": "Paused",
           "launched": "October 2024",
           "who": "Households at or below 150% of area median income; funding split across 10 districts."
+        },
+        {
+          "state": "Minnesota",
+          "program": "Minnesota HEEHR pilot",
+          "status": "Closed pilot",
+          "launched": "November 2026",
+          "who": "Only households chosen through the Weatherization Assistance Program; you cannot apply yet."
+        },
+        {
+          "state": "New Hampshire",
+          "program": "Energy Saver New Hampshire (HEAR)",
+          "status": "Open",
+          "launched": "November 2026",
+          "who": "Owner-occupied single-family homes up to 150% of area median income, through a registered contractor."
         },
         {
           "state": "New Mexico",
@@ -1000,26 +1037,26 @@
           "program": "Rhode Island HEAR",
           "status": "Open",
           "launched": "September 2024",
-          "who": "Low- and moderate-income homes, through six Community Action Partnerships."
+          "who": "Low- and moderate-income homes; apply and get an approval letter before you buy."
         },
         {
           "state": "West Virginia",
           "program": "West Virginia Home Efficiency Appliance Rebates",
           "status": "Open",
           "launched": "September 2026",
-          "who": "Low- and moderate-income homes; heat pump water heater up to $1,750."
+          "who": "Low- and moderate-income homes; heat pump water heater up to $1,750. Households apply online and join a waitlist."
         },
         {
           "state": "Wisconsin",
           "program": "Focus on Energy Home Energy Rebates",
-          "status": "Open",
+          "status": "Fully reserved",
           "launched": "December 2024",
           "who": "Low- and moderate-income single-family homes and multifamily buildings."
         }
       ],
-      "source": "NASEO, Home Energy Rebates: State and Territory Energy Office Program Launches (HEEHR table last updated September 30, 2026); ENERGY STAR, HEEHR program page (maximum rebate amounts); each state program page opened on the check date",
+      "source": "NASEO, Home Energy Rebates: State and Territory Energy Office Program Launches (HEEHR table last updated December 4, 2026); ENERGY STAR, HEEHR program page (maximum rebate amounts); each state program page opened on the check date",
       "sourceUrl": "https://naseo.org/topics/home-energy-rebates",
-      "sourceDate": "2026-11-20"
+      "sourceDate": "2027-01-01"
     },
     "utilities": {
       "caption": "Utility heat pump water heater rebates we checked",
@@ -1064,8 +1101,8 @@
         {
           "state": "Georgia",
           "sponsor": "Georgia Power",
-          "offer": "Up to $800 for a heat pump water heater",
-          "max": "$800"
+          "offer": "Up to $1,200 for a heat pump water heater",
+          "max": "$1,200"
         },
         {
           "state": "Illinois",
@@ -1088,8 +1125,8 @@
         {
           "state": "New York",
           "sponsor": "Con Edison",
-          "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
-          "max": "$1,500"
+          "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+          "max": "$1,300"
         },
         {
           "state": "New York",
@@ -1112,7 +1149,7 @@
       ],
       "source": "Each program's own web page, opened on the check date (ENERGY STAR Rebate Finder used as the index of programs)",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-20"
+      "sourceDate": "2027-01-01"
     },
     "income": {
       "caption": "How much HEEHR pays for a heat pump water heater",
@@ -1160,7 +1197,7 @@
       ],
       "source": "ENERGY STAR: Eligible ENERGY STAR Products and Maximum Rebate Amounts for High-Efficiency Electric Home Rebate (HEEHR) Program; states may narrow eligibility",
       "sourceUrl": "https://www.energystar.gov/partner-resources/state-and-tribal-rebate-programs/hear-program",
-      "sourceDate": "2026-11-20"
+      "sourceDate": "2027-01-01"
     }
   }
 }

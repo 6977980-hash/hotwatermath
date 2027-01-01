@@ -384,7 +384,7 @@
         "sourceUrl": "https://www.deq.nc.gov/energy-climate/state-energy-office/energy-saver-north-carolina",
         "checked": "2026-11-13",
         "quote": "Up to $1,750 for an ENERGY STAR-certified electric heat pump water heater.",
-        "summary": "The appliance rebate covers heat pump water heaters for households with income up to 150% of the area median, installed by a program contractor. Applications start at energysavernc.org.",
+        "summary": "The appliance rebate covers heat pump water heaters for households with income up to 150% of the area median, installed by a program contractor. The old heater must be electric: since September 2026 the program no longer pays to replace a gas one. Applications start at energysavernc.org.",
         "hpwh": true,
         "incomeMaxAmiPct": 150
       },
@@ -419,13 +419,13 @@
         "propanePct": 5
       },
       "rebate": {
-        "status": "unconfirmed",
+        "status": "paused",
         "program": "Michigan Home Energy Rebates (MiHER: HER and HEAR)",
         "agency": "Michigan EGLE",
-        "sourceUrl": "https://content.govdelivery.com/accounts/MIDEQ/bulletins/3dd47d0",
-        "checked": "2026-11-13",
-        "quote": "Governor Gretchen Whitmer announced the statewide launch of the Michigan Home Energy Rebates Program (MiHER)",
-        "summary": "Michigan launched its rebates statewide in April 2025, including the appliance rebate for income-qualified homes. EGLE's own site refused our checker, so we could not confirm how much money is left today."
+        "sourceUrl": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs",
+        "checked": "2027-01-01",
+        "quote": "The MiHER Program will temporarily pause acceptance of all new residential applications beginning on December 22, 2026",
+        "summary": "Michigan stopped taking new applications on December 22, 2026, while it reviews the program and adds a do-it-yourself path. No reopening date is given, so do not count on this rebate for a heater you need now."
       },
       "notes": [
         {

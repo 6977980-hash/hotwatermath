@@ -1317,11 +1317,11 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 			itemsEl: itemTable('Itemized: 50-gallon heat pump replacing an electric tank (U.S. average)', job('heat_pump', '50', 'replace')),
 			itemsGas: itemTable('Itemized: 50-gallon heat pump replacing a gas tank (U.S. average)', job('heat_pump', '50', 'fuelSwitch')),
 			byState: stateTable(`Heat pump savings and payback by state (typical household, 50 gallons, no rebate)`, [{ key: 'eSave', label: 'Saves vs electric', unit: '$/yr', num: true }, { key: 'ePay', label: 'Payback vs electric' }, { key: 'gSave', label: 'Saves vs gas', unit: '$/yr', num: true }, { key: 'gPay', label: 'Payback vs gas' }], (k) => { const x = stateRows.find((y) => y.code === k); return { eSave: fmt(x.eSave), ePay: payTxt(x.ePay), gSave: fmt(x.gSave), gPay: payTxt(x.gPay) }; }, { source: `Computed with the savings calculator: ${model.typicalGallons} gal/day, ${model.setpointF} °F setting, state incoming water temperature, EIA 2025 state prices, median UEFs, installed costs × BEA state price factor`, sourceUrl: 'https://hotwatermath.com/methodology/#heat-pump-water-heater-cost', sourceDate: ic.lastReviewed }),
-			incentives: table('Heat pump water heater incentives (checked 2026-11-13)', [{ key: 'name', label: 'Program' }, { key: 'amount', label: 'Amount' }, { key: 'who', label: 'Who can get it' }, { key: 'status', label: 'Status now' }], [
+			incentives: table(`Heat pump water heater incentives (checked ${inc.meta.sourceDate})`, [{ key: 'name', label: 'Program' }, { key: 'amount', label: 'Amount' }, { key: 'who', label: 'Who can get it' }, { key: 'status', label: 'Status now' }], [
 				{ name: 'Federal tax credit (25C)', amount: `${inc.credits[0].percent}% of cost, up to $${fmt(inc.credits[0].maxUsd)} a year`, who: 'Any taxpayer, main home', status: `Ended: only for heaters placed in service by ${inc.credits[0].placedInServiceThrough}` },
 				{ name: 'High-Efficiency Electric Home Rebate (HEEHR)', amount: `Up to $${fmt(hp.rebates.heehrMaxUsd)} for a heat pump water heater`, who: `Income below ${hp.rebates.heehrHalfCostIncomePct}% of area median (full cost below ${hp.rebates.heehrFullCostIncomePct}%)`, status: 'Open in select states only' },
 				{ name: 'Utility and state rebates', amount: 'Varies by utility', who: 'Varies', status: 'Check the ENERGY STAR Rebate Finder by ZIP code' },
-			], { source: 'IRS (25C); 42 U.S.C. 18795a and DOE Home Energy Rebates (HEEHR); ENERGY STAR Rebate Finder', sourceUrl: inc.meta.sourceUrl, sourceDate: '2026-11-13' }),
+			], { source: 'IRS (25C); 42 U.S.C. 18795a and DOE Home Energy Rebates (HEEHR); ENERGY STAR Rebate Finder', sourceUrl: inc.meta.sourceUrl, sourceDate: inc.meta.sourceDate }),
 		},
 		client,
 	};
@@ -2464,7 +2464,7 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	const endDate = new Date(`${cr.placedInServiceThrough}T12:00:00Z`);
 	const endText = endDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 	const dateText = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-	const heehr = Object.fromEntries(h.programs.map((p) => [p.code, { program: p.program, status: p.status, launched: p.launched, eligibility: p.eligibility, incomeCapId: p.incomeCapId || '', statusText: p.status === 'reserved' ? p.pageQuote : '', url: p.url }]));
+	const heehr = Object.fromEntries(h.programs.map((p) => [p.code, { program: p.program, status: p.status, launched: p.launched, eligibility: p.eligibility, incomeCapId: p.incomeCapId || '', statusLabel: p.statusLabel || 'Open', statusText: p.status === 'open' ? '' : p.pageQuote, url: p.url }]));
 	const utilities = {};
 	for (const p of hr.programs) {
 		if (p.fuel !== 'heat_pump') continue;
@@ -2475,31 +2475,31 @@ const stateTable = (caption, cols, fn, src) => table(caption, [{ key: 'name', la
 	const costByState = Object.fromEntries(st.map((s) => { const e = estimateInstalled(model, { type: 'heat_pump', size: '50', state: s.id, extras: ['permit'] }); return [s.id, { low: e.low, typical: e.typical, high: e.high }]; }));
 	const client = {
 		states: st, heehr, utilities, costByState, costLabel: `${model.units.heat_pump_50.label.toLowerCase()} replacing an electric tank, permit included`,
-		federal: { cap: h.federal.heatPumpWaterHeaterMaxUsd, incomeRules: h.federal.incomeRules },
-		credit: { endText }, notListed: h.notListed, defaults: { state: 'MI', income: '80to150' }, limits: limitsOf('heat-pump-water-heater-rebates'),
+		federal: { cap: h.federal.heatPumpWaterHeaterMaxUsd, incomeRules: h.federal.incomeRules, electricOnly: h.federal.electricOnly.rule },
+		credit: { endText }, notListed: h.notListed, defaults: { state: 'NC', income: '80to150' }, limits: limitsOf('heat-pump-water-heater-rebates'),
 	};
-	const v0 = { state: 'MI', income: '80to150', cost: null };
+	const v0 = { state: 'NC', income: '80to150', cost: null };
 	const d0 = describeRb(v0, client);
 	const name = (c) => st.find((s) => s.id === c).name;
 	const ex = (stc, inc, cost) => describeRb({ state: stc, income: inc, cost }, client).result;
 	const xc = [
 		{ id: 'cap', label: '$4,000 project, below 80% AMI, state with an open program (AZ)', ours: `$${fmt(ex('AZ', 'below80', 4000).heehr)}`, published: 'Up to 100% of cost below 80% AMI; heat pump water heater maximum $1,750', match: ex('AZ', 'below80', 4000).heehr === h.federal.heatPumpWaterHeaterMaxUsd, why: 'Capped at the federal maximum.', source: 'ENERGY STAR HEEHR page', sourceUrl: h.federal.sourceUrl },
 		{ id: 'half', label: '$3,000 project, 80-150% AMI (NC)', ours: `$${fmt(ex('NC', '80to150', 3000).heehr)}`, published: 'Not to exceed 50% of cost for 80-150% AMI', match: ex('NC', '80to150', 3000).heehr === 1500, why: 'Half the cost, under the cap.', source: 'ENERGY STAR HEEHR page', sourceUrl: h.federal.sourceUrl },
-		{ id: 'above', label: 'Any project, above 150% AMI (WI)', ours: `$${fmt(ex('WI', 'above150', 3000).heehr)}`, published: 'HEEHR covers households up to 150% of area median income', match: ex('WI', 'above150', 3000).heehr === 0, why: 'Not eligible.', source: 'ENERGY STAR HEEHR page', sourceUrl: h.federal.sourceUrl },
+		{ id: 'above', label: 'Any project, above 150% AMI (IN)', ours: `$${fmt(ex('IN', 'above150', 3000).heehr)}`, published: 'HEEHR covers households up to 150% of area median income', match: ex('IN', 'above150', 3000).heehr === 0, why: 'Not eligible.', source: 'ENERGY STAR HEEHR page', sourceUrl: h.federal.sourceUrl },
 		{ id: 'ca', label: 'California, below 80% AMI', ours: `$${fmt(ex('CA', 'below80', 3000).heehr)}`, published: heehr.CA.statusText, match: ex('CA', 'below80', 3000).heehr === 0, why: 'Funds fully reserved, so the tool shows $0 and says why.', source: 'TECH Clean California', sourceUrl: heehr.CA.url },
 	];
-	const progRows = h.programs.map((p) => ({ state: name(p.code), program: p.program, status: p.status === 'open' ? 'Open' : 'Fully reserved', launched: p.launched, who: p.eligibility }));
+	const progRows = h.programs.map((p) => ({ state: name(p.code), program: p.program, status: p.statusLabel || 'Open', launched: p.launched, who: p.eligibility }));
 	const utilRows = Object.entries(utilities).sort((a, b) => name(a[0]).localeCompare(name(b[0]))).flatMap(([c, list]) => list.map((u) => ({ state: name(c), sponsor: u.sponsor, offer: u.offer, max: Number.isFinite(u.maxUsd) ? `$${fmt(u.maxUsd)}` : 'Not stated' })));
 	const openCount = h.programs.filter((p) => p.status === 'open').length;
 	const openStates = h.programs.filter((p) => p.status === 'open' && p.code !== 'DC').length;
 	const rreg = d.pages.pages.find((x) => x.slug === 'heat-pump-water-heater-rebates');
 	for (const [field, n] of [['description', `$${fmt(h.federal.heatPumpWaterHeaterMaxUsd)}`], ['description', `in ${openStates} states and DC`], ['quickAnswer', `$${fmt(h.federal.heatPumpWaterHeaterMaxUsd)}`], ['quickAnswer', endText]]) if (!String(rreg[field]).includes(n)) throw new Error(`pages.json ${field} for the rebate finder must contain ${n}; update it.`);
 	out['heat-pump-water-heater-rebates'] = {
-		meta: { ...derived('data/heehr-states.json, data/hpwh-rebates.json, data/incentives.json and the cost model'), notes: 'Default result (Michigan, 80-150% AMI), program tables and HEEHR rule checks for the rebate finder.' },
+		meta: { ...derived('data/heehr-states.json, data/hpwh-rebates.json, data/incentives.json and the cost model'), notes: 'Default result (North Carolina, 80-150% AMI), program tables and HEEHR rule checks for the rebate finder.' },
 		defaultInputs: { state: v0.state, income: v0.income },
-		default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, table: d0.table, sources: `HEEHR: NASEO launch table (Sept. 30, 2026) and each state page; amounts: ENERGY STAR; utilities: each program page, checked ${dateText(h.utilityRecheck.checked)}. <a href="/methodology/#heat-pump-water-heater-rebates">How we check every program</a>.` },
+		default: { status: d0.status, statusLabel: d0.statusLabel, headline: d0.headline, explain: d0.explain, formula: d0.formula, table: d0.table, sources: `HEEHR: NASEO launch table (${dateText(h.federal.naseoUpdated)}) and each state page; amounts: ENERGY STAR; utilities: each program page, checked ${dateText(h.utilityRecheck.checked)}. <a href="/methodology/#heat-pump-water-heater-rebates">How we check every program</a>.` },
 		crossChecks: xc,
-		figures: { cap: fmt(h.federal.heatPumpWaterHeaterMaxUsd), combined: fmt(h.federal.combinedMaxUsd), programCount: fmt(h.programs.length), openCount: fmt(openCount), openStates: fmt(openStates), utilityCount: fmt(utilRows.length), utilityStates: fmt(Object.keys(utilities).length), creditEnd: endText, checked: dateText(h.meta.sourceDate), naseoUpdated: 'September 30, 2026', miCost: fmt(costByState.MI.typical), miHeehr: fmt(d0.result.heehr), usCost: fmt(estimateInstalled(model, { type: 'heat_pump', size: '50', state: 'US', extras: ['permit'] }).typical), maxUtility: (() => { const all = Object.values(utilities).flat().filter((u) => Number.isFinite(u.maxUsd)).sort((a, b) => b.maxUsd - a.maxUsd)[0]; return { sponsor: all.short, usd: fmt(all.maxUsd) }; })() },
+		figures: { cap: fmt(h.federal.heatPumpWaterHeaterMaxUsd), combined: fmt(h.federal.combinedMaxUsd), programCount: fmt(h.programs.length), openCount: fmt(openCount), openStates: fmt(openStates), utilityCount: fmt(utilRows.length), utilityStates: fmt(Object.keys(utilities).length), creditEnd: endText, checked: dateText(h.meta.sourceDate), naseoUpdated: dateText(h.federal.naseoUpdated), exCost: fmt(costByState[v0.state].typical), exHeehr: fmt(d0.result.heehr), usCost: fmt(estimateInstalled(model, { type: 'heat_pump', size: '50', state: 'US', extras: ['permit'] }).typical), maxUtility: (() => { const all = Object.values(utilities).flat().filter((u) => Number.isFinite(u.maxUsd)).sort((a, b) => b.maxUsd - a.maxUsd)[0]; return { sponsor: all.short, usd: fmt(all.maxUsd) }; })() },
 		client,
 		tables: {
 			programs: table('State HEEHR programs that cover heat pump water heaters', [{ key: 'state', label: 'State' }, { key: 'program', label: 'Program' }, { key: 'status', label: 'Status' }, { key: 'launched', label: 'Launched' }, { key: 'who', label: 'Who qualifies' }], progRows, { source: h.meta.source, sourceUrl: h.meta.sourceUrl, sourceDate: h.meta.sourceDate }),

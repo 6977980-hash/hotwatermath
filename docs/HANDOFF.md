@@ -32,6 +32,8 @@
 - Reset button page: reset trip checker. Element page: element ohm checker.
 - Brand age pages: "age by serial number" tables on Rheem, Navien, American, Whirlpool (all 7 now have one); sibling-brand table on all 7; extra Whirlpool links.
 
+**2027-01-01 (latest):** year rollover and rebate recheck, style 0.26.2. IRS 25C and 25D pages still say the credits ended 2025-12-31, so the "in 2026?" questions and two meta descriptions now say 2027. NASEO's table (updated 2026-12-04) and every program page were re-read: Michigan paused, Wisconsin reserved, Georgia and Maine do not pay for water heaters, New Hampshire open, Minnesota closed pilot; Con Edison $1,300, Georgia Power up to $1,200; HEEHR pays only for replacing electric heaters (DOE Program Notice 26-2). The finder's default state is now North Carolina (was Michigan). `data/heehr-states.json`: any status but `open` needs `statusLabel` + `pageQuote`. Recheck Michigan and DC first; next rebate review 2027-04-01. Cost Index stays 2026 until its data is rebuilt.
+
 **Next phase to run:** the GSC check about 2027-01-12, then Phase 7.
 
 **What exists now (new or changed):**
@@ -108,3 +110,4 @@
 - 2026-12-22 — Phase 2 post-fix audit fixes — recall serial status (in/out/short/unknown), month-level maintenance dates, ownership wording by cash and value left, two input notes, stale dateModified corrected (style 0.25.2).
 - 2026-12-22 — Live fix — maintenance schedule rejected valid dates for a few minutes after 0.25.2: form month selects are text, so `y * 12 + m` joined them. Fixed, tests now pass months as text (style 0.25.3).
 - 2026-12-29 — Year wording check for 2027 (style 0.25.4) — gas vs electric source line said "EIA, 2026 data" (fetch year); now prints the data year (2025). Tax credit sentences on the HPWH cost, rebates and solar pages no longer name 2026 as "the install year". Footer © year is already gmdate('Y'). Data/report years (2025 EIA, 2026 cost index, dated sources, "as of" age examples) stay as they are. GSC (90 days) and Google Trends: almost no year-tagged searches; "water heater cost 2026" searches started in late Dec 2025 and peaked Jan–Mar, so forward-looking "in 2026?" questions roll to 2027 on 2027-01-01 after re-checking the IRS 25C/25D pages and HEEHR status (scheduled follow-up in the same thread). The cost index stays "2026" until its data is rebuilt.
+- 2027-01-01 — Year rollover — tax credit and rebate questions moved to 2027 after re-reading the IRS pages; rebate finder data rechecked and corrected (6 state statuses, 2 utility amounts, electric-only rule) (style 0.26.2).

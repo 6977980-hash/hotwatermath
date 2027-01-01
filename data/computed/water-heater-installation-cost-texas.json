@@ -317,7 +317,7 @@
         "sponsor": "Austin Energy",
         "offer": "$1,000 for an ENERGY STAR certified heat pump water heater",
         "sourceUrl": "https://savings.austinenergy.com/rebates/residential/offerings/appliances-and-equipment/hp-water-heater",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -890,7 +890,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in Texas: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in Texas: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -917,9 +917,9 @@
           "conditions": "Home served by Austin Energy; a heat pump water heater being replaced must be at least 10 years old."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: Austin Energy. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: Austin Energy. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

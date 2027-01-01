@@ -35,7 +35,7 @@ $related = array( 'heat-pump-water-heater-cost', 'gas-vs-electric-water-heater',
 	<dd>The part of your yearly water heating that the sun supplies. The backup supplies the rest. DOE's FEMP calculator calls it the "fraction of load provided by solar".</dd>
 </dl>
 
-<h2>Is there a tax credit for solar water heaters in 2026?</h2>
+<h2>Is there a tax credit for solar water heaters in 2027?</h2>
 <p>No. The federal Residential Clean Energy Credit paid <?php echo $hwm_v( 'creditPct' ); // phpcs:ignore ?>% of the cost, but the IRS says &ldquo;<?php echo esc_html( (string) ( $hwm_cr['quotes'][1] ?? '' ) ); ?>&rdquo; A system installed after <?php echo esc_html( $hwm_end ); ?> gets nothing from it.</p>
 <p>Many cost guides still subtract that credit from their prices, one still says it runs for years to come, and that makes solar look <?php echo $hwm_v( 'creditPct' ); // phpcs:ignore ?>% cheaper than it is now. Check the <?php echo $hwm_ext( (string) ( $hwm_cr['sourceUrl'] ?? '' ), 'IRS page' ); // phpcs:ignore ?> before you count on it. Local utility or state rebates may still exist; the <?php echo $hwm_ext( (string) hwm_raw( 'hpwh-rebates', 'meta.sourceUrl' ), 'ENERGY STAR Rebate Finder' ); // phpcs:ignore ?> searches by ZIP code.</p>
 
@@ -94,7 +94,7 @@ $faq = array(
 		'a' => 'About $' . hwm_value( $hwm_c, 'figures.costLow' ) . ' to $' . hwm_value( $hwm_c, 'figures.costHigh' ) . ' installed according to NREL, against about $' . hwm_value( $hwm_c, 'figures.elInstalled' ) . ' for a standard 50-gallon electric tank. Cost guides quote anywhere from $' . hwm_value( $hwm_c, 'figures.guidesLow' ) . ' to $' . hwm_value( $hwm_c, 'figures.guidesHigh' ) . ', depending on the system type and climate.',
 	),
 	array(
-		'q' => 'Is there a federal tax credit for solar water heaters in 2026?',
+		'q' => 'Is there a federal tax credit for solar water heaters in 2027?',
 		'a' => 'No. The IRS says the ' . hwm_value( $hwm_c, 'figures.creditPct' ) . '% Residential Clean Energy Credit is not available for any property placed in service after ' . $hwm_end . '. Some utilities and states still offer rebates; check the ENERGY STAR Rebate Finder for your ZIP code.',
 	),
 	array(

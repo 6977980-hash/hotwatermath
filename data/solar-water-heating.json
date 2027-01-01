@@ -321,7 +321,7 @@
       "The credit is not available for any property placed in service after December 31, 2025.",
       "Solar water heaters must be certified by the Solar Rating Certification Corporation or a comparable entity endorsed by your state."
     ],
-    "checked": "2026-11-14"
+    "checked": "2027-01-01"
   },
   "sizing": {
     "iMaxBasis": "FEMP Scenario 1 sizes the collector so solar covers the full load on the sunniest day; on an average day it covers less.",

@@ -335,14 +335,14 @@
       {
         "sponsor": "SMUD (Sacramento Municipal Utility District)",
         "offer": "$1,000 replacing an electric water heater; up to $4,000 replacing a gas one",
-        "sourceUrl": "https://www.smud.org/Corporate/About-us/News-and-Media/2026/2026/SMUD-boosts-rebates-for-heat-pumps",
-        "checked": "2026-11-14"
+        "sourceUrl": "https://www.smud.org/rebates-and-savings/rebates-for-my-home/appliances/heat-pump-water-heater",
+        "checked": "2027-01-01"
       },
       {
         "sponsor": "LADWP (Los Angeles Department of Water and Power)",
         "offer": "Up to $2,500 per unit, based on gallon capacity and UEF",
         "sourceUrl": "https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -930,7 +930,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in California: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in California: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -963,9 +963,9 @@
           "conditions": "LADWP residential electric customers; apply after purchase and installation, within 12 months of purchase."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: SMUD; LADWP. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: SMUD; LADWP. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

@@ -334,7 +334,7 @@ $hwm_dr   = 'decision-rules';
 	<h3>Heat pump water heater rebate finder</h3>
 	<ol>
 		<li><strong>Federal tax credit (25C)</strong> = $0: the IRS credit covers property placed in service through <?php echo esc_html( hwm_value( 'computed/heat-pump-water-heater-rebates', 'figures.creditEnd' ) ); ?>.</li>
-		<li><strong>HEEHR</strong> = min($<?php echo esc_html( hwm_value( 'computed/heat-pump-water-heater-rebates', 'figures.cap' ) ); ?>, project cost × income share), where the share is 100% below 80% of area median income, 50% from 80% to 150%, and 0 above (ENERGY STAR). It applies only in states NASEO lists as launched, and is $0 where the state page says funds are fully reserved or the state serves a lower income band only.</li>
+		<li><strong>HEEHR</strong> = min($<?php echo esc_html( hwm_value( 'computed/heat-pump-water-heater-rebates', 'figures.cap' ) ); ?>, project cost × income share), where the share is 100% below 80% of area median income, 50% from 80% to 150%, and 0 above (ENERGY STAR). It applies only in states NASEO lists as launched, and is $0 where the state page says funds are fully reserved, the program is paused or does not cover water heaters, or the state serves a lower income band only. It assumes the old heater is electric, as DOE has required since September 2026.</li>
 		<li><strong>Project cost</strong> = the visitor's figure, or our typical installed price for a 50-gallon heat pump in that state from the cost model (permit included).</li>
 		<li><strong>Utility rebates</strong> are listed with the largest amount each program page names; a page that names no amount is shown as a discount and counted as $0.</li>
 	</ol>

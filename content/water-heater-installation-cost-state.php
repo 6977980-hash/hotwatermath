@@ -180,6 +180,7 @@ $hwm_status = (string) ( $hwm_reb['status'] ?? 'unconfirmed' );
 $hwm_word   = array(
 	'open'        => 'Yes, for income-qualified households.',
 	'limited'     => 'Not for a water heater on its own right now.',
+	'paused'      => 'Not right now: the state program is paused.',
 	'closed'      => 'Not from the state program right now.',
 	'notLaunched' => 'Not from the state program yet.',
 	'unconfirmed' => 'We could not confirm it.',
