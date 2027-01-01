@@ -462,7 +462,7 @@
   ],
   "tables": {
     "rebates": {
-      "caption": "Heat pump water heater rebates we confirmed on each program's own page (checked 2026-11-14)",
+      "caption": "Heat pump water heater rebates we confirmed on each program's own page (checked 2027-01-01)",
       "columns": [
         {
           "key": "state",
@@ -503,7 +503,7 @@
         {
           "state": "Georgia",
           "sponsor": "Georgia Power",
-          "offer": "Up to $800 for a heat pump water heater",
+          "offer": "Up to $1,200 for a heat pump water heater",
           "conditions": "Georgia Power customers; installed by a program-affiliated installer."
         },
         {
@@ -527,7 +527,7 @@
         {
           "state": "New York",
           "sponsor": "Con Edison",
-          "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+          "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
           "conditions": "Bought at a participating Lowe's or Home Depot, or by your contractor from a participating distributor."
         },
         {
@@ -540,7 +540,7 @@
           "state": "North Carolina",
           "sponsor": "Energy Saver North Carolina (NC DEQ, federal HEAR)",
           "offer": "Up to $1,750 for a heat pump water heater, income-qualified households",
-          "conditions": "Household income below 150% of area median; a program-registered contractor installs it."
+          "conditions": "Household income below 150% of area median; replaces an electric heater, not gas; a program-registered contractor installs it."
         },
         {
           "state": "Pennsylvania",
@@ -555,9 +555,9 @@
           "conditions": "Home served by Austin Energy; a heat pump water heater being replaced must be at least 10 years old."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14 (index: ENERGY STAR Rebate Finder). Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01 (index: ENERGY STAR Rebate Finder). Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     },
     "bySize": {
       "caption": "Heat pump water heater cost by size (U.S. average)",
@@ -1128,7 +1128,7 @@
       "sourceDate": "2026-11-13"
     },
     "incentives": {
-      "caption": "Heat pump water heater incentives (checked 2026-11-13)",
+      "caption": "Heat pump water heater incentives (checked 2027-01-01)",
       "columns": [
         {
           "key": "name",
@@ -1169,7 +1169,7 @@
       ],
       "source": "IRS (25C); 42 U.S.C. 18795a and DOE Home Energy Rebates (HEEHR); ENERGY STAR Rebate Finder",
       "sourceUrl": "https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit",
-      "sourceDate": "2026-11-13"
+      "sourceDate": "2027-01-01"
     }
   },
   "client": {

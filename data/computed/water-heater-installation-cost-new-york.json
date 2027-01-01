@@ -315,15 +315,15 @@
     "rebPrograms": [
       {
         "sponsor": "Con Edison",
-        "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+        "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
         "sourceUrl": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/swap-your-water-heater-and-save",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       },
       {
         "sponsor": "PSEG Long Island",
         "offer": "Up to $1,200 for an ENERGY STAR certified heat pump water heater",
         "sourceUrl": "https://www.psegliny.com/saveenergyandmoney/homeefficiency/HomeComfort/hpwh",
-        "checked": "2026-11-14"
+        "checked": "2027-01-01"
       }
     ],
     "rebEnded": [],
@@ -903,7 +903,7 @@
       "sourceDate": "2026-11-13"
     },
     "utilityRebates": {
-      "caption": "Water heater rebates in New York: utility and state programs (checked 2026-11-14)",
+      "caption": "Water heater rebates in New York: utility and state programs (checked 2027-01-01)",
       "columns": [
         {
           "key": "sponsor",
@@ -926,7 +926,7 @@
         {
           "sponsor": "Con Edison",
           "type": "Heat pump water heater",
-          "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+          "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
           "conditions": "Bought at a participating Lowe's or Home Depot, or by your contractor from a participating distributor."
         },
         {
@@ -936,9 +936,9 @@
           "conditions": "PSEG Long Island residential customers."
         }
       ],
-      "source": "Each program's own page, opened 2026-11-14: Con Edison; PSEG Long Island. Amounts change; confirm before you buy",
+      "source": "Each program's own page, opened 2027-01-01: Con Edison; PSEG Long Island. Amounts change; confirm before you buy",
       "sourceUrl": "https://www.energystar.gov/rebate-finder",
-      "sourceDate": "2026-11-14"
+      "sourceDate": "2027-01-01"
     }
   }
 }

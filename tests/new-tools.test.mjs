@@ -81,6 +81,11 @@ test('rebate finder: California reserved → $0; DC serves below 80% only; state
 	assert.equal(describeRb({ state: 'CA', income: 'below80', cost: 3000 }, rb).result.heehr, 0);
 	assert.equal(describeRb({ state: 'DC', income: '80to150', cost: 3000 }, rb).result.heehr, 0);
 	assert.equal(describeRb({ state: 'DC', income: 'below80', cost: 3000 }, rb).result.heehr, 1750);
+	// 2027-01-01 recheck: paused, reserved and limited programs pay nothing now; New Hampshire is open.
+	for (const state of ['MI', 'WI', 'GA', 'ME', 'MN']) assert.equal(describeRb({ state, income: 'below80', cost: 3000 }, rb).result.heehr, 0, state);
+	const nh = describeRb({ state: 'NH', income: 'below80', cost: 3000 }, rb);
+	assert.equal(nh.result.heehr, 1750);
+	assert.match(nh.explain, /electric/);
 	const tx = describeRb({ state: 'TX', income: 'below80', cost: 3000 }, rb);
 	assert.equal(tx.result.heehr, 0);
 	assert.equal(tx.result.bestUtility, 1000); // Austin Energy

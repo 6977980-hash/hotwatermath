@@ -146,10 +146,10 @@ hwm_part( 'calculator', array( 'tool' => 'heat-pump-water-heater-cost', 'inputs'
 <?php echo hwm_table( $hwm_c, 'itemsGas' ); // phpcs:ignore ?>
 <p>If your panel has no room for a new 240-volt breaker, a panel upgrade adds $<?php echo $hwm_v( 'panelLow' ); // phpcs:ignore ?> to $<?php echo $hwm_v( 'panelHigh' ); // phpcs:ignore ?> in DOE's estimate. ENERGY STAR notes that some makers sell 120-volt plug-in models built for gas replacements, which avoid the circuit but should be sized up <?php echo $hwm_h( 'electrical.plugInSizeUp' ); // phpcs:ignore ?>.</p>
 
-<h2>Is there a heat pump water heater tax credit in 2026?</h2>
+<h2>Is there a heat pump water heater tax credit in 2027?</h2>
 <p>No. The federal Energy Efficient Home Improvement Credit paid <?php echo $hwm_v( 'creditPct' ); // phpcs:ignore ?>% of the cost, up to $<?php echo $hwm_v( 'creditMax' ); // phpcs:ignore ?> a year, but the IRS says it covers only improvements made through <?php echo esc_html( $hwm_end ); ?>. A heater installed after that date does not qualify. Many cost guides still list it; check the IRS page before you count on it.</p>
 <?php echo hwm_table( $hwm_c, 'incentives' ); // phpcs:ignore ?>
-<p>The federal High-Efficiency Electric Home Rebate can pay up to $<?php echo $hwm_v( 'heehr' ); // phpcs:ignore ?> toward a heat pump water heater, but only for households under <?php echo $hwm_h( 'rebates.heehrHalfCostIncomePct' ); // phpcs:ignore ?>% of area median income, and only where a state has opened its program. DOE says the rebates are "available in select states"; your state energy office knows the status. Utility rebates are separate and can be stacked: put the amount in the calculator's rebate box to see the new payback. With a $<?php echo $hwm_v( 'heehr' ); // phpcs:ignore ?> rebate, the <?php echo $hwm_v( 'life' ); // phpcs:ignore ?>-year net saving in the electric-tank case rises from $<?php echo $hwm_v( 'e0.net' ); // phpcs:ignore ?> to $<?php echo $hwm_v( 'eReb.net' ); // phpcs:ignore ?>.</p>
+<p>The federal High-Efficiency Electric Home Rebate can pay up to $<?php echo $hwm_v( 'heehr' ); // phpcs:ignore ?> toward a heat pump water heater, but only for households under <?php echo $hwm_h( 'rebates.heehrHalfCostIncomePct' ); // phpcs:ignore ?>% of area median income, and only where a state has opened its program. <?php echo esc_html( (string) hwm_raw( 'heehr-states', 'federal.electricOnly.rule' ) ); ?> DOE says the rebates are "available in select states"; your state energy office knows the status. Utility rebates are separate, and each program decides whether it stacks: put the amount in the calculator's rebate box to see the new payback. With a $<?php echo $hwm_v( 'heehr' ); // phpcs:ignore ?> rebate, the <?php echo $hwm_v( 'life' ); // phpcs:ignore ?>-year net saving in the electric-tank case rises from $<?php echo $hwm_v( 'e0.net' ); // phpcs:ignore ?> to $<?php echo $hwm_v( 'eReb.net' ); // phpcs:ignore ?>.</p>
 
 <h3>Heat pump water heater rebates by state and utility</h3>
 <p>Utility rebates are where most of the money is now. We opened each program's own page for the 10 most populous states and list only the offers we could confirm there; a utility not listed may still have one, so check the <a href="<?php echo esc_url( (string) hwm_raw( 'hpwh-rebates', 'meta.sourceUrl' ) ); ?>" rel="noopener">ENERGY STAR Rebate Finder</a> by ZIP code. Each state's <?php echo hwm_link( 'water-heater-installation-cost', 'installation cost page' ); // phpcs:ignore ?> also lists its gas water heater rebates. To see what your state and income level may qualify for, try the <?php echo hwm_link( 'heat-pump-water-heater-rebates', 'heat pump water heater rebate finder' ); // phpcs:ignore ?>.</p>
@@ -195,7 +195,7 @@ $faq = array(
 		'a' => 'About $' . hwm_value( $hwm_c, 'figures.sizes.50.fromEl' ) . ' for a 50-gallon unit replacing an electric tank and $' . hwm_value( $hwm_c, 'figures.sizes.50.fromGas' ) . ' replacing a gas tank, at U.S. average prices. An 80-gallon unit costs about $' . hwm_value( $hwm_c, 'figures.sizes.80.fromEl' ) . '. Tight spaces that need ducting or a louvered door add more.',
 	),
 	array(
-		'q' => 'Is there a tax credit for heat pump water heaters in 2026?',
+		'q' => 'Is there a tax credit for heat pump water heaters in 2027?',
 		'a' => 'No federal one. The IRS says the 25C credit covered improvements made through ' . $hwm_end . '. Income-qualified households may get up to $' . hwm_value( $hwm_c, 'figures.heehr' ) . ' from the federal HEEHR rebate where their state has opened it, and many utilities offer their own rebates.',
 	),
 	array(
@@ -223,9 +223,9 @@ $sources = array(
 	array( 'publisher' => 'ENERGY STAR (U.S. EPA)', 'title' => 'Best Practices: Installing Heat Pump Water Heaters (2024)', 'url' => $hwm_r( 'es-install' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'ENERGY STAR (U.S. EPA)', 'title' => 'Heat Pump Water Heater Guide: Best Practices and Technical Considerations (June 2024)', 'url' => $hwm_r( 'es-guide' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'ENERGY STAR (U.S. EPA)', 'title' => 'Heat Pump Water Heaters: buying guidance', 'url' => $hwm_r( 'es-product' ), 'accessed' => '2026-11-13' ),
-	array( 'publisher' => 'Internal Revenue Service', 'title' => 'Energy Efficient Home Improvement Credit', 'url' => $hwm_r( 'irs-25c' ), 'accessed' => '2026-11-13' ),
+	array( 'publisher' => 'Internal Revenue Service', 'title' => 'Energy Efficient Home Improvement Credit', 'url' => $hwm_r( 'irs-25c' ), 'accessed' => '2027-01-01' ),
 	array( 'publisher' => 'U.S. Code', 'title' => '42 U.S.C. 18795a: High-efficiency electric home rebate program', 'url' => $hwm_r( 'usc-heehr' ), 'accessed' => '2026-11-13' ),
-	array( 'publisher' => 'U.S. Department of Energy', 'title' => 'Home Energy Rebates Program', 'url' => $hwm_r( 'doe-rebates' ), 'accessed' => '2026-11-13' ),
+	array( 'publisher' => 'U.S. Department of Energy', 'title' => 'Home Energy Rebates Program', 'url' => $hwm_r( 'doe-rebates' ), 'accessed' => '2027-01-01' ),
 	array( 'publisher' => 'U.S. Department of Energy, Federal Register', 'title' => 'Energy conservation standards for consumer water heaters, final rule (May 6, 2024): heat pump installed cost, space adders and payback', 'url' => (string) hwm_raw( 'installation-costs', 'references.doe-storage-2024.sourceUrl' ), 'accessed' => '2026-11-13' ),
 	array( 'publisher' => 'U.S. Energy Information Administration', 'title' => 'Average residential electricity and natural gas prices by state', 'url' => (string) hwm_raw( 'energy-prices', 'meta.sourceUrl' ), 'accessed' => (string) hwm_raw( 'energy-prices', 'meta.sourceDate' ) ),
 );

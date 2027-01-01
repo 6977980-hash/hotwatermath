@@ -2,7 +2,7 @@
   "meta": {
     "source": "Internal Revenue Service, Energy Efficient Home Improvement Credit (section 25C)",
     "sourceUrl": "https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit",
-    "sourceDate": "2026-11-12",
+    "sourceDate": "2027-01-01",
     "notes": "Review every three months. As of the check date the federal 25C credit covers only property placed in service through December 31, 2025, so calculators use a federal credit of $0 for a water heater installed now. State and utility rebates vary by place and are not modeled; ENERGY STAR's Rebate Finder lists them."
   },
   "credits": [
@@ -47,5 +47,5 @@
     "label": "ENERGY STAR Rebate Finder",
     "sourceUrl": "https://www.energystar.gov/rebate-finder"
   },
-  "nextReview": "2027-02-12"
+  "nextReview": "2027-04-01"
 }

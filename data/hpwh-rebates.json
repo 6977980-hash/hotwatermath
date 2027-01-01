@@ -2,7 +2,7 @@
   "meta": {
     "source": "Each program's own web page, opened on the check date (ENERGY STAR Rebate Finder used as the index of programs)",
     "sourceUrl": "https://www.energystar.gov/rebate-finder",
-    "sourceDate": "2026-11-14",
+    "sourceDate": "2027-01-01",
     "notes": "Water heater rebates from utilities and state programs in the 10 states with a state cost page (audit S-6, F-16). One record per program; quote = the exact words on the program page on the checked date. fuel: heat_pump = heat pump water heater, gas = gas tank or tankless. maxUsd = the largest amount the page names for a water heater (null when the page offers a discount without naming the amount). Pages that refused our checker (403, scripted pages) are listed under notChecked and are never shown as programs. Utility programs change often: review every three months with data/state-pages.json and data/incentives.json."
   },
   "programs": [
@@ -15,9 +15,9 @@
       "maxUsd": 4000,
       "offer": "$1,000 replacing an electric water heater; up to $4,000 replacing a gas one",
       "conditions": "SMUD electric customers. The rebate is higher for a gas-to-electric switch.",
-      "quote": "Up to $4,000 for gas-to-electric heat pump water heater conversions. ... $1,000 for electric-to-electric heat pump water heater and heat pump HVAC upgrades.",
-      "sourceUrl": "https://www.smud.org/Corporate/About-us/News-and-Media/2026/2026/SMUD-boosts-rebates-for-heat-pumps",
-      "checked": "2026-11-14"
+      "quote": "Heat pump water heater upgrade (gas-to-electric) 80 gallon+ $4,000 Heat pump water heater upgrade (electric-to-electric) All sizes $1,000",
+      "sourceUrl": "https://www.smud.org/rebates-and-savings/rebates-for-my-home/appliances/heat-pump-water-heater",
+      "checked": "2027-01-01"
     },
     {
       "id": "ladwp-hpwh",
@@ -30,7 +30,7 @@
       "conditions": "LADWP residential electric customers; apply after purchase and installation, within 12 months of purchase.",
       "quote": "Heat Pump Water Heaters are eligible for up to $2,500* per unit ... *Rebate amount is based on gallon capacity/UEF",
       "sourceUrl": "https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "austin-hpwh",
@@ -43,7 +43,7 @@
       "conditions": "Home served by Austin Energy; a heat pump water heater being replaced must be at least 10 years old.",
       "quote": "Austin Energy offers a $1,000 rebate when you install a qualifying ENERGY STAR® certified hybrid/heat pump water heater",
       "sourceUrl": "https://savings.austinenergy.com/rebates/residential/offerings/appliances-and-equipment/hp-water-heater",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "jea-hpwh",
@@ -56,7 +56,7 @@
       "conditions": "JEA residential electric customers.",
       "quote": "Heat Pump Water Heater - $350 Rebate",
       "sourceUrl": "https://www.jea.com/ways_to_save/residential_rebates/",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "peoplesgas-fl",
@@ -69,7 +69,7 @@
       "conditions": "Peoples Gas customers; tankless units must deliver at least 5 GPM; apply within one year of installation.",
       "quote": "Tank Water Heating $550 $350 ENERGY STAR Tank Water Heating $650 $400 Tankless Water Heating $700 $550",
       "sourceUrl": "https://www.peoplesgas.com/rebates",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "coned-hpwh",
@@ -77,12 +77,12 @@
       "sponsor": "Con Edison",
       "kind": "utility",
       "fuel": "heat_pump",
-      "maxUsd": 1500,
-      "offer": "$1,500 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
+      "maxUsd": 1300,
+      "offer": "$1,300 instant rebate on a qualified ENERGY STAR heat pump water heater up to 120 gallons",
       "conditions": "Bought at a participating Lowe's or Home Depot, or by your contractor from a participating distributor.",
-      "quote": "Get a $1,500 instant rebate for a qualified ENERGY STAR–certified* heat pump water heater with up to 120 gallons of storage capacity.",
+      "quote": "Get a $1,300 instant rebate for a qualified ENERGY STAR–certified* heat pump water heater with up to 120 gallons of storage capacity.",
       "sourceUrl": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/swap-your-water-heater-and-save",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "pseg-li-hpwh",
@@ -95,7 +95,7 @@
       "conditions": "PSEG Long Island residential customers.",
       "quote": "Apply Now for Rebates Up To $1,200 PSEG Long Island offers rebates for eligible ENERGY STAR ® certified heat pump water heaters",
       "sourceUrl": "https://www.psegliny.com/saveenergyandmoney/homeefficiency/HomeComfort/hpwh",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "ppl-hpwh",
@@ -108,7 +108,7 @@
       "conditions": "PPL residential customers. The page notes the program was updated after May 31, 2026; check the current terms before you buy.",
       "quote": "ENERGY STAR ® Certified Heat Pump Water Heater In stock $400 Rebate",
       "sourceUrl": "https://ppl.clearesult.com/heat-pump-water-heater",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "columbiagas-pa",
@@ -121,7 +121,7 @@
       "conditions": "Columbia Gas of Pennsylvania residential customers.",
       "quote": "$400 rebate for an Energy Star certified natural gas tankless water heater with an UEF of ≥.90",
       "sourceUrl": "https://www.columbiagaspa.com/energy-efficiency/for-your-home/available-rebates",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "ameren-il-hpwh",
@@ -134,7 +134,7 @@
       "conditions": "Ameren Illinois electric customers buying through the utility's online marketplace; the discount is shown as retail price minus final cost.",
       "quote": "A O Smith Signature 900 50 Gal 240-volt Heat Pump Water Heater 6768551 $1,950.00 $1,150.00",
       "sourceUrl": "https://www.amerenillinoissavings.com/residential/",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "nicor-il",
@@ -145,9 +145,9 @@
       "maxUsd": 150,
       "offer": "$150 for a qualifying tankless or tank (storage) gas water heater",
       "conditions": "Nicor Gas residential customers.",
-      "quote": "Tankless water heater - $150 Tanked/storage water heater - $150",
+      "quote": "Tankless water heater - $150 ... Storage water heater - $150",
       "sourceUrl": "https://www.nicorgas.com/ways-to-save/residential-savings/rebates.html",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "georgiapower-hpwh",
@@ -155,12 +155,12 @@
       "sponsor": "Georgia Power",
       "kind": "utility",
       "fuel": "heat_pump",
-      "maxUsd": 800,
-      "offer": "Up to $800 for a heat pump water heater",
+      "maxUsd": 1200,
+      "offer": "Up to $1,200 for a heat pump water heater",
       "conditions": "Georgia Power customers; installed by a program-affiliated installer.",
-      "quote": "Up to $800 Heat Pump Water Heater 1 Affiliated Installer Required.",
+      "quote": "Up to $1,200 Heat Pump Water Heater 1 Affiliated Installer Required.",
       "sourceUrl": "https://www.georgiapower.com/heatpump",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "nc-hear-hpwh",
@@ -170,10 +170,10 @@
       "fuel": "heat_pump",
       "maxUsd": 1750,
       "offer": "Up to $1,750 for a heat pump water heater, income-qualified households",
-      "conditions": "Household income below 150% of area median; a program-registered contractor installs it.",
+      "conditions": "Household income below 150% of area median; replaces an electric heater, not gas; a program-registered contractor installs it.",
       "quote": "$1,750 Heat pump water heater",
       "sourceUrl": "https://www.deq.nc.gov/energy-climate/state-energy-office/energy-saver-north-carolina",
-      "checked": "2026-11-14"
+      "checked": "2027-01-01"
     },
     {
       "id": "dte-hpwh",
@@ -185,7 +185,7 @@
       "conditions": "DTE electric customers who heat water with electricity; through a participating contractor or the retail instant discount page; limited funds.",
       "quote": "DTE residential electric customers who heat their water with electricity may be eligible for an instant discount on a high-efficiency electric heat pump water heater.",
       "sourceUrl": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/water-heaters.html",
-      "checked": "2026-11-14",
+      "checked": "2027-01-01",
       "amountPublished": false
     },
     {
@@ -198,7 +198,7 @@
       "conditions": "Consumers Energy electric customers; the contractor buys the unit at the discounted price and passes the saving on.",
       "quote": "Heat Pump Water Heaters Eligible For: Electric Customers Requirement: UEF > 2.2; Maximum Capacity of 55 gallons",
       "sourceUrl": "https://www.consumersenergy.com/WaterHeating",
-      "checked": "2026-11-14",
+      "checked": "2027-01-01",
       "amountPublished": false
     }
   ],
